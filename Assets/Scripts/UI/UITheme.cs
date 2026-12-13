@@ -9,6 +9,9 @@ namespace SirIsaac.UI
     /// </summary>
     public static class UITheme
     {
+        /// <summary>Godot's default theme font, for labels without a font override.</summary>
+        public static Font DefaultFont => Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+
         public struct LabelStyle
         {
             public Font font;

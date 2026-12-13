@@ -70,7 +70,7 @@ namespace SirIsaac.Game
             panel.SetPivotKeepPos(new Vector2(200f, 175f));
             Layout.VBox(panel, new RectOffset(40, 40, 30, 30), 25f, TextAnchor.MiddleCenter);
 
-            var title = UIFactory.Label(panel, "Title", PauseLabel("title", "PAUSA"), Assets.Macondo, 42,
+            var title = UIFactory.Label(panel, "Title", PauseLabel("title", "PAUSA"), UITheme.DefaultFont, 42,
                 new Color(1f, 0.9f, 0.6f), 0, 0, 320f, 0f, TextAnchor.MiddleCenter);
             Layout.Spacer(panel, 10f);
 
@@ -134,7 +134,7 @@ namespace SirIsaac.Game
             var hover = StyleBox.Flat(new Color(0.5f, 0.4f, 0.25f), new Color(1f, 0.85f, 0.4f), 2, 10);
             var pressed = StyleBox.Flat(new Color(0.3f, 0.25f, 0.15f), new Color(0.6f, 0.5f, 0.3f), 2, 10);
             var btn = UIFactory.FlatButton(parent, "Button", text, 0, 0, 250f, 50f, normal, hover, pressed, null,
-                Assets.Macondo, 22, new Color(1f, 0.95f, 0.8f));
+                UITheme.DefaultFont, 22, new Color(1f, 0.95f, 0.8f));
             Layout.Element(btn, minWidth: 250f, minHeight: 50f);
             return btn;
         }
