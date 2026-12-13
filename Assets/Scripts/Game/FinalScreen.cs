@@ -111,8 +111,18 @@ namespace SirIsaac.Game
             scoreContainer.gameObject.SetActive(false);
 
             var gm = GlobalManager.I;
-            score = gm.satisfiedCustomers.Count == 0 ? 0 : Mathf.RoundToInt(gm.timeLeft) * 10 + gm.lives * 100;
+            score = CalculateScore(gm.satisfiedCustomers.Count, gm.timeLeft, gm.lives);
             scoreLabel.text = menuLabels.Dict("ranking").Str("score") + " " + score;
+        }
+
+        /// <summary>
+        /// Day score: nothing when no customer was served, otherwise 10 points
+        /// per second left plus 100 per remaining life.
+        /// </summary>
+        public static int CalculateScore(int satisfiedCustomers, float timeLeft, int lives)
+        {
+            if (satisfiedCustomers == 0) return 0;
+            return Mathf.RoundToInt(timeLeft) * 10 + lives * 100;
         }
 
         Button FinalButton(string name, float y, System.Action onClick)
