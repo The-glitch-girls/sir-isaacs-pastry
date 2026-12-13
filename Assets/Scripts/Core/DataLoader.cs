@@ -35,6 +35,9 @@ namespace SirIsaac.Core
             return JsonExt.DeepCopy(data);
         }
 
+        /// <summary>Forgets every parsed file so the next read sees edits made in the editor.</summary>
+        public static void ClearCache() => cache.Clear();
+
         public static Dictionary<string, object> ReadDict(string name) => Read(name).AsDict();
 
         public static List<object> ReadList(string name) => Read(name).AsList();
