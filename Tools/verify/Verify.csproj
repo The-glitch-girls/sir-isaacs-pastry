@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Verificación de compilación SIN abrir Unity: compila Assets/Scripts contra
+    las DLL del editor instalado. No reemplaza al editor (no importa assets
+    ni ejecuta el juego), pero detecta errores de C# rápido.
+
+    Uso:
+      UNITY_EDITOR_DATA=/ruta/a/Unity/Editor/Data dotnet build Tools/verify
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AssemblyName>SirIsaac.Verify</AssemblyName>
+    <NoWarn>CS0649;CS0414</NoWarn>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <UnityData Condition="'$(UNITY_EDITOR_DATA)' != ''">$(UNITY_EDITOR_DATA)</UnityData>
+    <UnityData Condition="'$(UnityData)' == ''">$(HOME)/unity/6000.0.85f2/Editor/Data</UnityData>
+    <UguiDll>$(UnityData)/Resources/PackageManager/ProjectTemplates/libcache/com.unity.template.2d-cross-platform-5.1.0/ScriptAssemblies/UnityEngine.UI.dll</UguiDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/Scripts/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(UnityData)/Managed/UnityEngine/*.dll" Exclude="$(UnityData)/Managed/UnityEngine/UnityEditor*.dll;$(UnityData)/Managed/UnityEngine/UnityEngine.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(UguiDll)">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
