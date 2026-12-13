@@ -67,6 +67,24 @@ namespace SirIsaac.Game
             customerComplaint = Add(null, -10f, Bus.Sfx);
             // The click must still sound while the pause menu holds the listener paused.
             click.source.ignoreListenerPause = true;
+            LoadSettings();
+        }
+
+        // ---- Persistence (user://audio_settings.cfg in Godot) ----
+        readonly SaveStore settings = new SaveStore("audio_settings.json");
+
+        void LoadSettings()
+        {
+            settings.Load();
+            MusicVolume = Mathf.Clamp01(JsonExt.ToFloat(settings.GetValue("audio", "music_volume", 1f)));
+            SfxVolume = Mathf.Clamp01(JsonExt.ToFloat(settings.GetValue("audio", "sfx_volume", 1f)));
+            ApplyAll();
+        }
+
+        void SaveSetting(string key, float value)
+        {
+            settings.SetValue("audio", key, value);
+            settings.Save();
         }
 
         Player Add(string clip, float db, Bus bus)
@@ -189,12 +207,14 @@ namespace SirIsaac.Game
         {
             MusicVolume = Mathf.Clamp01(volume);
             ApplyAll();
+            SaveSetting("music_volume", MusicVolume);
         }
 
         public void SetSfxVolume(float volume)
         {
             SfxVolume = Mathf.Clamp01(volume);
             ApplyAll();
+            SaveSetting("sfx_volume", SfxVolume);
         }
 
         /// <summary>Freezes every sound but the UI click while the game is paused.</summary>
