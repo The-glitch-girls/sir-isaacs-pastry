@@ -61,7 +61,10 @@ Thumbs.db
 /Tools/verify/obj/
 /Tools/verify-tests/bin/
 /Tools/verify-tests/obj/
+/Tools/verify-editor/bin/
+/Tools/verify-editor/obj/
 
 # Compile check project used by Tools/verify.sh
 !/Tools/verify/Verify.csproj
 !/Tools/verify-tests/VerifyTests.csproj
+!/Tools/verify-editor/VerifyEditor.csproj

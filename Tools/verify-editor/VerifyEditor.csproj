@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Compile check for the editor tools (Assets/Editor) without opening Unity.
+    Builds them against the game scripts and the editor modules.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AssemblyName>SirIsaac.VerifyEditor</AssemblyName>
+    <NoWarn>CS0649;CS0414</NoWarn>
+    <UnityData Condition="'$(UNITY_EDITOR_DATA)' != ''">$(UNITY_EDITOR_DATA)</UnityData>
+    <UnityData Condition="'$(UnityData)' == ''">$(HOME)/unity/6000.0.85f2/Editor/Data</UnityData>
+    <UguiDll>$(UnityData)/Resources/PackageManager/ProjectTemplates/libcache/com.unity.template.2d-cross-platform-5.1.0/ScriptAssemblies/UnityEngine.UI.dll</UguiDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/Editor/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../verify/Verify.csproj" />
+    <Reference Include="$(UnityData)/Managed/UnityEngine/*.dll" Exclude="$(UnityData)/Managed/UnityEngine/UnityEngine.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(UguiDll)">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
