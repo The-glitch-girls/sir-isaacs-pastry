@@ -7,3 +7,7 @@ if [ -z "$DOTNET" ]; then
   if command -v dotnet >/dev/null 2>&1; then DOTNET=dotnet; else DOTNET="$HOME/.dotnet/dotnet"; fi
 fi
 "$DOTNET" build Tools/verify -nologo -v q -clp:NoSummary "$@"
+# The tests need the game scripts, so they build second
+if [ -d Assets/Tests ]; then
+  "$DOTNET" build Tools/verify-tests -nologo -v q -clp:NoSummary "$@"
+fi

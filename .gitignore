@@ -62,3 +62,4 @@ Thumbs.db
 
 # Compile check project used by Tools/verify.sh
 !/Tools/verify/Verify.csproj
+!/Tools/verify-tests/VerifyTests.csproj

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Compile check for the test assemblies without opening Unity. It builds
+    Assets/Tests against the game scripts (Tools/verify), NUnit from the
+    installed editor and small stand-ins for the Unity Test Framework
+    attributes (Stubs.cs). It does not run the tests: use the Test Runner
+    window or game-ci for that.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AssemblyName>SirIsaac.VerifyTests</AssemblyName>
+    <NoWarn>CS0649;CS0414</NoWarn>
+    <UnityData Condition="'$(UNITY_EDITOR_DATA)' != ''">$(UNITY_EDITOR_DATA)</UnityData>
+    <UnityData Condition="'$(UnityData)' == ''">$(HOME)/unity/6000.0.85f2/Editor/Data</UnityData>
+    <UguiDll>$(UnityData)/Resources/PackageManager/ProjectTemplates/libcache/com.unity.template.2d-cross-platform-5.1.0/ScriptAssemblies/UnityEngine.UI.dll</UguiDll>
+    <NUnitDll>$(UnityData)/Resources/PackageManager/BuiltInPackages/com.unity.ext.nunit/net40/unity-custom/nunit.framework.dll</NUnitDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/Tests/**/*.cs" />
+    <Compile Include="Stubs.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../verify/Verify.csproj" />
+    <Reference Include="$(UnityData)/Managed/UnityEngine/*.dll" Exclude="$(UnityData)/Managed/UnityEngine/UnityEditor*.dll;$(UnityData)/Managed/UnityEngine/UnityEngine.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(UguiDll)">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(NUnitDll)">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
