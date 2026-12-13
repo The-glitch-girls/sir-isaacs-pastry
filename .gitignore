@@ -59,6 +59,8 @@ Thumbs.db
 # Verificación local de compilación (Tools/verify)
 /Tools/verify/bin/
 /Tools/verify/obj/
+/Tools/verify-tests/bin/
+/Tools/verify-tests/obj/
 
 # Compile check project used by Tools/verify.sh
 !/Tools/verify/Verify.csproj
