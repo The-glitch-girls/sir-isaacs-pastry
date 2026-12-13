@@ -31,6 +31,23 @@ namespace SirIsaac.Game
         Button btnListen;
         AudioSource sfxEntering;
 
+        /// <summary>Godot self_modulate: a tint multiplied with the patience color (modulate).</summary>
+        Color selfModulate = Color.white;
+        Color modulate = Color.white;
+
+        public Color SelfModulate
+        {
+            get => selfModulate;
+            set { selfModulate = value; ApplyColor(); }
+        }
+
+        Color Modulate
+        {
+            set { modulate = value; ApplyColor(); }
+        }
+
+        void ApplyColor() => sprite.color = modulate * selfModulate;
+
         public string characterId;
         public string moodId;
         public Dictionary<string, object> texts;
@@ -229,19 +246,19 @@ namespace SirIsaac.Game
             switch (currentPatienceLevel)
             {
                 case 0:
-                    sprite.color = Color.white;
+                    Modulate = Color.white;
                     break;
                 case 1:
-                    sprite.color = new Color(0.95f, 0.95f, 0.9f);
+                    Modulate = new Color(0.95f, 0.95f, 0.9f);
                     ShowImpatienceIndicator("...");
                     break;
                 case 2:
-                    sprite.color = new Color(0.9f, 0.85f, 0.8f);
+                    Modulate = new Color(0.9f, 0.85f, 0.8f);
                     ShowImpatienceIndicator("?");
                     ShakeCustomer();
                     break;
                 case 3:
-                    sprite.color = new Color(1f, 0.8f, 0.75f);
+                    Modulate = new Color(1f, 0.8f, 0.75f);
                     ShowImpatienceIndicator("!");
                     ShakeCustomer();
                     break;
@@ -276,7 +293,7 @@ namespace SirIsaac.Game
             wait = 0f;
             patienceTime = 0f;
             currentPatienceLevel = 0;
-            sprite.color = Color.white;
+            Modulate = Color.white;
             StopIdleAnimation();
         }
 
