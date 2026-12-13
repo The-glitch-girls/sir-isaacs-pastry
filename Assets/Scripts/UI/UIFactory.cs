@@ -159,13 +159,14 @@ namespace SirIsaac.UI
             return btn;
         }
 
-        /// <summary>Botón con el arte interact-btn y un texto centrado (247x76 en Godot).</summary>
-        public static Button InteractButton(Transform parent, string name, string text, float x, float y, int fontSize = 22, Color? color = null)
+        /// <summary>Button with the interact-btn art and a centered InteractionButtonLabels text.</summary>
+        public static Button InteractButton(Transform parent, string name, string text, float x, float y, float w = 0, float h = 0)
         {
-            var btn = TextureButton(parent, name, Assets.Ui("interact-btn"), Assets.Ui("interact-btn-pressed"), x, y);
+            var btn = TextureButton(parent, name, Assets.Ui("interact-btn"), Assets.Ui("interact-btn-pressed"), x, y, w, h);
             var size = ((RectTransform)btn.transform).sizeDelta;
-            var label = Label(btn.transform, "Label", text, Assets.Macondo, fontSize, color ?? new Color32(0xff, 0xf4, 0xdc, 0xff),
+            var label = Label(btn.transform, "Label", text, Assets.Macondo, 24, Color.white,
                 0, 0, size.x, size.y, TextAnchor.MiddleCenter);
+            UITheme.InteractionButton.Apply(label);
             label.horizontalOverflow = HorizontalWrapMode.Overflow;
             return btn;
         }
