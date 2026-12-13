@@ -1,0 +1,27 @@
+# Normaliza finales de línea
+* text=auto
+
+# Código y datos
+*.cs text diff=csharp eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.shader text eol=lf
+*.py text eol=lf
+
+# Archivos YAML de Unity: texto, fusión inteligente
+*.unity text merge=unityyamlmerge eol=lf
+*.prefab text merge=unityyamlmerge eol=lf
+*.asset text merge=unityyamlmerge eol=lf
+*.mat text merge=unityyamlmerge eol=lf
+*.anim text merge=unityyamlmerge eol=lf
+*.controller text merge=unityyamlmerge eol=lf
+*.meta text merge=unityyamlmerge eol=lf
+
+# Binarios
+*.png binary
+*.jpg binary
+*.ttf binary
+*.otf binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
