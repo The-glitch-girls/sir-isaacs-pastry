@@ -1,0 +1,42 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace SirIsaac.Core
+{
+    /// <summary>
+    /// Equivalente a FileHelper.read_data_from_file: lee un JSON de
+    /// Assets/Resources/Data y lo guarda en caché.
+    /// </summary>
+    public static class DataLoader
+    {
+        static readonly Dictionary<string, object> cache = new Dictionary<string, object>();
+
+        /// <summary>name sin extensión, por ejemplo "days".</summary>
+        public static object Read(string name)
+        {
+            if (cache.TryGetValue(name, out var cached)) return JsonExt.DeepCopy(cached);
+            var asset = Resources.Load<TextAsset>("Data/" + name);
+            if (asset == null)
+            {
+                Debug.LogError("No se pudo abrir el archivo JSON: Data/" + name);
+                return null;
+            }
+            object data;
+            try
+            {
+                data = MiniJson.Parse(asset.text);
+            }
+            catch (System.FormatException e)
+            {
+                Debug.LogError("Error al parsear el JSON: Data/" + name + " — " + e.Message);
+                return null;
+            }
+            cache[name] = data;
+            return JsonExt.DeepCopy(data);
+        }
+
+        public static Dictionary<string, object> ReadDict(string name) => Read(name).AsDict();
+
+        public static List<object> ReadList(string name) => Read(name).AsList();
+    }
+}
