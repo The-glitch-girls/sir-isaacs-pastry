@@ -10,12 +10,21 @@ namespace SirIsaac.Core
     /// </summary>
     public class SaveStore
     {
+        /// <summary>
+        /// Folder for save files. Null means Application.persistentDataPath;
+        /// tests point it to a temporary folder so they never touch real saves.
+        /// </summary>
+        public static string RootOverride;
+
+        /// <summary>Folder where save files are written.</summary>
+        public static string Root => string.IsNullOrEmpty(RootOverride) ? Application.persistentDataPath : RootOverride;
+
         readonly string path;
         Dictionary<string, object> data = new Dictionary<string, object>();
 
         public SaveStore(string fileName)
         {
-            path = Path.Combine(Application.persistentDataPath, fileName);
+            path = Path.Combine(Root, fileName);
         }
 
         public string FilePath => path;
