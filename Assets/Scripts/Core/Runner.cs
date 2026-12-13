@@ -1,0 +1,119 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace SirIsaac.Core
+{
+    /// <summary>
+    /// Objeto persistente que mueve los tweens, las corrutinas y los
+    /// temporizadores (create_tween, create_timer y Timer de Godot).
+    /// </summary>
+    public class Runner : MonoBehaviour
+    {
+        static Runner instance;
+        readonly List<Tween> tweens = new List<Tween>();
+        readonly List<Tween> pending = new List<Tween>();
+
+        public static Runner Instance
+        {
+            get
+            {
+                if (instance == null)
+                {
+                    var go = new GameObject("Runner");
+                    DontDestroyOnLoad(go);
+                    instance = go.AddComponent<Runner>();
+                }
+                return instance;
+            }
+        }
+
+        /// <summary>create_tween(): el tween muere si su dueño se destruye.</summary>
+        public static Tween Tween(UnityEngine.Object owner = null, bool unscaled = false)
+        {
+            var t = new Tween(owner, unscaled);
+            Instance.pending.Add(t);
+            return t;
+        }
+
+        public static Coroutine Run(IEnumerator routine) => Instance.StartCoroutine(routine);
+
+        public static void Stop(Coroutine routine)
+        {
+            if (routine != null && instance != null) instance.StopCoroutine(routine);
+        }
+
+        /// <summary>get_tree().create_timer(seconds).timeout.connect(action)</summary>
+        public static Coroutine After(float seconds, Action action, UnityEngine.Object owner = null, bool unscaled = false)
+        {
+            bool bound = owner != null;
+            return Run(AfterRoutine(seconds, action, owner, bound, unscaled));
+        }
+
+        static IEnumerator AfterRoutine(float seconds, Action action, UnityEngine.Object owner, bool bound, bool unscaled)
+        {
+            if (unscaled) yield return new WaitForSecondsRealtime(seconds);
+            else yield return new WaitForSeconds(seconds);
+            if (bound && owner == null) yield break;
+            action?.Invoke();
+        }
+
+        /// <summary>Timer de Godot con autostart y one_shot = false.</summary>
+        public static TimerHandle Every(float seconds, Action action, UnityEngine.Object owner = null)
+        {
+            var handle = new TimerHandle();
+            handle.routine = Run(EveryRoutine(seconds, action, owner, owner != null, handle));
+            return handle;
+        }
+
+        static IEnumerator EveryRoutine(float seconds, Action action, UnityEngine.Object owner, bool bound, TimerHandle handle)
+        {
+            var wait = new WaitForSeconds(seconds);
+            while (!handle.Stopped)
+            {
+                yield return wait;
+                if (handle.Stopped || (bound && owner == null)) yield break;
+                action?.Invoke();
+            }
+        }
+
+        void Update()
+        {
+            if (pending.Count > 0)
+            {
+                tweens.AddRange(pending);
+                pending.Clear();
+            }
+            float dt = Time.deltaTime;
+            float udt = Time.unscaledDeltaTime;
+            for (int i = tweens.Count - 1; i >= 0; i--)
+            {
+                bool alive;
+                try
+                {
+                    alive = tweens[i].Tick(dt, udt);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogException(e);
+                    alive = false;
+                }
+                if (!alive) tweens.RemoveAt(i);
+            }
+        }
+    }
+
+    public class TimerHandle
+    {
+        internal Coroutine routine;
+        public bool Stopped { get; private set; }
+
+        public void Stop()
+        {
+            if (Stopped) return;
+            Stopped = true;
+            Runner.Stop(routine);
+        }
+    }
+}
