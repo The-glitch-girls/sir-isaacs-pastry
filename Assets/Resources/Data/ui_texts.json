@@ -1,0 +1,85 @@
+{
+  "intro": {
+    "es": [
+      "¡Bienvenido a mi cafeteria! Te preguntarás qué hace Isaac Newton con un mandil y preparando pasteles.",
+      "Pues, descubrí mi pasión por la pastelería cuando me cayó una manzana en la cabeza mientras descansaba bajo un manzanero.",
+      "Durante los siguientes minutos, llegaran mis mejores clientes para degustar de mis deliciosas preparaciones a base de mi fruta favorita, la manzana.",
+      "¡Es hora de abrir!, aquí viene nuestro primer comensal "
+    ],
+    "en": [
+      "Welcome to my pastry! You might be wondering what Isaac Newton is doing wearing an apron and baking pastries.",
+      "Well, I discovered my passion for baking when an apple fell on my head while I was resting under an apple tree.",
+      "Over the next few minutes, my best customers will arrive to enjoy my delicious creations made with my favorite fruit: the apple.",
+      "It's time to open! Here comes our first guest."
+    ],
+    "fr": [
+      "Bienvenue dans mon café!. Tu te demandes peut-être ce que fait Isaac Newton avec un tablier, en train de préparer des pâtisseries.",
+      "Eh bien, j'ai découvert ma passion pour la pâtisserie quand une pomme m'est tombée sur la tête pendant que je me reposais sous un pommier.",
+      "Dans les prochaines minutes, mes meilleurs clients arriveront pour savourer mes délicieuses créations à base de mon fruit préféré : la pomme.",
+      "Il est temps d’ouvrir ! Voici notre premier invité."
+    ]
+  },
+  "skip_intro": {
+    "es": "Omitir intro >",
+    "en": "Skip intro >",
+    "fr": "Passer l'intro >"
+  },
+  "options": {
+    "es": {
+      "opciones": "Opciones",
+      "musica": "Música",
+      "sfx": "SFX",
+      "idioma": "Idioma",
+      "resolucion": "Resolución de Pantalla",
+      "fullscreen": "Pantalla Completa"
+    },
+    "en": {
+      "opciones": "Settings",
+      "musica": "Music",
+      "sfx": "SFX",
+      "idioma": "Language",
+      "resolucion": "Screen Resolution",
+      "fullscreen": "Pantalla Completa"
+    },
+    "fr": {
+      "opciones": "Paramètres",
+      "musica": "Musique",
+      "sfx": "SFX",
+      "idioma": "Langue",
+      "resolucion": "Résolution d’écran",
+      "fullscreen": "Pantalla Completa"
+    }
+  },
+  "languages": [
+    {
+      "name": "Español",
+      "code": "es"
+    },
+    {
+      "name": "English",
+      "code": "en"
+    },
+    {
+      "name": "Français",
+      "code": "fr"
+    }
+  ],
+  "resolutions": [
+    [
+      1920,
+      1080
+    ],
+    [
+      1600,
+      900
+    ],
+    [
+      1366,
+      768
+    ],
+    [
+      1280,
+      720
+    ]
+  ]
+}
