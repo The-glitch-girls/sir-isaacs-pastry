@@ -24,6 +24,7 @@ TEXT = "TextScriptImporter:\n  externalObjects: {}\n" + TAIL
 SHADER = ("ShaderImporter:\n  externalObjects: {}\n  defaultTextures: []\n"
           "  nonModifiableTextures: []\n" + TAIL)
 SCENE = DEFAULT
+ASMDEF = "AssemblyDefinitionImporter:\n  externalObjects: {}\n" + TAIL
 
 FONT = """TrueTypeFontImporter:
   externalObjects: {}
@@ -180,6 +181,8 @@ def body_for(path, is_dir):
         return SCRIPT
     if ext in (".json", ".txt", ".md", ".csv", ".xml", ".bytes"):
         return TEXT
+    if ext == ".asmdef":
+        return ASMDEF
     if ext == ".shader":
         return SHADER
     if ext in (".png", ".jpg", ".jpeg", ".tga"):
