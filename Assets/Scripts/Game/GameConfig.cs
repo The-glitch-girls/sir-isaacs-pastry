@@ -12,6 +12,10 @@ namespace SirIsaac.Game
         /// <summary>Ingredients that pass over the table (days.json can override it).</summary>
         public const int IngredientsArraySize = 20;
         public const float TimeLeft = 180f;
+        /// <summary>Ingredient movements ("gravity") a day can use in days.json.</summary>
+        public static readonly string[] Movements = { "conveyor", "reverse", "wind", "rain", "float" };
+        /// <summary>Movement of days that pick one of their "movements" per ingredient.</summary>
+        public const string MixMovement = "mix";
         public const string LeaderboardInternalName = "Sir Isaac's Pastry and Apple's Ranking";
     }
 

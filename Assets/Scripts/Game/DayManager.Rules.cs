@@ -10,9 +10,9 @@ namespace SirIsaac.Game
         public string PickMovement()
         {
             string movement = JsonExt.ToStr(GetValue("movement", "conveyor"));
-            if (movement != "mix") return movement;
+            if (movement != GameConfig.MixMovement) return movement;
             var options = GetDay().StrList("movements");
-            if (options.Count == 0) options.Add("conveyor");
+            if (options.Count == 0) options.Add(GameConfig.Movements[0]);
             return options.PickRandom();
         }
 
