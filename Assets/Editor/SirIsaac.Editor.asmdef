@@ -1,0 +1,18 @@
+{
+    "name": "SirIsaac.Editor",
+    "rootNamespace": "SirIsaac.EditorTools",
+    "references": [
+        "SirIsaac.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
