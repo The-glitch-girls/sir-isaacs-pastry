@@ -17,6 +17,7 @@ namespace SirIsaac.Game
         Stage stage;
         RectTransform gameHud;
         RectTransform heartsContainer;
+        RectTransform hudContainer;
         Text timerLabel;
         Outline timerOutline;
         RectTransform messageTexture;
@@ -95,6 +96,7 @@ namespace SirIsaac.Game
         void BuildHud()
         {
             var container = UIFactory.Rect(gameHud, "HUDContainer", 416.5f, 15f, 287f, 64f);
+            hudContainer = container;
             var h = Layout.HBox(container, 2f, TextAnchor.LowerLeft);
             var fit = container.gameObject.AddComponent<ContentSizeFitter>();
             fit.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
@@ -108,6 +110,16 @@ namespace SirIsaac.Game
 
             timerLabel = UIFactory.Label(container, "TimerLabel", "03:00", Assets.Macondo, 49, TimerColor, 0, 0, 0, 0, TextAnchor.LowerCenter, false);
             timerOutline = UIFactory.AddOutline(timerLabel, TimerOutline, 10f);
+        }
+
+        /// <summary>Horizontal span of hearts + clock in stage pixels (min x, max x).</summary>
+        public Vector2 HudSpan
+        {
+            get
+            {
+                float x = hudContainer.GetPos().x;
+                return new Vector2(x, x + hudContainer.sizeDelta.x);
+            }
         }
 
         void UpdateHearts(int current, int maxLives)
