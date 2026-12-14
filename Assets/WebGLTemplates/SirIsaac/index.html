@@ -92,6 +92,10 @@
         // Saves are written to persistentDataPath (IndexedDB on the web); sync them
         // so progress, tips and settings survive a reload.
         autoSyncPersistentDataPath: true,
+        // Render at CSS pixels. With the default (window.devicePixelRatio) the
+        // game drew at 2x on high-DPI screens (Retina Macs) while the canvas kept
+        // its 1x size, so only a zoomed part of the screen was visible.
+        devicePixelRatio: 1,
       };
 
 #if BACKGROUND_FILENAME
