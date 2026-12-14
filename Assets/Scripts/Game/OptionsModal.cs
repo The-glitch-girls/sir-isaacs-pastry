@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using SirIsaac.Core;
 using SirIsaac.UI;
 
 namespace SirIsaac.Game
@@ -33,6 +34,7 @@ namespace SirIsaac.Game
         Text title, labelMusic, labelSfx, labelLanguage, labelResolution;
         Slider musicSlider, sfxSlider;
         OptionButton screenButton, languageButton;
+        Button accessibilityButton;
 
         public static OptionsModal Create(Transform parent)
         {
@@ -70,6 +72,13 @@ namespace SirIsaac.Game
             labelResolution.horizontalOverflow = HorizontalWrapMode.Overflow;
             labelLanguage = UIFactory.Label(root, "LabelIdioma", "Idioma", font, 32, Color.black, 395f, 404f, 160f, 39f, TextAnchor.UpperLeft);
             labelLanguage.horizontalOverflow = HorizontalWrapMode.Overflow;
+
+            accessibilityButton = UIFactory.InteractButton(root, "Accessibility", "", 452f, 530f, 247f, 76f);
+            UIFactory.OnClick(accessibilityButton, () =>
+            {
+                AudioManager.I.PlayClick();
+                SettingsModal.Create(root);
+            });
 
             // Created last so an open list draws above the labels
             languageButton = Widgets.OptionButton(root, "Idioma", 558f, 406f, 199f, 38f, font, 24);
@@ -114,6 +123,10 @@ namespace SirIsaac.Game
             labelSfx.text = labels[2];
             labelLanguage.text = labels[3];
             labelResolution.text = labels[4];
+            var menu = DataLoader.ReadDict("menu_labels");
+            string lang = GlobalManager.I.gameLanguage;
+            UIFactory.ButtonLabel(accessibilityButton).text =
+                (menu.ContainsKey(lang) ? menu.Dict(lang) : menu.Dict("es")).Dict("settings").Str("button", "Accesibilidad");
         }
 
         void OnExitPressed() => GameController.I.LoadMainMenu();
