@@ -447,6 +447,7 @@ namespace SirIsaac.Game
 
         void StartConfettiCelebration()
         {
+            if (AccessibilitySettings.ReducedMotion) return;
             if (confettiContainer != null) Destroy(confettiContainer.gameObject);
             confettiContainer = UIFactory.Full(Root, "ConfettiContainer");
             confettiTimer?.Stop();
