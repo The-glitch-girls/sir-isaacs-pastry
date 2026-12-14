@@ -37,6 +37,17 @@ namespace SirIsaac.Core
             return t;
         }
 
+        /// <summary>
+        /// Kills the running and pending tweens bound to an owner, for objects
+        /// that are recycled instead of destroyed.
+        /// </summary>
+        public static void KillTweensOf(UnityEngine.Object owner)
+        {
+            if (owner == null || instance == null) return;
+            foreach (var t in instance.tweens) if (t.Owner == owner) t.Kill();
+            foreach (var t in instance.pending) if (t.Owner == owner) t.Kill();
+        }
+
         public static Coroutine Run(IEnumerator routine) => Instance.StartCoroutine(routine);
 
         public static void Stop(Coroutine routine)

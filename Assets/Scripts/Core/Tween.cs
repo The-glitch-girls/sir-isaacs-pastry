@@ -112,6 +112,8 @@ namespace SirIsaac.Core
         public bool Unscaled { get; set; }
         public bool IsRunning => !killed && !finished;
         public bool IsValid => !killed;
+        /// <summary>Object whose destruction kills the tween (null when unbound).</summary>
+        public UnityEngine.Object Owner => owner;
         public event Action Finished;
 
         internal Tween(UnityEngine.Object owner, bool unscaled)
