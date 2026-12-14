@@ -35,6 +35,16 @@ namespace SirIsaac.Core
             return JsonExt.DeepCopy(data);
         }
 
+        /// <summary>
+        /// The cached data itself, without the defensive copy of Read. Callers
+        /// must not modify it; use it for texts and other read-only lookups.
+        /// </summary>
+        public static Dictionary<string, object> ReadShared(string name)
+        {
+            if (!cache.ContainsKey(name) && Read(name) == null) return new Dictionary<string, object>();
+            return cache[name].AsDict();
+        }
+
         /// <summary>Forgets every parsed file so the next read sees edits made in the editor.</summary>
         public static void ClearCache() => cache.Clear();
 
