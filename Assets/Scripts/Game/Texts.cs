@@ -40,6 +40,12 @@ namespace SirIsaac.Game
         /// <summary>menu_labels.json entry for the current language.</summary>
         public static string Menu(string key) => ForLang(menu).Str(key, key);
 
+        /// <summary>
+        /// menu_labels.json for the current language (Spanish when missing).
+        /// Shared data: read it, never modify it.
+        /// </summary>
+        public static Dictionary<string, object> MenuLabels => ForLang(menu);
+
         /// <summary>menu_labels.json → "days" section (DayManager.label in Godot).</summary>
         public static string Day(string key) => ForLang(menu).Dict("days").Str(key, key);
 

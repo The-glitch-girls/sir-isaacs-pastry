@@ -25,9 +25,7 @@ namespace SirIsaac.Game
 
         void Build(RectTransform root)
         {
-            var menu = DataLoader.ReadDict("menu_labels");
-            string lang = GlobalManager.I.gameLanguage;
-            labels = (menu.ContainsKey(lang) ? menu.Dict(lang) : menu.Dict("es")).Dict("settings");
+            labels = Texts.MenuLabels.Dict("settings");
 
             var bg = UIFactory.Image(root, "Background", Assets.Background("level1"), 0f, 0f, 1152f, 648f);
             bg.raycastTarget = true;

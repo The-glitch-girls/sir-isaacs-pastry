@@ -97,9 +97,7 @@ namespace SirIsaac.Game
         /// <summary>Pause texts from menu_labels.json → "pause".</summary>
         static string PauseLabel(string key, string fallback)
         {
-            var labels = Core.DataLoader.ReadDict("menu_labels");
-            var lang = labels.ContainsKey(Texts.Lang) ? labels.Dict(Texts.Lang) : labels.Dict("es");
-            return lang.Dict("pause").Str(key, fallback);
+            return Texts.MenuLabels.Dict("pause").Str(key, fallback);
         }
 
         void HidePauseScreen()

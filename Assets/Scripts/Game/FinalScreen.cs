@@ -58,8 +58,7 @@ namespace SirIsaac.Game
 
         void Build()
         {
-            var labels = DataLoader.ReadDict("menu_labels");
-            menuLabels = labels.ContainsKey(Texts.Lang) ? labels.Dict(Texts.Lang) : labels.Dict("es");
+            menuLabels = Texts.MenuLabels;
 
             bg = UIFactory.Image(Root, "Background", Assets.Background("bad_score_bg"), 0f, 0f, 1154f, 648f);
             bg.raycastTarget = true;

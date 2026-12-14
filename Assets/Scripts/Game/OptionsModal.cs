@@ -123,10 +123,7 @@ namespace SirIsaac.Game
             labelSfx.text = labels[2];
             labelLanguage.text = labels[3];
             labelResolution.text = labels[4];
-            var menu = DataLoader.ReadDict("menu_labels");
-            string lang = GlobalManager.I.gameLanguage;
-            UIFactory.ButtonLabel(accessibilityButton).text =
-                (menu.ContainsKey(lang) ? menu.Dict(lang) : menu.Dict("es")).Dict("settings").Str("button", "Accesibilidad");
+            UIFactory.ButtonLabel(accessibilityButton).text = Texts.MenuLabels.Dict("settings").Str("button", "Accesibilidad");
         }
 
         void OnExitPressed() => GameController.I.LoadMainMenu();
