@@ -63,6 +63,29 @@ namespace SirIsaac.UI
             return slider;
         }
 
+        /// <summary>
+        /// Switch that shows its state as text ("On" / "Off") and with a filled
+        /// or empty box, so the state never depends on color alone.
+        /// </summary>
+        public static Button Switch(Transform parent, string name, float x, float y, float w, float h, Font font, int fontSize,
+            bool value, string onText, string offText, Action<bool> changed)
+        {
+            var btn = UIFactory.FlatButton(parent, name, "", x, y, w, h,
+                StyleBox.Rounded(PanelColor, 3), StyleBox.Rounded(HoverColor, 3), StyleBox.Rounded(HoverColor, 3), null,
+                font, fontSize, new Color(0.875f, 0.875f, 0.875f));
+            var label = UIFactory.ButtonLabel(btn);
+            bool state = value;
+            void Refresh() => label.text = (state ? "[x] " : "[  ] ") + (state ? onText : offText);
+            Refresh();
+            UIFactory.OnClick(btn, () =>
+            {
+                state = !state;
+                Refresh();
+                changed?.Invoke(state);
+            });
+            return btn;
+        }
+
         /// <summary>OptionButton: shows the selected item and opens a list below it.</summary>
         public static OptionButton OptionButton(Transform parent, string name, float x, float y, float w, float h, Font font, int fontSize)
         {
