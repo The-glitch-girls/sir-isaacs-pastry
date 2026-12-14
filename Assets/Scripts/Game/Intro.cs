@@ -63,11 +63,32 @@ namespace SirIsaac.Game
 
             var panel = UIFactory.Image(Root, "TextureRect", Assets.Ui("intro_text"), 29f, 351f, 1266f, 428f).rectTransform;
             panel.SetScale(new Vector2(0.575f, 0.575f));
-            textIntro = UIFactory.Label(panel, "text_intro", "", null, 90, Color.white, 89f, 59f, 1080f, 303f, TextAnchor.UpperLeft);
+            // Text area inside the paper, with padding on every side. The play
+            // arrow sits at the bottom right, so the right padding is wider.
+            // Local units: the panel is drawn at 0.575 of its 1266x428 size.
+            textIntro = UIFactory.Label(panel, "text_intro", "", null, 80, Color.white, 90f, 52f, 990f, 320f, TextAnchor.UpperLeft);
             var style = UITheme.Tutorial;
-            style.size = 90;
+            style.size = 80;
             style.Apply(textIntro);
             textIntro.horizontalOverflow = HorizontalWrapMode.Wrap;
+            textIntro.verticalOverflow = VerticalWrapMode.Truncate;
+            // Shrink the font until the longest page fits, so no page spills out
+            // while it is typed (a best fit would resize on every letter).
+            int fitted = 80;
+            foreach (var pages in Texts.Values)
+            foreach (var page in pages)
+            {
+                textIntro.text = page;
+                for (int size = fitted; size >= 44; size -= 2)
+                {
+                    textIntro.fontSize = size;
+                    if (textIntro.preferredHeight <= 320f) break;
+                    fitted = size - 2;
+                }
+                fitted = Mathf.Min(fitted, textIntro.fontSize);
+            }
+            textIntro.fontSize = fitted;
+            textIntro.text = "";
 
             btnStart = UIFactory.TextureButton(Root, "Comenzar_Game", Assets.Ui("playbtn"), null, 680f, 521f, 39f, 39f);
             ((RectTransform)btnStart.transform).SetScale(new Vector2(1.2f, 1.2f));

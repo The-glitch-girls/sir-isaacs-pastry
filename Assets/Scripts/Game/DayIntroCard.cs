@@ -43,12 +43,18 @@ namespace SirIsaac.Game
             var paper = paperImg.rectTransform;
             paper.SetPivotKeepPos(paperSize / 2f);
 
-            var vbox = UIFactory.Rect(paper, "VBox", 120f, 146f, paperSize.x - 240f, 420f);
+            // Inside the torn paper (opaque from about x 68 to 829 and y 108 to 643
+            // of the 900x800 image), with a wide margin on every side.
+            var vbox = UIFactory.Rect(paper, "VBox", 165f, 146f, paperSize.x - 330f, 392f);
             Layout.VBox(vbox, new RectOffset(), 10f);
 
             AddLabel(vbox, dm.Label("day") + " " + (dm.currentDayIdx + 1), Assets.Macondo, 40, Brown);
             AddLabel(vbox, dm.GetText(day, "title"), Assets.Macondo, 32, Red);
-            AddLabel(vbox, dm.GetText(day, "description"), Assets.Baskerville, 16, Brown);
+            var description = AddLabel(vbox, dm.GetText(day, "description"), Assets.Baskerville, 17, Brown);
+            description.resizeTextForBestFit = true;
+            description.resizeTextMinSize = 12;
+            description.resizeTextMaxSize = 17;
+            Layout.Element(description, preferredHeight: 64f, minHeight: 64f);
 
             // Day stats side by side, spaced apart (no separator glyphs)
             int secs = day.Int("time", 180);
@@ -67,7 +73,7 @@ namespace SirIsaac.Game
                 var grid = center.gameObject.AddComponent<GridLayoutGroup>();
                 grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
                 grid.constraintCount = 2;
-                grid.cellSize = new Vector2(308f, 62f);
+                grid.cellSize = new Vector2(276f, 62f);
                 grid.spacing = new Vector2(14f, 4f);
                 grid.childAlignment = TextAnchor.UpperCenter;
                 foreach (var kv in dm.characterRules)
@@ -75,7 +81,7 @@ namespace SirIsaac.Game
                     var row = UIFactory.Rect(center, kv.Key);
                     UIFactory.Image(row, "Face", Assets.Customer(kv.Key + "_happy"), 0f, 0f, 52f, 62f, true);
                     UIFactory.Label(row, "Rule", kv.Value.AsDict().Dict("text").Tr(Texts.Lang), Assets.Baskerville, 13, Brown,
-                        58f, 0f, 250f, 62f, TextAnchor.MiddleLeft);
+                        58f, 0f, 216f, 62f, TextAnchor.MiddleLeft);
                 }
             }
 
@@ -98,9 +104,9 @@ namespace SirIsaac.Game
             Layout.Element(label, minHeight: 30f);
         }
 
-        static void AddLabel(RectTransform parent, string text, Font font, int size, Color color)
+        static Text AddLabel(RectTransform parent, string text, Font font, int size, Color color)
         {
-            UIFactory.Label(parent, "Label", text, font, size, color, 0f, 0f, 660f, 0f, TextAnchor.UpperCenter);
+            return UIFactory.Label(parent, "Label", text, font, size, color, 0f, 0f, 570f, 0f, TextAnchor.UpperCenter);
         }
 
         void OnStartPressed()
