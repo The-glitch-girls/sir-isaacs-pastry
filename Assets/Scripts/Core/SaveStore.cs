@@ -19,29 +19,31 @@ namespace SirIsaac.Core
         /// <summary>Folder where save files are written.</summary>
         public static string Root => string.IsNullOrEmpty(RootOverride) ? Application.persistentDataPath : RootOverride;
 
-        readonly string path;
+        readonly string fileName;
         Dictionary<string, object> data = new Dictionary<string, object>();
 
+        // The path is resolved on use, not here: Unity forbids reading
+        // Application.persistentDataPath from a MonoBehaviour field initializer.
         public SaveStore(string fileName)
         {
-            path = Path.Combine(Root, fileName);
+            this.fileName = fileName;
         }
 
-        public string FilePath => path;
+        public string FilePath => Path.Combine(Root, fileName);
 
         /// <summary>Devuelve false si el archivo no existe o no se puede leer (cfg.load != OK).</summary>
         public bool Load()
         {
             data = new Dictionary<string, object>();
-            if (!File.Exists(path)) return false;
+            if (!File.Exists(FilePath)) return false;
             try
             {
-                data = MiniJson.Parse(File.ReadAllText(path)).AsDict();
+                data = MiniJson.Parse(File.ReadAllText(FilePath)).AsDict();
                 return true;
             }
             catch (System.Exception e)
             {
-                Debug.LogWarning("No se pudo leer " + path + ": " + e.Message);
+                Debug.LogWarning("No se pudo leer " + FilePath + ": " + e.Message);
                 return false;
             }
         }
@@ -50,12 +52,12 @@ namespace SirIsaac.Core
         {
             try
             {
-                Directory.CreateDirectory(Path.GetDirectoryName(path));
-                File.WriteAllText(path, MiniJson.Serialize(data, true));
+                Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
+                File.WriteAllText(FilePath, MiniJson.Serialize(data, true));
             }
             catch (System.Exception e)
             {
-                Debug.LogError("No se pudo guardar " + path + ": " + e.Message);
+                Debug.LogError("No se pudo guardar " + FilePath + ": " + e.Message);
             }
         }
 
