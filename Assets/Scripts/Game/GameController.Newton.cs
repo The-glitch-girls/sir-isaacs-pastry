@@ -208,6 +208,11 @@ namespace SirIsaac.Game
             wobble.Rotation(newtonMoodsSprite, 5f * Mathf.Deg2Rad, 0.1f).SetTrans(Trans.Sine);
             wobble.Rotation(newtonMoodsSprite, -5f * Mathf.Deg2Rad, 0.2f).SetTrans(Trans.Sine);
             wobble.Rotation(newtonMoodsSprite, 0f, 0.1f).SetTrans(Trans.Sine);
+            if (AccessibilitySettings.ReducedMotion)
+            {
+                bounce.Kill();
+                wobble.Kill();
+            }
 
             // Cooking particles
             var particleTimer = Runner.Every(0.15f, () =>
