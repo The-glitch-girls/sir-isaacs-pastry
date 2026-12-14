@@ -177,6 +177,47 @@ comportamiento en tiempo de ejecución y el aspecto visual están sin verificar.
 - Tests EditMode y PlayMode, validador de `days.json`, menú de herramientas y
   workflow de CI.
 
+## Versión web (WebGL) en Vercel
+
+El juego se puede exportar para navegador y publicarlo como sitio estático en
+Vercel, así se juega desde un link sin instalar nada. Funciona mejor en
+computadora; en celular aparece un aviso porque está pensado para mouse y teclado.
+
+Requisitos: Unity **6000.0.85f2** con el módulo **Web Build Support** y una
+licencia activa (en Linux, instalado en `~/unity/6000.0.85f2/Editor/Unity`).
+
+1. Con el editor cerrado para este proyecto, genera el build:
+   ```bash
+   bash Tools/build_webgl.sh
+   ```
+   Llama a `SirIsaac.EditorTools.WebGLBuild.Build` en batchmode (también está en
+   el menú **Sir Isaac → Build WebGL**), deja el resultado en `Builds/WebGL/`
+   (carpeta ignorada por git) y copia ahí `Tools/webgl/vercel.json`.
+2. Pruébalo en local:
+   ```bash
+   python3 -m http.server 8080 --directory Builds/WebGL
+   ```
+   y abre <http://localhost:8080>.
+3. Publícalo en Vercel desde la carpeta del build:
+   ```bash
+   cd Builds/WebGL
+   vercel deploy --prod
+   ```
+   La primera vez Vercel pregunta a qué proyecto asociarlo; usa uno nuevo, por
+   ejemplo `sir-isaacs-pastry`.
+
+Cómo está configurado:
+
+- Compresión **Gzip con decompression fallback**: los archivos comprimidos se
+  llaman `.unityweb` y el propio juego los descomprime en JavaScript, así que
+  Vercel no necesita enviar cabeceras `Content-Encoding`.
+- `vercel.json` solo fija el `Content-Type` de los archivos del build y evita
+  que queden en caché versiones viejas.
+- Memoria inicial de 256 MB, que crece según haga falta hasta 2048 MB.
+- Plantilla propia `Assets/WebGLTemplates/SirIsaac`: fondo negro, el juego 16:9
+  (1152×648) ajustado a la ventana, botón de pantalla completa y guardado
+  automático del progreso en el navegador.
+
 ## Contribuir
 
 Ver [CONTRIBUTING.md](CONTRIBUTING.md). Los cambios están en
