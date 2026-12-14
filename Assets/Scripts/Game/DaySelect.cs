@@ -85,6 +85,15 @@ namespace SirIsaac.Game
             colors.disabledColor = Color.white;
             card.colors = colors;
 
+            if (!unlocked && AccessibilitySettings.ColorblindLocks)
+            {
+                // Shape and text, not only a darker paper, tell the day is locked
+                var stripes = UIFactory.Image(card.transform, "LockedStripes", Patterns.Stripes(new Color(0.23f, 0.14f, 0.08f, 0.35f)),
+                    8f, 8f, cardSize.x - 16f, cardSize.y - 16f);
+                stripes.type = Image.Type.Tiled;
+                stripes.pixelsPerUnitMultiplier = 0.5f;
+            }
+
             var vbox = UIFactory.Rect(card.transform, "VBox", 14f, 18f, cardSize.x - 28f, cardSize.y - 36f);
             Layout.VBox(vbox, new RectOffset(), 6f, TextAnchor.UpperCenter);
 
@@ -113,6 +122,7 @@ namespace SirIsaac.Game
             {
                 status = "— " + dm.Label("locked") + " —";
                 statusColor = UIFactory.Hex("#2b2b2b");
+                if (AccessibilitySettings.ColorblindLocks) status = "[X] " + dm.Label("locked").ToUpperInvariant();
             }
             else if (dm.IsCompleted(idx))
             {
