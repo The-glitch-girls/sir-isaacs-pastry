@@ -38,9 +38,11 @@ namespace SirIsaac.Game
 
             // Autoload order of project.godot
             GlobalManager.Create(transform);
-            UILayer.Ensure();
             AudioManager.Create(transform);
+            // UILayer parents itself next to GameController and subscribes to it,
+            // so GameController has to exist first.
             GameController.Create(transform);
+            UILayer.Ensure();
             DayManager.Create(transform);
 
             if (!SkipSplash) SplashScreen.Create();
