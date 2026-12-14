@@ -47,5 +47,18 @@ if [ -n "${SPLIT_DATA_MB:-}" ]; then
     ls -la "$data".part*
   done
 fi
+# Optional: SPLIT_WASM_MB=4 does the same for the wasm file (for upload paths that cap
+# each file, such as the Vercel connector, which accepts about 6 MB per file).
+if [ -n "${SPLIT_WASM_MB:-}" ]; then
+  for wasm in "$OUT"/Build/*.wasm.unityweb "$OUT"/Build/*.wasm; do
+    [ -f "$wasm" ] || continue
+    split -b "${SPLIT_WASM_MB}M" -d -a 2 "$wasm" "$wasm.part"
+    rm "$wasm"
+    count=$(ls "$wasm".part* | wc -l)
+    sed -i "s/var codePartCount = 0;/var codePartCount = $count;/" "$OUT/index.html"
+    grep -q "var codePartCount = $count;" "$OUT/index.html" || { echo "Could not write the wasm part count into index.html" >&2; exit 1; }
+    echo "Split $(basename "$wasm") into $count parts of up to ${SPLIT_WASM_MB} MB"
+  done
+fi
 echo "WebGL build ready in $OUT"
 ls -la "$OUT" "$OUT/Build"
