@@ -97,13 +97,16 @@ namespace SirIsaac.Game
             var vbox = UIFactory.Rect(card.transform, "VBox", 14f, 18f, cardSize.x - 28f, cardSize.y - 36f);
             Layout.VBox(vbox, new RectOffset(), 6f, TextAnchor.UpperCenter);
 
-            Label(vbox, dm.Label("day") + " " + (idx + 1), Assets.Macondo, 34, Brown);
+            var dayLabel = Label(vbox, dm.Label("day") + " " + (idx + 1), Assets.Macondo, 34, Brown);
+            Layout.Element(dayLabel, minHeight: 42f);
             var title = Label(vbox, dm.GetText(day, "title"), Assets.Macondo, 21, UIFactory.Hex("#7a3a1c"));
             Layout.Element(title, minHeight: 52f);
 
             // Day icon: an ingredient that already exists in the game
             var icon = UIFactory.Image(vbox, "Icon", Assets.Ingredient(day.Str("icon", "ing_002")), 0f, 0f, 0f, 92f, true);
-            Layout.Element(icon, minHeight: 92f);
+            // The sprite's own height (hundreds of px) would be its preferred height and
+            // squeeze the labels, so the icon keeps the 92 px slot of the Godot original.
+            Layout.Element(icon, minHeight: 92f, preferredHeight: 92f);
             if (!unlocked)
             {
                 // Grey icon, visible but clearly locked
