@@ -48,3 +48,69 @@ La primera apertura importa todos los assets y tarda unos minutos.
 - Git LFS solo para archivos de más de ~50 MB; hoy ninguno lo necesita.
 - Escenario fijo de 1152×648 escalado a la ventana con bandas negras, igual
   que `canvas_items` + `keep` en Godot.
+
+## Estructura
+
+```
+Assets/
+├── Editor/                 # Menú "Sir Isaac": validar days.json, saves, idioma, saltar a pantallas
+├── Resources/
+│   ├── Art/                # Fondos, sprites, ingredientes, recetas, UI, íconos
+│   ├── Audio/              # Música (music/) y efectos (sfx/)
+│   ├── Config/             # talo_settings.example.json (la clave real no se versiona)
+│   ├── Data/               # JSON del juego: days, recetas, ingredientes, textos es/en/fr
+│   ├── Fonts/              # Macondo y Libre Baskerville (OFL)
+│   └── Shaders/            # Escala de grises y cambio de tono
+├── Scenes/Main.unity       # Escena vacía; GameRoot construye todo
+├── Scripts/
+│   ├── Core/               # JSON, guardado, tweens, timers, pool, animación por keyframes
+│   ├── Data/               # ScriptableObjects (días, recetas, ingredientes, mejoras)
+│   ├── Game/               # Managers, pantallas, nivel de la cafetería, clientes
+│   └── UI/                 # Escenario, fábrica de UI, layout, widgets, estilos
+└── Tests/
+    ├── EditMode/           # Lógica: días, progreso, tienda, gravedad, textos...
+    └── PlayMode/           # Tweens, timers y arranque del juego
+ci/                         # Workflow de GitHub Actions (ver ci/README.md)
+Tools/                      # Verificación de compilación sin Unity y chequeo de datos
+```
+
+Cada script de Godot tiene su equivalente con el mismo nombre en inglés, por
+ejemplo `day_manager.gd` → `DayManager.cs` (repartido en archivos parciales por
+tema) y `final_screen.gd` → `FinalScreen.cs`.
+
+## Cómo agregar un día
+
+Todo el contenido de los días está en `Assets/Resources/Data/days.json`. Para
+agregar uno, copia un día existente al final de la lista `"days"` y cambia:
+
+| Campo | Qué hace |
+| --- | --- |
+| `id` | Identificador único (`day_7`); se usa en el progreso guardado |
+| `icon` | Ingrediente que se muestra en la carta (`Art/pastry/ingredients/<icon>.png`) |
+| `customers`, `time` | Clientes a atender y segundos disponibles |
+| `lives`, `max_lives` | Vidas al empezar y máximo |
+| `fake_count`, `ingredients_pool_size` | Ingredientes falsos e ingredientes totales por receta |
+| `movement` | Gravedad: `conveyor`, `reverse`, `wind`, `rain`, `float` o `mix` (con lista `movements`) |
+| `base_duration`, `speed_increase`, `min_duration`, `spawn_interval` | Velocidad de los ingredientes |
+| `patience` | Segundos que espera un cliente (0 = sin límite) |
+| `double_orders` | Cuántos clientes piden dos porciones |
+| `character_rules` | `true` activa las manías de cada personaje (`character_rules` al final del archivo) |
+| `tip` | Propina por porción |
+| `tint` | Color del café ese día |
+| `title`, `description`, `visit_texts` | Textos en `es`, `en` y `fr` |
+| `boss` | Opcional: jefa del día (ver el día 6) |
+
+Después, en Unity, usa **Sir Isaac → Validate days.json** (también corre solo al
+guardar el archivo) o, sin Unity, `python3 Tools/check_data.py`. La selección de
+días, la tienda y el progreso se adaptan solos a la nueva cantidad de días.
+
+## Verificar sin abrir Unity
+
+```bash
+bash Tools/verify.sh          # compila juego, herramientas de editor y tests con dotnet
+python3 Tools/check_data.py   # revisa que los JSON sean válidos y days.json esté completo
+```
+
+`verify.sh` usa las DLL del editor instalado (`UNITY_EDITOR_DATA` o
+`~/unity/6000.0.85f2/Editor/Data`). Compila, pero no ejecuta los tests: eso se
+hace en *Window → General → Test Runner* o en CI (ver `ci/README.md`).
