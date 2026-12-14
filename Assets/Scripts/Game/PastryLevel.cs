@@ -27,7 +27,6 @@ namespace SirIsaac.Game
         public Customer currentCustomer;
         int currentCustomerIndex;
         Text dayLabel, tipsLabel;
-        RectTransform dayHudPanel;
 
         // Double orders (to go): portions still to prepare
         int portionsTotal = 1;
@@ -99,16 +98,12 @@ namespace SirIsaac.Game
         void ShowDayLabel()
         {
             var dm = DayManager.I;
-            // Semi-transparent dark backing so the text stays readable over the busy café
-            dayHudPanel = UIFactory.Solid(uiLayer, "DayHudPanel", new Color(0.06f, 0.04f, 0.03f, 0.62f), 8f, 72f, 236f, 112f, false).rectTransform;
             dayLabel = UIFactory.Label(uiLayer, "DayLabel", dm.GetFullTitle(), Assets.Macondo, 27, new Color(1f, 0.97f, 0.88f),
                 20f, 76f, 216f, 66f, TextAnchor.UpperLeft, false);
-            UIFactory.AddOutline(dayLabel, new Color(0f, 0f, 0f, 0.95f), 5f);
-            AddShadow(dayLabel);
+            AddLegibleOutline(dayLabel);
             tipsLabel = UIFactory.Label(uiLayer, "TipsLabel", "", Assets.Macondo, 25, UIFactory.Hex("#ffe27a"),
                 20f, 146f, 216f, 34f, TextAnchor.UpperLeft, false);
-            UIFactory.AddOutline(tipsLabel, new Color(0f, 0f, 0f, 0.95f), 5f);
-            AddShadow(tipsLabel);
+            AddLegibleOutline(tipsLabel);
             OnTipsChanged(dm.coins);
             dm.TipsChanged += OnTipsChanged;
             var gm = GlobalManager.I;
@@ -117,11 +112,20 @@ namespace SirIsaac.Game
             gm.GameOver += HideDayLabel;
         }
 
-        static void AddShadow(Text label)
+        /// <summary>
+        /// Readable over the bright café without a backing panel: two stacked dark
+        /// outlines in four directions plus a soft drop shadow.
+        /// </summary>
+        static void AddLegibleOutline(Text label)
         {
+            var dark = new Color(0f, 0f, 0f, 0.95f);
+            UIFactory.AddOutline(label, dark, 7f);
+            var outer = label.gameObject.AddComponent<Outline>();
+            outer.effectColor = new Color(0f, 0f, 0f, 0.8f);
+            outer.effectDistance = new Vector2(4.5f, -4.5f);
             var shadow = label.gameObject.AddComponent<Shadow>();
-            shadow.effectColor = new Color(0f, 0f, 0f, 0.85f);
-            shadow.effectDistance = new Vector2(2f, -2f);
+            shadow.effectColor = new Color(0f, 0f, 0f, 0.6f);
+            shadow.effectDistance = new Vector2(3f, -4f);
         }
 
         void OnTipsChanged(int total)
@@ -133,7 +137,6 @@ namespace SirIsaac.Game
         {
             if (dayLabel != null) dayLabel.gameObject.SetActive(false);
             if (tipsLabel != null) tipsLabel.gameObject.SetActive(false);
-            if (dayHudPanel != null) dayHudPanel.gameObject.SetActive(false);
         }
 
         void StartLevelMusic()
