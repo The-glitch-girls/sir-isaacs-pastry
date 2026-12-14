@@ -106,16 +106,20 @@ namespace SirIsaac.Game
             var vbox = UIFactory.Rect(card, "VBox", 14f, 16f, CardSize.x - 28f, CardSize.y - 30f);
             var layout = Layout.VBox(vbox, new RectOffset(), 4f, TextAnchor.UpperCenter);
 
-            Label(vbox, Text(u, "name"), Assets.Macondo, 25, Brown);
+            var nameLabel = Label(vbox, Text(u, "name"), Assets.Macondo, 25, Brown);
+            Layout.Element(nameLabel, minHeight: 32f);
 
             var icon = UIFactory.Image(vbox, "Icon", Assets.Ingredient(u.Str("icon", "ing_002")), 0f, 0f, 0f, 80f, true);
-            Layout.Element(icon, minHeight: 80f);
+            // Keep the icon in its 80 px slot; its sprite height would otherwise be the
+            // preferred height and squeeze the name and level labels.
+            Layout.Element(icon, minHeight: 80f, preferredHeight: 80f);
 
             var desc = Label(vbox, Text(u, "description"), Assets.Baskerville, 13, Brown);
             desc.alignment = TextAnchor.MiddleCenter;
             Layout.Element(desc, minHeight: 92f);
 
-            Label(vbox, dm.Label("level") + " " + lvl + "/" + maxLvl, Assets.Baskerville, 14, UIFactory.Hex("#7a3a1c"));
+            var levelLabel = Label(vbox, dm.Label("level") + " " + lvl + "/" + maxLvl, Assets.Baskerville, 14, UIFactory.Hex("#7a3a1c"));
+            Layout.Element(levelLabel, minHeight: 20f);
 
             string text;
             bool disabled;
