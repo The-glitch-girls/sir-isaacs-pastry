@@ -99,6 +99,7 @@ namespace SirIsaac.Core
                     i++;
                     dict[key] = ParseValue();
                     SkipWhitespace();
+                    if (i >= s.Length) throw new FormatException("Objeto sin cerrar");
                     if (s[i] == ',') { i++; continue; }
                     if (s[i] == '}') { i++; return dict; }
                     throw new FormatException("Se esperaba ',' o '}' en " + i);
@@ -116,6 +117,7 @@ namespace SirIsaac.Core
                     if (s[i] == ']') { i++; return list; }
                     list.Add(ParseValue());
                     SkipWhitespace();
+                    if (i >= s.Length) throw new FormatException("Arreglo sin cerrar");
                     if (s[i] == ',') { i++; continue; }
                     if (s[i] == ']') { i++; return list; }
                     throw new FormatException("Se esperaba ',' o ']' en " + i);
@@ -132,6 +134,7 @@ namespace SirIsaac.Core
                     char c = s[i++];
                     if (c == '"') return sb.ToString();
                     if (c != '\\') { sb.Append(c); continue; }
+                    if (i >= s.Length) throw new FormatException("Cadena sin cerrar");
                     char e = s[i++];
                     switch (e)
                     {
