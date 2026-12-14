@@ -211,6 +211,10 @@ Cómo está configurado:
 - Compresión **Gzip con decompression fallback**: los archivos comprimidos se
   llaman `.unityweb` y el propio juego los descomprime en JavaScript, así que
   Vercel no necesita enviar cabeceras `Content-Encoding`.
+- El archivo de datos pesa unos 107 MB. Los despliegues anónimos de Vercel
+  (sin iniciar sesión) rechazan archivos de más de 100 MB; en ese caso usa
+  `SPLIT_DATA_MB=60 bash Tools/build_webgl.sh`, que parte el archivo de datos
+  en trozos y la página los vuelve a unir en el navegador.
 - `vercel.json` solo fija el `Content-Type` de los archivos del build y evita
   que queden en caché versiones viejas.
 - Memoria inicial de 256 MB, que crece según haga falta hasta 2048 MB.
