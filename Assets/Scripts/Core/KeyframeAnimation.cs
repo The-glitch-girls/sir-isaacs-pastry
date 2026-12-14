@@ -38,29 +38,36 @@ namespace SirIsaac.Core
         }
 
         readonly List<ITrack> tracks = new List<ITrack>();
+        /// <summary>Duration in seconds.</summary>
         public float Length { get; }
+        /// <summary>Raised when Play reaches the end.</summary>
         public event Action Finished;
 
+        /// <summary>Creates an empty animation of length seconds.</summary>
         public KeyframeAnimation(float length) { Length = length; }
 
+        /// <summary>Adds a Vector2 track; times are in seconds and must be ascending.</summary>
         public KeyframeAnimation Vector2(Action<Vector2> set, float[] times, Vector2[] values)
         {
             tracks.Add(new Track<Vector2> { times = times, values = values, set = set, lerp = UnityEngine.Vector2.Lerp });
             return this;
         }
 
+        /// <summary>Adds a Color track; times are in seconds and must be ascending.</summary>
         public KeyframeAnimation Color(Action<Color> set, float[] times, Color[] values)
         {
             tracks.Add(new Track<Color> { times = times, values = values, set = set, lerp = UnityEngine.Color.Lerp });
             return this;
         }
 
+        /// <summary>Adds a float track; times are in seconds and must be ascending.</summary>
         public KeyframeAnimation Float(Action<float> set, float[] times, float[] values)
         {
             tracks.Add(new Track<float> { times = times, values = values, set = set, lerp = Mathf.Lerp });
             return this;
         }
 
+        /// <summary>Applies every track at time t (seconds).</summary>
         public void Seek(float t)
         {
             foreach (var track in tracks) track.Sample(t);

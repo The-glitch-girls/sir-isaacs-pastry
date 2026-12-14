@@ -15,6 +15,7 @@ namespace SirIsaac.Core
         readonly List<Tween> tweens = new List<Tween>();
         readonly List<Tween> pending = new List<Tween>();
 
+        /// <summary>The shared runner, created on first use and kept across scenes.</summary>
         public static Runner Instance
         {
             get
@@ -48,8 +49,10 @@ namespace SirIsaac.Core
             foreach (var t in instance.pending) if (t.Owner == owner) t.Kill();
         }
 
+        /// <summary>Starts a coroutine on the shared runner.</summary>
         public static Coroutine Run(IEnumerator routine) => Instance.StartCoroutine(routine);
 
+        /// <summary>Stops a coroutine started with Run or After; null is ignored.</summary>
         public static void Stop(Coroutine routine)
         {
             if (routine != null && instance != null) instance.StopCoroutine(routine);
@@ -115,11 +118,14 @@ namespace SirIsaac.Core
         }
     }
 
+    /// <summary>Handle to a repeating timer started with Every.</summary>
     public class TimerHandle
     {
         internal Coroutine routine;
+        /// <summary>Whether Stop was called.</summary>
         public bool Stopped { get; private set; }
 
+        /// <summary>Stops the timer; calling it again does nothing.</summary>
         public void Stop()
         {
             if (Stopped) return;
