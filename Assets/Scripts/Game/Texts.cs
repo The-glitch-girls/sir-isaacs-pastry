@@ -17,8 +17,9 @@ namespace SirIsaac.Game
 
         public static void Reload()
         {
-            interaction = DataLoader.ReadDict("interaction_texts");
-            menu = DataLoader.ReadDict("menu_labels");
+            // Shared, read-only data: lookups happen every frame of typing effects
+            interaction = DataLoader.ReadShared("interaction_texts");
+            menu = DataLoader.ReadShared("menu_labels");
             ui = DataLoader.ReadDict("ui_texts");
         }
 
