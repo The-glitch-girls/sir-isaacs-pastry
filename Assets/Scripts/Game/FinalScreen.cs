@@ -480,6 +480,12 @@ namespace SirIsaac.Game
 
         void StartNewtonAnimation(GameState state)
         {
+            if (AccessibilitySettings.ReducedMotion)
+            {
+                // Tears still tell the result, without the sway
+                if (state != GameState.Win) CreateTearEffect();
+                return;
+            }
             var originalScale = newton.GetScale();
             if (state == GameState.Win)
             {
