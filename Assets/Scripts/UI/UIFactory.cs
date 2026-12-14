@@ -109,6 +109,7 @@ namespace SirIsaac.UI
             t.horizontalOverflow = wrap ? HorizontalWrapMode.Wrap : HorizontalWrapMode.Overflow;
             t.verticalOverflow = VerticalWrapMode.Overflow;
             t.raycastTarget = false;
+            rt.gameObject.AddComponent<TextScaler>();
             return t;
         }
 
