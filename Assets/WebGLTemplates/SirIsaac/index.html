@@ -102,15 +102,16 @@
       var script = document.createElement("script");
       script.src = buildUrl + "/{{{ LOADER_FILENAME }}}";
       // Hosts with a per-file size limit (Vercel anonymous deployments: 100 MB) get the
-      // data file split into <name>.part00, .part01, ... by Tools/build_webgl.sh, which
-      // writes the number of parts here. 0 means the single data file is present.
+      // data and wasm files split into <name>.part00, .part01, ... by Tools/build_webgl.sh, which
+      // writes the number of parts here. 0 means the single file is present.
       var dataPartCount = 0;
-      function resolveDataUrl(url) {
-        if (!dataPartCount) return Promise.resolve(url);
+      var codePartCount = 0;
+      function resolveParts(url, count) {
+        if (!count) return Promise.resolve(url);
         var jobs = [];
-        for (var i = 0; i < dataPartCount; i++) {
+        for (var i = 0; i < count; i++) {
           jobs.push(fetch(url + ".part" + (i < 10 ? "0" : "") + i).then(function (res) {
-            if (!res.ok) throw new Error("Missing data part: " + res.url);
+            if (!res.ok) throw new Error("Missing part: " + res.url);
             return res.arrayBuffer();
           }));
         }
@@ -120,8 +121,12 @@
       }
 
       script.onload = function () {
-        resolveDataUrl(config.dataUrl).then(function (dataUrl) {
-        config.dataUrl = dataUrl;
+        Promise.all([
+          resolveParts(config.dataUrl, dataPartCount),
+          resolveParts(config.codeUrl, codePartCount)
+        ]).then(function (urls) {
+        config.dataUrl = urls[0];
+        config.codeUrl = urls[1];
         createUnityInstance(canvas, config, function (progress) {
           document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
         }).then(function (unityInstance) {
