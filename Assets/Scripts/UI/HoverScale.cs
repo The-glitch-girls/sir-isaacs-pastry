@@ -32,6 +32,7 @@ namespace SirIsaac.UI
         void ScaleTo(float scale)
         {
             if (target != null && !target.interactable) return;
+            if (Game.AccessibilitySettings.ReducedMotion) return;
             tween?.Kill();
             tween = Runner.Tween(this);
             tween.Scale((RectTransform)transform, new Vector2(scale, scale), duration);
