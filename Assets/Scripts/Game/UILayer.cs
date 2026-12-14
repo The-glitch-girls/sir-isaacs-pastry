@@ -21,6 +21,7 @@ namespace SirIsaac.Game
         Text timerLabel;
         Outline timerOutline;
         RectTransform messageTexture;
+        RectTransform timerPanel;
         Text messageText;
         Button btnHelp;
         Button pauseBtn;
@@ -29,7 +30,8 @@ namespace SirIsaac.Game
 
         const float TypingSpeed = 0.01f;
         static readonly Color TimerColor = UIFactory.Hex("#a79e91");
-        static readonly Color TimerOutline = UIFactory.Hex("#19211f");
+        static readonly Color TimerText = UIFactory.Hex("#fff6df");
+        static readonly Color TimerOutline = new Color(0f, 0f, 0f, 0.95f);
 
         /// <summary>UILayerManager.init_ui_layer: created once, on the first day.</summary>
         public static UILayer Ensure()
@@ -108,8 +110,15 @@ namespace SirIsaac.Game
             var spacer = UIFactory.Rect(container, "Spacer");
             Layout.Element(spacer, minWidth: 38f);
 
-            timerLabel = UIFactory.Label(container, "TimerLabel", "03:00", Assets.Macondo, 49, TimerColor, 0, 0, 0, 0, TextAnchor.LowerCenter, false);
-            timerOutline = UIFactory.AddOutline(timerLabel, TimerOutline, 10f);
+            timerLabel = UIFactory.Label(container, "TimerLabel", "03:00", Assets.Macondo, 54, TimerText, 0, 0, 0, 0, TextAnchor.LowerCenter, false);
+            timerOutline = UIFactory.AddOutline(timerLabel, TimerOutline, 8f);
+            var timerShadow = timerLabel.gameObject.AddComponent<Shadow>();
+            timerShadow.effectColor = new Color(0f, 0f, 0f, 0.85f);
+            timerShadow.effectDistance = new Vector2(2f, -2f);
+
+            // Semi-transparent dark backing behind the clock, following its place in the row
+            timerPanel = UIFactory.Solid(gameHud, "TimerPanel", new Color(0.06f, 0.04f, 0.03f, 0.62f), 0f, 0f, 10f, 10f, false).rectTransform;
+            timerPanel.SetAsFirstSibling();
         }
 
         /// <summary>Horizontal span of hearts + clock in stage pixels (min x, max x).</summary>
@@ -144,6 +153,21 @@ namespace SirIsaac.Game
             gameHud.gameObject.SetActive(true);
             UpdateHearts(GlobalManager.I.lives, GlobalManager.I.maxLives);
             UpdateTimer(GlobalManager.I.timeLeft);
+        }
+
+        readonly Vector3[] timerCorners = new Vector3[4];
+
+        void LateUpdate()
+        {
+            if (timerPanel == null || timerLabel == null) return;
+            var rt = timerLabel.rectTransform;
+            rt.GetWorldCorners(timerCorners);
+            var min = gameHud.InverseTransformPoint(timerCorners[0]);
+            var max = gameHud.InverseTransformPoint(timerCorners[2]);
+            var hudRect = gameHud.rect;
+            float x = min.x - hudRect.xMin - 12f;
+            float y = hudRect.yMax - max.y - 6f;
+            timerPanel.SetRect(x, y, max.x - min.x + 24f, max.y - min.y + 12f);
         }
 
         /// <summary>Swaps the clock's fill and outline colors (minigame open or closed).</summary>
