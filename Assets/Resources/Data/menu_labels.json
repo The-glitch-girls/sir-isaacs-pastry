@@ -27,6 +27,17 @@
 				"restart": "Reiniciar día",
 				"main_menu": "Menú principal"
 			},
+			"settings": {
+				"title": "Accesibilidad",
+				"button": "Accesibilidad",
+				"text_size": "Tamaño del texto",
+				"sizes": ["Normal", "Grande", "Muy grande"],
+				"reduced_motion": "Reducir movimiento",
+				"colorblind_locks": "Días bloqueados con patrón",
+				"on": "Sí",
+				"off": "No",
+				"back": "Volver"
+			},
 			"days": {
 				"day": "Día",
 				"choose_day": "Elige un día",
@@ -88,6 +99,17 @@
 				"restart": "Restart day",
 				"main_menu": "Main menu"
 			},
+			"settings": {
+				"title": "Accessibility",
+				"button": "Accessibility",
+				"text_size": "Text size",
+				"sizes": ["Normal", "Large", "Extra large"],
+				"reduced_motion": "Reduce motion",
+				"colorblind_locks": "Pattern on locked days",
+				"on": "On",
+				"off": "Off",
+				"back": "Back"
+			},
 			"days": {
 				"day": "Day",
 				"choose_day": "Choose a day",
@@ -148,6 +170,17 @@
 				"continue": "Reprendre",
 				"restart": "Recommencer la journée",
 				"main_menu": "Menu principal"
+			},
+			"settings": {
+				"title": "Accessibilité",
+				"button": "Accessibilité",
+				"text_size": "Taille du texte",
+				"sizes": ["Normale", "Grande", "Très grande"],
+				"reduced_motion": "Réduire les animations",
+				"colorblind_locks": "Motif sur les jours verrouillés",
+				"on": "Oui",
+				"off": "Non",
+				"back": "Retour"
 			},
 			"days": {
 				"day": "Jour",
