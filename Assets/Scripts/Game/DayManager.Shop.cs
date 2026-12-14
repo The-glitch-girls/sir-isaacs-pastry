@@ -8,12 +8,18 @@ namespace SirIsaac.Game
     /// <summary>Tips and the upgrade shop between days.</summary>
     public partial class DayManager
     {
+        /// <summary>Raised with the new balance whenever tips are earned or spent.</summary>
         public event Action<int> TipsChanged;
 
+        /// <summary>Tips the player can spend in the shop.</summary>
         public int coins;
+        /// <summary>Tips earned during the current day.</summary>
         public int tipsToday;
+        /// <summary>Bought level per upgrade id.</summary>
         public Dictionary<string, object> upgradeLevels = new Dictionary<string, object>();
+        /// <summary>Upgrades of upgrades.json.</summary>
         public List<Dictionary<string, object>> upgrades = new List<Dictionary<string, object>>();
+        /// <summary>Fast service rules (upgrades.json → tips).</summary>
         public Dictionary<string, object> tipRules = new Dictionary<string, object>();
         /// <summary>Day the main shop button opens (-1 = only pick a day).</summary>
         public int shopNextDay = -1;
@@ -26,9 +32,12 @@ namespace SirIsaac.Game
             tipRules = data.Dict("tips");
         }
 
+        /// <summary>A tip earned from one customer.</summary>
         public struct Tip
         {
+            /// <summary>Tip amount, bonus included.</summary>
             public int amount;
+            /// <summary>Whether the fast service bonus applied.</summary>
             public bool fast;
         }
 
@@ -47,6 +56,7 @@ namespace SirIsaac.Game
             return new Tip { amount = amount, fast = fast };
         }
 
+        /// <summary>Adds (or with a negative amount, spends) tips, never below zero, and saves.</summary>
         public void AddCoins(int amount)
         {
             coins = Mathf.Max(0, coins + amount);
@@ -54,12 +64,14 @@ namespace SirIsaac.Game
             SaveProgress();
         }
 
+        /// <summary>The upgrade with this id, or an empty dictionary.</summary>
         public Dictionary<string, object> GetUpgrade(string id)
         {
             foreach (var u in upgrades) if (u.Str("id") == id) return u;
             return new Dictionary<string, object>();
         }
 
+        /// <summary>Bought level of an upgrade (0 when never bought).</summary>
         public int UpgradeLevel(string id) => upgradeLevels.Int(id, 0);
 
         /// <summary>Cost of the next level (-1 when maxed).</summary>
@@ -72,6 +84,7 @@ namespace SirIsaac.Game
             return JsonExt.ToInt(costs[lvl]);
         }
 
+        /// <summary>Buys the next level when affordable; returns whether it was bought.</summary>
         public bool BuyUpgrade(string id)
         {
             int cost = UpgradeCost(id);

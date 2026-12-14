@@ -45,14 +45,17 @@ namespace SirIsaac.Game
 
         // ============ PER-CHARACTER RULES ============
 
+        /// <summary>Whether the current day enables character quirks.</summary>
         public bool RulesActive => GetDay().Bool("character_rules", false);
 
+        /// <summary>A quirk value of a character on rule days, or fallback.</summary>
         public object GetRule(string characterId, string key, object fallback)
         {
             if (!RulesActive) return fallback;
             return characterRules.Dict(characterId).Get(key, fallback);
         }
 
+        /// <summary>Quirk descriptions in the current language (empty when quirks are off).</summary>
         public List<string> GetRuleTexts()
         {
             var result = new List<string>();

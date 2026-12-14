@@ -12,13 +12,19 @@ namespace SirIsaac.Game
     /// </summary>
     public partial class DayManager : MonoBehaviour
     {
+        /// <summary>The single instance, created by GameRoot.</summary>
         public static DayManager I { get; private set; }
 
+        /// <summary>Days of days.json, in play order.</summary>
         public List<Dictionary<string, object>> days = new List<Dictionary<string, object>>();
+        /// <summary>Per-character quirks (days.json → character_rules).</summary>
         public Dictionary<string, object> characterRules = new Dictionary<string, object>();
+        /// <summary>Text appended to a customer's order for double orders, per language.</summary>
         public Dictionary<string, object> doubleOrderText = new Dictionary<string, object>();
+        /// <summary>Index of the day being played or about to start.</summary>
         public int currentDayIdx;
 
+        /// <summary>Creates the manager under parent, loads days.json, upgrades and saved progress.</summary>
         public static DayManager Create(Transform parent)
         {
             var go = new GameObject("DayManager");
@@ -52,8 +58,10 @@ namespace SirIsaac.Game
             doubleOrderText = data.Dict("double_order_text");
         }
 
+        /// <summary>Number of days in days.json.</summary>
         public int DayCount => days.Count;
 
+        /// <summary>Day at idx (current day when -1); empty when out of range.</summary>
         public Dictionary<string, object> GetDay(int idx = -1)
         {
             if (idx < 0) idx = currentDayIdx;
@@ -61,8 +69,10 @@ namespace SirIsaac.Game
             return days[idx];
         }
 
+        /// <summary>A field of the current day, or fallback.</summary>
         public object GetValue(string key, object fallback = null) => GetDay().Get(key, fallback);
 
+        /// <summary>A day's text field (title, description) in the current language.</summary>
         public string GetText(Dictionary<string, object> day, string key) => day.Dict(key).Tr(Texts.Lang);
 
         /// <summary>Day UI labels (menu_labels.json → "days").</summary>
@@ -75,6 +85,7 @@ namespace SirIsaac.Game
             return Label("day") + " " + (idx + 1) + " · " + GetText(GetDay(idx), "title");
         }
 
+        /// <summary>Whether the current day is the last one.</summary>
         public bool IsLastDay => currentDayIdx >= days.Count - 1;
 
         // ============ DAY SETTINGS ============
