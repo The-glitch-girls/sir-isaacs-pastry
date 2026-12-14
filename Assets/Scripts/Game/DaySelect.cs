@@ -114,7 +114,9 @@ namespace SirIsaac.Game
             int time = day.Int("time", 180);
             string stats = dm.Label("customers") + ": " + day.Int("customers", 4) + "\n" +
                 dm.Label("time") + ": " + (time / 60) + ":" + (time % 60).ToString("00");
-            Label(vbox, stats, Assets.Baskerville, 14, Brown);
+            var statsLabel = Label(vbox, stats, Assets.Baskerville, 14, Brown);
+            // Reserve room for both lines even when the layout measures the label narrowly
+            Layout.Element(statsLabel, minHeight: 40f);
 
             string status = "";
             var statusColor = UIFactory.Hex("#397002");
@@ -128,7 +130,8 @@ namespace SirIsaac.Game
             {
                 status = "✓ " + dm.Label("completed") + "\n" + dm.Label("best") + " " + dm.GetBestScore(idx);
             }
-            Label(vbox, status, Assets.Baskerville, 13, statusColor);
+            var statusLabel = Label(vbox, status, Assets.Baskerville, 13, statusColor);
+            if (status != "") Layout.Element(statusLabel, minHeight: 22f);
 
             UIFactory.OnClick(card, () => OnDayPressed(idx));
             HoverScale.Add(card);

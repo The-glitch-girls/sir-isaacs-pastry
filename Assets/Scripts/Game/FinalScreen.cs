@@ -216,7 +216,7 @@ namespace SirIsaac.Game
             lines.Add(dm.Label("served") + ": " + Mathf.Min(served, total) + "/" + total + "\n" + dm.Label("tips") + ": +" + dm.tipsToday);
             if (dayUnlockedNow) lines.Add(dm.Label("new_day_unlocked"));
             daySummary = UIFactory.Label(Root, "DaySummary", string.Join("\n", lines), Assets.Macondo, 20, UIFactory.Hex("#3b2414"),
-                372f, 178f, 410f, 110f, TextAnchor.LowerCenter);
+                372f, 130f, 410f, 158f, TextAnchor.LowerCenter);
             daySummary.gameObject.SetActive(false);
         }
 
