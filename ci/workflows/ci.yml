@@ -6,6 +6,16 @@ on:
   pull_request:
 
 jobs:
+  data:
+    name: Check game data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 Tools/check_data.py
+
   license:
     name: Check Unity license secrets
     runs-on: ubuntu-latest
