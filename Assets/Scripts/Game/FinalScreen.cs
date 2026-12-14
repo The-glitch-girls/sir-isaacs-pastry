@@ -213,7 +213,7 @@ namespace SirIsaac.Game
             int total = day.Int("customers", served);
             var lines = new List<string> { dm.GetFullTitle() };
             if (currentState == GameState.Win) lines.Add(dm.Label(dm.IsLastDay ? "all_complete" : "day_complete"));
-            lines.Add(dm.Label("served") + ": " + Mathf.Min(served, total) + "/" + total + " · " + dm.Label("tips") + ": +" + dm.tipsToday);
+            lines.Add(dm.Label("served") + ": " + Mathf.Min(served, total) + "/" + total + "\n" + dm.Label("tips") + ": +" + dm.tipsToday);
             if (dayUnlockedNow) lines.Add(dm.Label("new_day_unlocked"));
             daySummary = UIFactory.Label(Root, "DaySummary", string.Join("\n", lines), Assets.Macondo, 20, UIFactory.Hex("#3b2414"),
                 372f, 178f, 410f, 110f, TextAnchor.LowerCenter);

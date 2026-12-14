@@ -50,11 +50,14 @@ namespace SirIsaac.Game
             AddLabel(vbox, dm.GetText(day, "title"), Assets.Macondo, 32, Red);
             AddLabel(vbox, dm.GetText(day, "description"), Assets.Baskerville, 16, Brown);
 
+            // Day stats side by side, spaced apart (no separator glyphs)
             int secs = day.Int("time", 180);
-            string stats = dm.Label("customers") + ": " + day.Int("customers", 4) + "   ·   " +
-                dm.Label("time") + ": " + (secs / 60) + ":" + (secs % 60).ToString("00") + "   ·   " +
-                dm.Label("lives") + ": " + day.Int("lives", 4) + "/" + day.Int("max_lives", 4);
-            AddLabel(vbox, stats, Assets.Macondo, 20, UIFactory.Hex("#397002"));
+            var stats = UIFactory.Rect(vbox, "Stats", 0f, 0f, 0f, 30f);
+            Layout.HBox(stats, 44f, TextAnchor.MiddleCenter);
+            var green = UIFactory.Hex("#397002");
+            Stat(stats, dm.Label("customers") + ": " + day.Int("customers", 4), green);
+            Stat(stats, dm.Label("time") + ": " + (secs / 60) + ":" + (secs % 60).ToString("00"), green);
+            Stat(stats, dm.Label("lives") + ": " + day.Int("lives", 4) + "/" + day.Int("max_lives", 4), green);
 
             // Customers' quirks: the character's face + the rule
             if (dm.RulesActive)
@@ -87,6 +90,12 @@ namespace SirIsaac.Game
             var t = Runner.Tween(this).SetParallel(true);
             t.Scale(paper, Vector2.one, 0.35f).SetTrans(Trans.Back).SetEase(Ease.Out);
             t.Alpha(paper, 1f, 0.25f);
+        }
+
+        static void Stat(RectTransform parent, string text, Color color)
+        {
+            var label = UIFactory.Label(parent, "Stat", text, Assets.Macondo, 20, color, 0f, 0f, 0f, 0f, TextAnchor.MiddleCenter, false);
+            Layout.Element(label, minHeight: 30f);
         }
 
         static void AddLabel(RectTransform parent, string text, Font font, int size, Color color)

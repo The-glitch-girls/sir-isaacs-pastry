@@ -115,15 +115,12 @@ namespace SirIsaac.Game
             desc.alignment = TextAnchor.MiddleCenter;
             Layout.Element(desc, minHeight: 92f);
 
-            // Level with dots: ●●○
-            string dots = "";
-            for (int i = 0; i < maxLvl; i++) dots += i < lvl ? "●" : "○";
-            Label(vbox, dm.Label("level") + " " + lvl + "/" + maxLvl + "  " + dots, Assets.Baskerville, 14, UIFactory.Hex("#7a3a1c"));
+            Label(vbox, dm.Label("level") + " " + lvl + "/" + maxLvl, Assets.Baskerville, 14, UIFactory.Hex("#7a3a1c"));
 
             string text;
             bool disabled;
             if (cost < 0) { text = dm.Label("max_level"); disabled = true; }
-            else if (canBuy) { text = dm.Label("buy") + " · " + cost; disabled = false; }
+            else if (canBuy) { text = dm.Label("buy") + "  " + cost; disabled = false; }
             else { text = dm.Label("not_enough") + " (" + cost + ")"; disabled = true; }
 
             // SIZE_SHRINK_CENTER: a centered row keeps the button at its minimum width

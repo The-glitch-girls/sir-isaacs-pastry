@@ -50,7 +50,8 @@ namespace SirIsaac.Tests
         [Test]
         public void FullTitleNumbersTheDay()
         {
-            StringAssert.Contains(" 3 · ", env.Days.GetFullTitle(2));
+            StringAssert.StartsWith("Día 3\n", env.Days.GetFullTitle(2));
+            StringAssert.DoesNotContain("\u00b7", env.Days.GetFullTitle(2));
         }
     }
 }

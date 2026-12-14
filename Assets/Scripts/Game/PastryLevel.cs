@@ -94,7 +94,7 @@ namespace SirIsaac.Game
             fondo.color = UIFactory.Hex(JsonExt.ToStr(DayManager.I.GetValue("tint", "#ffffff")));
         }
 
-        /// <summary>"Day N · Title" in the corner under the tools button, and the tips below.</summary>
+        /// <summary>"Day N" and the title on two lines in the corner under the tools button, and the tips below.</summary>
         void ShowDayLabel()
         {
             var dm = DayManager.I;

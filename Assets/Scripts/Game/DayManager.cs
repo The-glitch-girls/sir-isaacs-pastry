@@ -78,11 +78,11 @@ namespace SirIsaac.Game
         /// <summary>Day UI labels (menu_labels.json → "days").</summary>
         public string Label(string key) => Texts.Day(key);
 
-        /// <summary>"Día 3 · Ventarrón"</summary>
+        /// <summary>"Día 3" and the day's title on its own line, used by the HUD.</summary>
         public string GetFullTitle(int idx = -1)
         {
             if (idx < 0) idx = currentDayIdx;
-            return Label("day") + " " + (idx + 1) + " · " + GetText(GetDay(idx), "title");
+            return Label("day") + " " + (idx + 1) + "\n" + GetText(GetDay(idx), "title");
         }
 
         /// <summary>Whether the current day is the last one.</summary>
