@@ -84,6 +84,7 @@ namespace SirIsaac.Game
         /// <summary>Stars and confetti (Club Penguin style).</summary>
         void CreateCelebrationEffect(Vector2 pos)
         {
+            if (AccessibilitySettings.ReducedMotion) return;
             for (int i = 0; i < 8; i++)
             {
                 var star = UIFactory.Label(Root, "Star", "*", UITheme.DefaultFont, Random.Range(24, 41), CelebrationColors[i % CelebrationColors.Length],
