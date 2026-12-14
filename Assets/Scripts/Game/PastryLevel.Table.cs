@@ -13,6 +13,7 @@ namespace SirIsaac.Game
         readonly List<TableIngredient> activeIngredients = new List<TableIngredient>();
         readonly List<Tween> activeTweens = new List<Tween>();
         RectTransform ingredientsContainer;
+        ComponentPool<TableIngredient> ingredientPool;
         bool minigameActive;
         int totalIngredientsNeeded;
         List<string> currentRecipeIngredients = new List<string>();
@@ -52,7 +53,7 @@ namespace SirIsaac.Game
             float radius = 45f * (1f + dm.UpgradeEffect("grab_mult"));
             for (int i = 0; i < loop.Count; i++)
             {
-                var ingredient = TableIngredient.Create(ingredientsContainer, loop[i], 0.4f, radius);
+                var ingredient = SpawnIngredient(loop[i], radius);
                 if (ingredient == null) continue;
                 ingredient.Pressed += OnTableIngredientClicked;
                 activeIngredients.Add(ingredient);
@@ -157,11 +158,35 @@ namespace SirIsaac.Game
                     break;
             }
             // Like Godot, the list keeps the reference: only a click removes it
-            tween.Callback(() =>
-            {
-                if (ing != null) Destroy(ing.gameObject);
-            });
+            tween.Callback(() => ReleaseIngredient(ing));
             return tween;
+        }
+
+        // ============ POOL ============
+
+        /// <summary>A table ingredient from the pool, set up as the given id.</summary>
+        TableIngredient SpawnIngredient(string id, float radius)
+        {
+            var tex = Assets.Ingredient(id);
+            if (tex == null) return null;
+            if (ingredientPool == null)
+            {
+                var storage = UIFactory.Rect(Root, "IngredientPool");
+                storage.gameObject.SetActive(false);
+                ingredientPool = new ComponentPool<TableIngredient>(storage, TableIngredient.CreateEmpty);
+            }
+            var ing = ingredientPool.Get(ingredientsContainer);
+            ing.Setup(id, tex, 0.4f, radius);
+            return ing;
+        }
+
+        /// <summary>Stops the ingredient's tweens and keeps it for the next recipe.</summary>
+        void ReleaseIngredient(TableIngredient ing)
+        {
+            if (ing == null) return;
+            Runner.KillTweensOf(ing);
+            if (ingredientPool != null) ingredientPool.Release(ing);
+            else Destroy(ing.gameObject);
         }
 
         /// <summary>Slight recolor of the ingredients by the day's gravity.</summary>
@@ -221,7 +246,7 @@ namespace SirIsaac.Game
             var t = Runner.Tween(ing);
             t.Scale(ing.Root, new Vector2(1.5f, 1.5f), 0.1f);
             t.Alpha(ing, 0f, 0.15f);
-            t.Free(ing);
+            t.Callback(() => ReleaseIngredient(ing));
             activeIngredients.Remove(ing);
             UpdateIngredientsCounter();
 
@@ -241,9 +266,14 @@ namespace SirIsaac.Game
         {
             foreach (var t in activeTweens) t.Kill();
             activeTweens.Clear();
-            foreach (var ing in activeIngredients) if (ing != null) Destroy(ing.gameObject);
+            foreach (var ing in activeIngredients) ReleaseIngredient(ing);
             activeIngredients.Clear();
-            if (ingredientsContainer != null) UIFactory.Clear(ingredientsContainer);
+            if (ingredientsContainer != null)
+            {
+                // Ingredients that already left the table are pooled too
+                foreach (var ing in ingredientsContainer.GetComponentsInChildren<TableIngredient>(true)) ReleaseIngredient(ing);
+                UIFactory.Clear(ingredientsContainer);
+            }
         }
 
         void OnLastIngredientFinished()
