@@ -10,40 +10,47 @@ namespace SirIsaac.Core
     /// </summary>
     public static class JsonExt
     {
+        /// <summary>The value as a JSON object, or an empty one.</summary>
         public static Dictionary<string, object> AsDict(this object value)
         {
             return value as Dictionary<string, object> ?? new Dictionary<string, object>();
         }
 
+        /// <summary>The value as a JSON array, or an empty one.</summary>
         public static List<object> AsList(this object value)
         {
             return value as List<object> ?? new List<object>();
         }
 
+        /// <summary>The value at key, or fallback when missing or null.</summary>
         public static object Get(this Dictionary<string, object> d, string key, object fallback = null)
         {
             if (d != null && d.TryGetValue(key, out var v) && v != null) return v;
             return fallback;
         }
 
+        /// <summary>The value at key as text, or fallback.</summary>
         public static string Str(this Dictionary<string, object> d, string key, string fallback = "")
         {
             var v = d.Get(key);
             return v == null ? fallback : ToStr(v);
         }
 
+        /// <summary>The value at key as an integer (truncated), or fallback.</summary>
         public static int Int(this Dictionary<string, object> d, string key, int fallback = 0)
         {
             var v = d.Get(key);
             return v == null ? fallback : ToInt(v);
         }
 
+        /// <summary>The value at key as a float, or fallback.</summary>
         public static float Float(this Dictionary<string, object> d, string key, float fallback = 0f)
         {
             var v = d.Get(key);
             return v == null ? fallback : ToFloat(v);
         }
 
+        /// <summary>The value at key as a bool (numbers are true when non-zero), or fallback.</summary>
         public static bool Bool(this Dictionary<string, object> d, string key, bool fallback = false)
         {
             var v = d.Get(key);
@@ -52,16 +59,19 @@ namespace SirIsaac.Core
             return ToFloat(v) != 0f;
         }
 
+        /// <summary>The object at key, or an empty one.</summary>
         public static Dictionary<string, object> Dict(this Dictionary<string, object> d, string key)
         {
             return d.Get(key).AsDict();
         }
 
+        /// <summary>The array at key, or an empty one.</summary>
         public static List<object> List(this Dictionary<string, object> d, string key)
         {
             return d.Get(key).AsList();
         }
 
+        /// <summary>The array at key with every item as text.</summary>
         public static List<string> StrList(this Dictionary<string, object> d, string key)
         {
             var result = new List<string>();
@@ -69,6 +79,7 @@ namespace SirIsaac.Core
             return result;
         }
 
+        /// <summary>Any JSON value as text; numbers use the invariant culture.</summary>
         public static string ToStr(object v)
         {
             if (v == null) return "";
@@ -76,6 +87,7 @@ namespace SirIsaac.Core
             return v.ToString();
         }
 
+        /// <summary>Any JSON value as an integer (truncated; 0 when not a number).</summary>
         public static int ToInt(object v)
         {
             switch (v)
@@ -90,6 +102,7 @@ namespace SirIsaac.Core
             }
         }
 
+        /// <summary>Any JSON value as a float (0 when not a number).</summary>
         public static float ToFloat(object v)
         {
             switch (v)
@@ -122,6 +135,7 @@ namespace SirIsaac.Core
             return value;
         }
 
+        /// <summary>Deep copy of a JSON object.</summary>
         public static Dictionary<string, object> DeepCopy(this Dictionary<string, object> d)
         {
             return (Dictionary<string, object>)DeepCopy((object)d);
