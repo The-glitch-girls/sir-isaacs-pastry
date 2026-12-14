@@ -76,7 +76,7 @@ namespace SirIsaac.Game
             for (int i = 0; i < count; i++)
             {
                 var card = CreateCard(list[i], x0 + i * (CardSize.x + CardGap), 150f);
-                if (animate)
+                if (animate && !AccessibilitySettings.ReducedMotion)
                 {
                     Fx.SetAlpha(card, 0f);
                     var tween = Runner.Tween(card);
