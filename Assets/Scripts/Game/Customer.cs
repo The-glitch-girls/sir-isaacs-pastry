@@ -210,6 +210,7 @@ namespace SirIsaac.Game
         void StartIdleAnimation()
         {
             if (idleTween != null && idleTween.IsRunning) return;
+            if (AccessibilitySettings.ReducedMotion) return;
             idleTween = Runner.Tween(this).SetLoops();
             float originalY = spriteRt.GetCenter().y;
             // Subtle breathing
