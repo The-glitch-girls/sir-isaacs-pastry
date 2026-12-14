@@ -28,26 +28,28 @@ namespace SirIsaac.Game
             if (interaction == null) Reload();
         }
 
-        static Dictionary<string, object> ForLang(Dictionary<string, object> source)
+        static Dictionary<string, object> ForLang(System.Func<Dictionary<string, object>> source)
         {
+            // Load lazily here: the callers' arguments would be evaluated before Ensure().
             Ensure();
-            return source.ContainsKey(Lang) ? source.Dict(Lang) : source.Dict("es");
+            var dict = source();
+            return dict.ContainsKey(Lang) ? dict.Dict(Lang) : dict.Dict("es");
         }
 
         /// <summary>interaction_texts.json entry for the current language.</summary>
-        public static string Interaction(string key, string fallback = "") => ForLang(interaction).Str(key, fallback == "" ? key : fallback);
+        public static string Interaction(string key, string fallback = "") => ForLang(() => interaction).Str(key, fallback == "" ? key : fallback);
 
         /// <summary>menu_labels.json entry for the current language.</summary>
-        public static string Menu(string key) => ForLang(menu).Str(key, key);
+        public static string Menu(string key) => ForLang(() => menu).Str(key, key);
 
         /// <summary>
         /// menu_labels.json for the current language (Spanish when missing).
         /// Shared data: read it, never modify it.
         /// </summary>
-        public static Dictionary<string, object> MenuLabels => ForLang(menu);
+        public static Dictionary<string, object> MenuLabels => ForLang(() => menu);
 
         /// <summary>menu_labels.json → "days" section (DayManager.label in Godot).</summary>
-        public static string Day(string key) => ForLang(menu).Dict("days").Str(key, key);
+        public static string Day(string key) => ForLang(() => menu).Dict("days").Str(key, key);
 
         /// <summary>Raw ui_texts.json section (intro, options, languages...).</summary>
         public static Dictionary<string, object> Ui(string section)
