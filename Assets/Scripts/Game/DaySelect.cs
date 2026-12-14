@@ -55,6 +55,7 @@ namespace SirIsaac.Game
                 var holder = UIFactory.Rect(Root, "Day" + (i + 1), x0 + i * (cardSize.x + CardGap), 125f, cardSize.x, cardSize.y);
                 var card = CreateCard(holder, i);
                 cards.Add(card);
+                if (AccessibilitySettings.ReducedMotion) continue;
                 // Staggered entrance
                 Fx.SetAlpha(holder, 0f);
                 float y = holder.GetPos().y;
