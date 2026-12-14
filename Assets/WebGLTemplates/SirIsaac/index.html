@@ -101,7 +101,27 @@
 
       var script = document.createElement("script");
       script.src = buildUrl + "/{{{ LOADER_FILENAME }}}";
+      // Hosts with a per-file size limit (Vercel anonymous deployments: 100 MB) get the
+      // data file split into <name>.part00, .part01, ... by Tools/build_webgl.sh, which
+      // writes the number of parts here. 0 means the single data file is present.
+      var dataPartCount = 0;
+      function resolveDataUrl(url) {
+        if (!dataPartCount) return Promise.resolve(url);
+        var jobs = [];
+        for (var i = 0; i < dataPartCount; i++) {
+          jobs.push(fetch(url + ".part" + (i < 10 ? "0" : "") + i).then(function (res) {
+            if (!res.ok) throw new Error("Missing data part: " + res.url);
+            return res.arrayBuffer();
+          }));
+        }
+        return Promise.all(jobs).then(function (parts) {
+          return URL.createObjectURL(new Blob(parts, { type: "application/octet-stream" }));
+        });
+      }
+
       script.onload = function () {
+        resolveDataUrl(config.dataUrl).then(function (dataUrl) {
+        config.dataUrl = dataUrl;
         createUnityInstance(canvas, config, function (progress) {
           document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
         }).then(function (unityInstance) {
@@ -114,6 +134,7 @@
           };
         }).catch(function (message) {
           alert(message);
+        });
         });
       };
       document.body.appendChild(script);
