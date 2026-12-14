@@ -114,3 +114,70 @@ python3 Tools/check_data.py   # revisa que los JSON sean válidos y days.json es
 `verify.sh` usa las DLL del editor instalado (`UNITY_EDITOR_DATA` o
 `~/unity/6000.0.85f2/Editor/Data`). Compila, pero no ejecuta los tests: eso se
 hace en *Window → General → Test Runner* o en CI (ver `ci/README.md`).
+
+## Ranking global (Talo)
+
+El ranking usa la API REST de [Talo](https://trytalo.com) (`TaloClient.cs`).
+La clave de acceso **no** está en el repositorio:
+
+1. Copia `Assets/Resources/Config/talo_settings.example.json` como
+   `talo_settings.json` en la misma carpeta (está en `.gitignore`).
+2. Pon la clave del proyecto de Talo en `access_key`.
+
+Sin ese archivo el juego funciona igual y la pantalla final muestra el ranking
+vacío. El leaderboard se llama `Sir Isaac's Pastry and Apple's Ranking`, como en
+Godot.
+
+## Estado del port
+
+Reescrito completo. Compila con `Tools/verify.sh`; **todavía no se ha jugado en
+el editor de Unity** porque falta activar la licencia, así que el
+comportamiento en tiempo de ejecución y el aspecto visual están sin verificar.
+
+### Checklist de paridad con Godot
+
+- [x] Arranque: autoloads → `GameRoot`, splash con fundido, música
+- [x] Menú principal con botones de papel (polígonos), cursor de mano, salir y versión
+- [x] Opciones: volumen de música y SFX guardados, resolución, idioma
+- [x] Créditos desde `credits.json` con enlaces
+- [x] Intro con texto que se escribe solo y botón para omitir
+- [x] Selección de día: cartas, bloqueo, mejor puntaje, completado
+- [x] Tienda entre días con mejoras de `upgrades.json`
+- [x] Tarjeta de presentación del día con datos y manías de personajes
+- [x] 6 días desde `days.json` con `DayManager`
+- [x] Gravedad por día: cinta, reversa, viento, lluvia, flotar y mezcla
+- [x] Clientes con entrada, paciencia, manías, pedidos dobles y propinas
+- [x] Jefa del día 6 con banner
+- [x] Recetario de Newton, minijuego de ingredientes, cocina y resultado
+- [x] HUD: corazones, reloj, mensajes del cliente con efecto de escritura
+- [x] Pausa con continuar, reiniciar y menú
+- [x] Pantalla final: animación, resumen del día, nombre, ranking Talo, confeti y lágrimas
+- [x] Progreso guardado: días desbloqueados, mejores puntajes, propinas y mejoras
+- [x] Textos en español, inglés y francés
+- [x] Arte, audio y fuentes con créditos (`CREDITS.md`)
+
+### Diferencias conocidas con Godot
+
+- La pausa congela también los ingredientes y la barra de progreso (en Godot
+  seguían moviéndose).
+- La enciclopedia lista todos los ingredientes del juego.
+- El sonido de reacción de Newton suena una vez (en Godot se reproducía dos).
+- Tras enviar un puntaje, el ranking pide la página 0 a Talo.
+- El código heredado del tazón y del minijuego de recolección (sin uso en
+  Godot) no se portó.
+- Los íconos SVG se convirtieron a PNG.
+- El splash muestra su imagen: en Godot el `TextureRect` tenía tamaño 0 y no
+  se veía.
+
+### Agregado en Unity
+
+- Accesibilidad (*Opciones → Accesibilidad*): tamaño de texto, reducir
+  movimiento y patrón en los días bloqueados para no depender del color.
+- Pool para los ingredientes que cruzan la mesa.
+- Tests EditMode y PlayMode, validador de `days.json`, menú de herramientas y
+  workflow de CI.
+
+## Contribuir
+
+Ver [CONTRIBUTING.md](CONTRIBUTING.md). Los cambios están en
+[CHANGELOG.md](CHANGELOG.md) y los créditos en [CREDITS.md](CREDITS.md).
