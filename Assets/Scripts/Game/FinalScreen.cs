@@ -429,8 +429,11 @@ namespace SirIsaac.Game
             AudioManager.I.PlayClick();
             var dm = DayManager.I;
             Destroy(gameObject);
+            // Retry day: start the day the player failed on again from its
+            // beginning, with fresh lives and timer (StartDay resets them and
+            // keeps the saved progression and upgrades)
+            if (currentState != GameState.Win) GameController.I.StartDay(dm.currentDayIdx);
             // Between days the shop opens to spend the tips
-            if (currentState != GameState.Win) GameController.I.LoadShop(dm.currentDayIdx);
             else if (dm.IsLastDay) GameController.I.LoadShop(-1);
             else GameController.I.LoadShop(dm.currentDayIdx + 1);
         }
