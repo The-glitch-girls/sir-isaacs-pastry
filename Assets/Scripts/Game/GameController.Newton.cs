@@ -190,12 +190,14 @@ namespace SirIsaac.Game
             var originalScale = newtonMoodsSprite.GetScale();
             float originalRotation = newtonMoodsSprite.GetRotation();
 
-            // Horizontal flip every 0.2 s
-            bool flipped = false;
+            // Horizontal flip every 0.2 s, like flip_h in Godot: mirror scale.x
+            // back and forth (right, left, right...) instead of turning around
+            cookingFlipped = false;
+            cookingFlip = true;
             var flipTimer = Runner.Every(0.2f, () =>
             {
-                flipped = !flipped;
-                newtonMoodsImage.transform.localEulerAngles = new Vector3(0f, flipped ? 180f : 0f, newtonMoodsImage.transform.localEulerAngles.z);
+                cookingFlipped = !cookingFlipped;
+                ApplyCookingFlip();
             }, this);
 
             // Bounce
@@ -224,13 +226,29 @@ namespace SirIsaac.Game
                 particleTimer.Stop();
                 bounce.Kill();
                 wobble.Kill();
+                cookingFlip = false;
+                cookingFlipped = false;
                 newtonMoodsSprite.SetScale(originalScale);
                 newtonMoodsSprite.SetRotation(originalRotation);
-                newtonMoodsImage.transform.localEulerAngles = Vector3.zero;
                 AudioManager.I.StopWhisking();
                 var result = CheckRecipe();
                 StartCoroutine(ShowRecipeResultWithDelay(result));
             }, this);
+        }
+
+        bool cookingFlip, cookingFlipped;
+
+        /// <summary>Mirrors Newton while cooking; the bounce tween rewrites the scale, so reapply every frame.</summary>
+        void ApplyCookingFlip()
+        {
+            var s = newtonMoodsImage.transform.localScale;
+            s.x = cookingFlipped ? -Mathf.Abs(s.x) : Mathf.Abs(s.x);
+            newtonMoodsImage.transform.localScale = s;
+        }
+
+        void LateUpdate()
+        {
+            if (cookingFlip && newtonMoodsImage != null) ApplyCookingFlip();
         }
 
         void CreateCookingParticle(Vector2 pos)
