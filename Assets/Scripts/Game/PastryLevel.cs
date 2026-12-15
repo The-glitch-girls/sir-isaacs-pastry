@@ -113,20 +113,14 @@ namespace SirIsaac.Game
         }
 
         /// <summary>
-        /// Readable over the bright café without a backing panel: two stacked dark
-        /// outlines in four directions plus a soft drop shadow.
+        /// Readable over the bright café without a backing panel: the thin dark
+        /// outline of the Godot original (outline_size 6, color #19211f).
         /// </summary>
         static void AddLegibleOutline(Text label)
         {
-            var dark = new Color(0f, 0f, 0f, 0.95f);
-            UIFactory.AddOutline(label, dark, 7f);
-            var outer = label.gameObject.AddComponent<Outline>();
-            outer.effectColor = new Color(0f, 0f, 0f, 0.8f);
-            outer.effectDistance = new Vector2(4.5f, -4.5f);
-            var shadow = label.gameObject.AddComponent<Shadow>();
-            shadow.effectColor = new Color(0f, 0f, 0f, 0.6f);
-            shadow.effectDistance = new Vector2(3f, -4f);
+            UIFactory.AddOutline(label, UIFactory.Hex("#19211f"), 6f);
         }
+
 
         void OnTipsChanged(int total)
         {

@@ -19,7 +19,7 @@ namespace SirIsaac.Game
         RectTransform heartsContainer;
         RectTransform hudContainer;
         Text timerLabel;
-        Outline timerOutline;
+        GlyphOutline timerOutline;
         RectTransform messageTexture;
         Text messageText;
         Button btnHelp;
@@ -30,7 +30,7 @@ namespace SirIsaac.Game
         const float TypingSpeed = 0.01f;
         // Light fill with a dark outline, readable without a backing panel
         static readonly Color TimerText = UIFactory.Hex("#fff6df");
-        static readonly Color TimerOutline = new Color(0f, 0f, 0f, 0.95f);
+        static readonly Color TimerOutline = UIFactory.Hex("#19211f");
 
         /// <summary>UILayerManager.init_ui_layer: created once, on the first day.</summary>
         public static UILayer Ensure()
@@ -111,12 +111,6 @@ namespace SirIsaac.Game
 
             timerLabel = UIFactory.Label(container, "TimerLabel", "03:00", Assets.Macondo, 54, TimerText, 0, 0, 0, 0, TextAnchor.LowerCenter, false);
             timerOutline = UIFactory.AddOutline(timerLabel, TimerOutline, 10f);
-            var timerOuter = timerLabel.gameObject.AddComponent<Outline>();
-            timerOuter.effectColor = new Color(0f, 0f, 0f, 0.8f);
-            timerOuter.effectDistance = new Vector2(7f, -7f);
-            var timerShadow = timerLabel.gameObject.AddComponent<Shadow>();
-            timerShadow.effectColor = new Color(0f, 0f, 0f, 0.6f);
-            timerShadow.effectDistance = new Vector2(4f, -5f);
         }
 
         /// <summary>Horizontal span of hearts + clock in stage pixels (min x, max x).</summary>
@@ -159,14 +153,14 @@ namespace SirIsaac.Game
             var fill = timerLabel.color;
             timerLabel.color = timerOutline.effectColor;
             timerOutline.effectColor = fill;
-            timerOutline.effectDistance = new Vector2(3f, -3f);
+            timerOutline.size = 6f;
         }
 
         public void ResetTimerColors()
         {
             timerLabel.color = TimerText;
             timerOutline.effectColor = TimerOutline;
-            timerOutline.effectDistance = new Vector2(5f, -5f);
+            timerOutline.size = 10f;
         }
 
         // ============ CUSTOMER MESSAGE ============

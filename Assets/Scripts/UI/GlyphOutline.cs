@@ -1,0 +1,81 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace SirIsaac.UI
+{
+    /// <summary>
+    /// Outline like Godot's font outline_size: copies of the glyphs are drawn
+    /// all around the text in many directions, so the outline grows evenly on
+    /// every side. Unity's Outline only shifts four diagonal copies, which at
+    /// small sizes looks like a doubled, ghosted letter.
+    /// </summary>
+    [AddComponentMenu("UI/Effects/Glyph Outline")]
+    public class GlyphOutline : BaseMeshEffect
+    {
+        [SerializeField] Color m_EffectColor = Color.black;
+        [SerializeField] float m_Size = 2f;
+        [SerializeField] bool m_UseGraphicAlpha = true;
+
+        public Color effectColor
+        {
+            get => m_EffectColor;
+            set { m_EffectColor = value; graphic?.SetVerticesDirty(); }
+        }
+
+        /// <summary>Godot outline_size, in pixels.</summary>
+        public float size
+        {
+            get => m_Size;
+            set { m_Size = value; graphic?.SetVerticesDirty(); }
+        }
+
+        static readonly List<UIVertex> verts = new List<UIVertex>();
+
+        public override void ModifyMesh(VertexHelper vh)
+        {
+            if (!IsActive() || m_Size <= 0f) return;
+            vh.GetUIVertexStream(verts);
+            int count = verts.Count;
+            if (count == 0) return;
+
+            // Rings of copies: one ring per ~1.5 px of radius keeps the outline solid
+            float radius = m_Size * 0.5f;
+            int rings = Mathf.Max(1, Mathf.CeilToInt(radius / 1.5f));
+            int copies = 0;
+            for (int r = 1; r <= rings; r++) copies += Directions(r, rings);
+            var output = new List<UIVertex>(count * (copies + 1));
+            for (int r = 1; r <= rings; r++)
+            {
+                float dist = radius * r / rings;
+                int dirs = Directions(r, rings);
+                for (int k = 0; k < dirs; k++)
+                {
+                    float a = k * Mathf.PI * 2f / dirs;
+                    Append(output, count, Mathf.Cos(a) * dist, Mathf.Sin(a) * dist);
+                }
+            }
+            output.AddRange(verts);
+            vh.Clear();
+            vh.AddUIVertexTriangleStream(output);
+        }
+
+        static int Directions(int ring, int rings) => ring == rings ? 16 : 8;
+
+        void Append(List<UIVertex> output, int count, float x, float y)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                var v = verts[i];
+                var p = v.position;
+                p.x += x;
+                p.y += y;
+                v.position = p;
+                var c = m_EffectColor;
+                if (m_UseGraphicAlpha) c.a *= verts[i].color.a / 255f;
+                v.color = c;
+                output.Add(v);
+            }
+        }
+    }
+}

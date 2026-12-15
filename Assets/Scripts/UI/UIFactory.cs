@@ -114,12 +114,11 @@ namespace SirIsaac.UI
         }
 
         /// <summary>font_outline_color + outline_size de Godot.</summary>
-        public static Outline AddOutline(Graphic g, Color color, float size)
+        public static GlyphOutline AddOutline(Graphic g, Color color, float size)
         {
-            var o = g.gameObject.AddComponent<Outline>();
+            var o = g.gameObject.AddComponent<GlyphOutline>();
             o.effectColor = color;
-            float d = Mathf.Max(1f, size * 0.5f);
-            o.effectDistance = new Vector2(d, -d);
+            o.size = size;
             return o;
         }
 
