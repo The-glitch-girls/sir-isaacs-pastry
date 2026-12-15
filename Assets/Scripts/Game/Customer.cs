@@ -25,6 +25,8 @@ namespace SirIsaac.Game
         /// <summary>Horizontally centered in the play area (Godot used 1152/2 - 80, which looked off-center).</summary>
         public const float SpritePositionX = 1152f / 2f;
         public const float CustomerScale = 0.165f;
+        /// <summary>The "hear their story" button is drawn smaller than the other buttons.</summary>
+        public const float ListenButtonScale = 0.7f;
 
         public RectTransform Root => (RectTransform)transform;
         public RectTransform spriteRt;
@@ -80,6 +82,7 @@ namespace SirIsaac.Game
             spriteRt = sprite.rectTransform;
             spriteRt.SetScale(new Vector2(CustomerScale, CustomerScale));
             btnListen = UIFactory.InteractButton(Root, "BtnListen", Texts.ListenCustomer, 0f, 0f);
+            ((RectTransform)btnListen.transform).SetScale(new Vector2(ListenButtonScale, ListenButtonScale));
             UIFactory.OnClick(btnListen, OnBtnListenPressed);
             btnListen.gameObject.SetActive(false);
             sfxEntering = gameObject.AddComponent<AudioSource>();
@@ -163,7 +166,8 @@ namespace SirIsaac.Game
         void PositionListenButton()
         {
             var texSize = GetSpriteSize();
-            var btnSize = ((RectTransform)btnListen.transform).sizeDelta;
+            // The button is scaled around its top left corner, so place it by its drawn size
+            var btnSize = ((RectTransform)btnListen.transform).sizeDelta * ListenButtonScale;
             ((RectTransform)btnListen.transform).SetPos(new Vector2(-btnSize.x / 2f, -texSize.y / 2f - btnSize.y - 10f));
         }
 
