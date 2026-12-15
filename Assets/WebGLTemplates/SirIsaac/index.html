@@ -124,6 +124,24 @@
         });
       }
 
+      // Shows a failure on the loading screen instead of leaving the Unity logo forever.
+      function showLoadError(message) {
+        var bar = document.querySelector("#unity-loading-bar");
+        bar.style.display = "block";
+        var box = document.querySelector("#sir-isaac-load-error");
+        if (!box) {
+          box = document.createElement("div");
+          box.id = "sir-isaac-load-error";
+          box.style.cssText = "max-width: 520px; margin: 16px auto; padding: 12px 16px; background: #3b2414; color: #fff4dc; font: 16px sans-serif; border-radius: 8px; text-align: center;";
+          bar.parentNode.insertBefore(box, bar.nextSibling);
+        }
+        box.textContent = "No se pudo cargar el juego. Recarga la página o prueba desde una computadora. " + message;
+      }
+      script.onerror = function () { showLoadError("No se pudo descargar el cargador."); };
+      window.addEventListener("unhandledrejection", function (e) {
+        if (!window.unityInstance) showLoadError(String(e.reason && e.reason.message || e.reason || ""));
+      });
+
       script.onload = function () {
         Promise.all([
           resolveParts(config.dataUrl, dataPartCount),
@@ -142,7 +160,7 @@
             unityInstance.SetFullscreen(1);
           };
         }).catch(function (message) {
-          alert(message);
+          showLoadError(String(message));
         });
         });
       };
