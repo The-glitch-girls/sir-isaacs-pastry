@@ -30,6 +30,9 @@ namespace SirIsaac.Game
         readonly Image[] recipeSprites = new Image[4];
         bool minigameStarted;
 
+        const float RecipeButtonsShiftX = 52.5f;
+        const float RecipeButtonsShiftY = 38f;
+
         // Recipe buttons: position and art scale in the Godot scene
         static readonly Vector2[] ButtonPos = { new Vector2(0f, 11f), new Vector2(331f, 11f), new Vector2(0f, 248f), new Vector2(331f, 248f) };
         static readonly Vector2[] SpritePos = { new Vector2(130f, 97f), new Vector2(141f, 98f), new Vector2(140f, 97f), new Vector2(142f, 96f) };
@@ -68,9 +71,11 @@ namespace SirIsaac.Game
             UITheme.CustomerMessage.Apply(recipeText);
             ingredientsContainer = UIFactory.Rect(recipeContainer, "IngredientsContainer", 0f, 249f, 612f, 100f);
             Layout.HBox(ingredientsContainer, 20f, TextAnchor.MiddleLeft);
-            btnContinue = UIFactory.InteractButton(recipeContainer, "BtnContinue", Texts.ChooseRecipe, 268f, 380f, 251f, 79f);
+            // Centered as a pair on the paper (the paper starts 38 px left of the container)
+            // and moved down so the space above and below the buttons is balanced
+            btnContinue = UIFactory.InteractButton(recipeContainer, "BtnContinue", Texts.ChooseRecipe, 268f + RecipeButtonsShiftX, 380f + RecipeButtonsShiftY, 251f, 79f);
             UIFactory.OnClick(btnContinue, OnBtnContinuePressed);
-            btnBack = UIFactory.InteractButton(recipeContainer, "BtnBack", Texts.RejectRecipe, 0f, 380f, 251f, 79f);
+            btnBack = UIFactory.InteractButton(recipeContainer, "BtnBack", Texts.RejectRecipe, RecipeButtonsShiftX, 380f + RecipeButtonsShiftY, 251f, 79f);
             UIFactory.OnClick(btnBack, OnBtnBackPressed);
             recipeContainer.gameObject.SetActive(false);
 
