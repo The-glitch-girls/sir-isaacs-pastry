@@ -22,7 +22,8 @@ namespace SirIsaac.Game
 
         public const float BaseStartX = -200f;
         public const float SpritePositionY = 414f;
-        public const float SpritePositionX = 1152f / 2f - 80f;
+        /// <summary>Horizontally centered in the play area (Godot used 1152/2 - 80, which looked off-center).</summary>
+        public const float SpritePositionX = 1152f / 2f;
         public const float CustomerScale = 0.165f;
 
         public RectTransform Root => (RectTransform)transform;
