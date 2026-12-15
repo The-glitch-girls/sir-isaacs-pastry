@@ -13,7 +13,7 @@ namespace SirIsaac.Game
         static Dictionary<string, object> menu;
         static Dictionary<string, object> ui;
 
-        public static string Lang => GlobalManager.I != null ? GlobalManager.I.gameLanguage : "es";
+        public static string Lang => GlobalManager.I != null ? GlobalManager.I.gameLanguage : GlobalManager.DefaultLanguage;
 
         public static void Reload()
         {
@@ -33,7 +33,7 @@ namespace SirIsaac.Game
             // Load lazily here: the callers' arguments would be evaluated before Ensure().
             Ensure();
             var dict = source();
-            return dict.ContainsKey(Lang) ? dict.Dict(Lang) : dict.Dict("es");
+            return dict.ContainsKey(Lang) ? dict.Dict(Lang) : dict.Dict(GlobalManager.DefaultLanguage);
         }
 
         /// <summary>interaction_texts.json entry for the current language.</summary>

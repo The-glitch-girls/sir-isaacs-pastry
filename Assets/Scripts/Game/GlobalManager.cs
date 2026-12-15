@@ -28,7 +28,7 @@ namespace SirIsaac.Game
         public bool isMinigameOverlayVisible;
         public int ingredientsArraySize;
 
-        public string gameLanguage = "es";
+        public string gameLanguage = DefaultLanguage;
         public List<Dictionary<string, object>> customersToServe = new List<Dictionary<string, object>>();
         public List<Dictionary<string, object>> satisfiedCustomers = new List<Dictionary<string, object>>();
         public Dictionary<string, object> currentCustomer = new Dictionary<string, object>();
@@ -166,6 +166,9 @@ namespace SirIsaac.Game
             isMinigameOverlayVisible = false;
             ingredientsArraySize = GameConfig.IngredientsArraySize;
         }
+
+        /// <summary>The game starts in English; the options can still switch language.</summary>
+        public const string DefaultLanguage = "en";
 
         // ---- Language ----
         public void SetLanguage(string lang)

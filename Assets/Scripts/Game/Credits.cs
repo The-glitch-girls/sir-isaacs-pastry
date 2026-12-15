@@ -65,7 +65,7 @@ namespace SirIsaac.Game
             var data = DataLoader.ReadDict("credits");
             generalData = data.Dict("general");
             string lang = GlobalManager.I.gameLanguage;
-            creditsData = data.ContainsKey(lang) ? data.Dict(lang) : data.Dict("es");
+            creditsData = data.ContainsKey(lang) ? data.Dict(lang) : data.Dict(GlobalManager.DefaultLanguage);
         }
 
         void PopulateCredits()

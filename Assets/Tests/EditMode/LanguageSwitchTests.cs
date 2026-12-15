@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using SirIsaac.Game;
+using SirIsaac.UI;
 
 namespace SirIsaac.Tests
 {
@@ -11,9 +12,10 @@ namespace SirIsaac.Tests
         [TearDown] public void TearDown() => env.Dispose();
 
         [Test]
-        public void SpanishIsTheDefaultLanguage()
+        public void EnglishIsTheDefaultLanguage()
         {
-            Assert.AreEqual("es", Texts.Lang);
+            Assert.AreEqual("en", Texts.Lang);
+            Assert.AreEqual("PLAY", Texts.Menu("jugar"));
         }
 
         [Test]
@@ -39,12 +41,12 @@ namespace SirIsaac.Tests
         }
 
         [Test]
-        public void UnknownLanguageFallsBackToSpanish()
+        public void UnknownLanguageFallsBackToEnglish()
         {
-            env.Global.SetLanguage("es");
-            string spanish = env.Days.Label("choose_day");
+            env.Global.SetLanguage("en");
+            string english = env.Days.Label("choose_day");
             env.Global.SetLanguage("de");
-            Assert.AreEqual(spanish, env.Days.Label("choose_day"));
+            Assert.AreEqual(english, env.Days.Label("choose_day"));
         }
 
         [Test]

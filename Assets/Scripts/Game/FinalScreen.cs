@@ -226,13 +226,13 @@ namespace SirIsaac.Game
         {
             currentName = "";
             acceptingName = true;
-            nameLabel.text = menuLabels.Str("enter_name", "Ingresa tu nombre:") + "\n\n_";
+            nameLabel.text = menuLabels.Str("enter_name", "Enter your name:") + "\n\n_";
             ShowButtons();
         }
 
         void UpdateNameDisplay()
         {
-            nameLabel.text = menuLabels.Str("enter_name", "Ingresa tu nombre:") + "\n\n" + currentName + "_";
+            nameLabel.text = menuLabels.Str("enter_name", "Enter your name:") + "\n\n" + currentName + "_";
         }
 
         void Update()
@@ -325,7 +325,7 @@ namespace SirIsaac.Game
             {
                 // Offline or empty board
                 FreeContainerChildren();
-                var empty = UIFactory.Label(rankingContainer, "Empty", menuLabels.Dict("ranking").Str("empty", "¡Sé el primero en el ranking!"),
+                var empty = UIFactory.Label(rankingContainer, "Empty", menuLabels.Dict("ranking").Str("empty", "Be the first on the leaderboard!"),
                     null, 30, Color.white, 0, 0, 594f, 0f, TextAnchor.UpperLeft);
                 UITheme.Ranking.Apply(empty);
                 rankingContainer.gameObject.SetActive(true);
@@ -407,7 +407,7 @@ namespace SirIsaac.Game
             if (currentState == GameState.Win) play = dm.Label(dm.IsLastDay ? "choose_other" : "next_day");
             else play = dm.Label("retry_day");
             UIFactory.ButtonLabel(playAgainBtn).text = play;
-            UIFactory.ButtonLabel(backToMenuBtn).text = menuLabels.Str("back_to_menu", "Menú principal");
+            UIFactory.ButtonLabel(backToMenuBtn).text = menuLabels.Str("back_to_menu", "Main menu");
 
             AnimateButton(playAgainBtn, 0f);
             AnimateButton(backToMenuBtn, 0.15f);

@@ -95,12 +95,12 @@ namespace SirIsaac.Game
             UIFactory.OnClick(btnStart, OnBtnStartPressed);
 
             string lang = GlobalManager.I.gameLanguage;
-            btnOmitIntro = UIFactory.FlatButton(Root, "OmitIntro", SkipLabels.TryGetValue(lang, out var skip) ? skip : SkipLabels["es"],
+            btnOmitIntro = UIFactory.FlatButton(Root, "OmitIntro", SkipLabels.TryGetValue(lang, out var skip) ? skip : SkipLabels[GlobalManager.DefaultLanguage],
                 1000f, 20f, 140f, 35f, null, null, null, null, UITheme.DefaultFont, 16, new Color(0.875f, 0.875f, 0.875f));
             btnOmitIntro.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0f);
             UIFactory.OnClick(btnOmitIntro, OnOmitIntroPressed);
 
-            texts = Texts.TryGetValue(lang, out var t) ? t : Texts["es"];
+            texts = Texts.TryGetValue(lang, out var t) ? t : Texts[GlobalManager.DefaultLanguage];
             ShowText(texts[currentIndex]);
         }
 

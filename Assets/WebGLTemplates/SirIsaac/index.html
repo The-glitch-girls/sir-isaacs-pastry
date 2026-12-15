@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
@@ -14,8 +14,8 @@
   </head>
   <body>
     <div id="sir-isaac-mobile-note" hidden>
-      <span>Este juego se juega mejor en computadora, con mouse y teclado. Puedes probarlo aquí igual.</span>
-      <button type="button" id="sir-isaac-mobile-close" aria-label="Cerrar aviso">×</button>
+      <span>This game plays best on a computer, with mouse and keyboard. You can still try it here.</span>
+      <button type="button" id="sir-isaac-mobile-close" aria-label="Close notice">×</button>
     </div>
     <div id="unity-container">
       <canvas id="unity-canvas" width={{{ WIDTH }}} height={{{ HEIGHT }}} tabindex="-1"></canvas>
@@ -26,7 +26,7 @@
         </div>
       </div>
       <div id="unity-warning"></div>
-      <button type="button" id="unity-fullscreen-button" title="Pantalla completa" aria-label="Pantalla completa"></button>
+      <button type="button" id="unity-fullscreen-button" title="Fullscreen" aria-label="Fullscreen"></button>
     </div>
     <script>
       var canvas = document.querySelector("#unity-canvas");
@@ -135,9 +135,9 @@
           box.style.cssText = "max-width: 520px; margin: 16px auto; padding: 12px 16px; background: #3b2414; color: #fff4dc; font: 16px sans-serif; border-radius: 8px; text-align: center;";
           bar.parentNode.insertBefore(box, bar.nextSibling);
         }
-        box.textContent = "No se pudo cargar el juego. Recarga la página o prueba desde una computadora. " + message;
+        box.textContent = "The game could not load. Reload the page or try from a computer. " + message;
       }
-      script.onerror = function () { showLoadError("No se pudo descargar el cargador."); };
+      script.onerror = function () { showLoadError("The loader could not be downloaded."); };
       window.addEventListener("unhandledrejection", function (e) {
         if (!window.unityInstance) showLoadError(String(e.reason && e.reason.message || e.reason || ""));
       });

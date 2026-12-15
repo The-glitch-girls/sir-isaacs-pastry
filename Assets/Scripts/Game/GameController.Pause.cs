@@ -70,17 +70,17 @@ namespace SirIsaac.Game
             panel.SetPivotKeepPos(new Vector2(200f, 175f));
             Layout.VBox(panel, new RectOffset(40, 40, 30, 30), 25f, TextAnchor.MiddleCenter);
 
-            var title = UIFactory.Label(panel, "Title", PauseLabel("title", "PAUSA"), UITheme.DefaultFont, 42,
+            var title = UIFactory.Label(panel, "Title", PauseLabel("title", "PAUSED"), UITheme.DefaultFont, 42,
                 new Color(1f, 0.9f, 0.6f), 0, 0, 320f, 0f, TextAnchor.MiddleCenter);
             Layout.Spacer(panel, 10f);
 
-            UIFactory.OnClick(CreatePauseButton(panel, PauseLabel("continue", "Continuar")), ResumeGame);
-            UIFactory.OnClick(CreatePauseButton(panel, PauseLabel("restart", "Reiniciar día")), () =>
+            UIFactory.OnClick(CreatePauseButton(panel, PauseLabel("continue", "Continue")), ResumeGame);
+            UIFactory.OnClick(CreatePauseButton(panel, PauseLabel("restart", "Restart day")), () =>
             {
                 ResumeGame();
                 RestartCurrentDay();
             });
-            UIFactory.OnClick(CreatePauseButton(panel, PauseLabel("main_menu", "Menú principal")), () =>
+            UIFactory.OnClick(CreatePauseButton(panel, PauseLabel("main_menu", "Main menu")), () =>
             {
                 ResumeGame();
                 LoadMainMenu();
