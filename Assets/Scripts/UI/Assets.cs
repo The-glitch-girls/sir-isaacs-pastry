@@ -42,8 +42,51 @@ namespace SirIsaac.UI
             return Sprite("Art/ui/missing_texture");
         }
 
-        /// <summary>Tamaño del arte en píxeles (texture.get_size()).</summary>
-        public static Vector2 Size(Sprite sprite) => sprite == null ? Vector2.zero : sprite.rect.size;
+        /// <summary>
+        /// Size of the art in pixels (texture.get_size()). On WebGL some large
+        /// textures are imported smaller to save memory, which shrinks
+        /// sprite.rect; layout uses the original art size so those sprites keep
+        /// the size they had before the texture limit.
+        /// </summary>
+        public static Vector2 Size(Sprite sprite)
+        {
+            if (sprite == null) return Vector2.zero;
+            if (originalSizes.TryGetValue(sprite.name, out var original)) return original;
+            return sprite.rect.size;
+        }
+
+        /// <summary>Original pixel size of the textures limited on WebGL (only those larger than their WebGL max size).</summary>
+        static readonly Dictionary<string, Vector2> originalSizes = new Dictionary<string, Vector2>
+        {
+            { "bowl_back", new Vector2(1383f, 1383f) },
+            { "bowl_front", new Vector2(1383f, 1383f) },
+            { "recipe_003_gravitational", new Vector2(1058f, 859f) },
+            { "adalovelace_entering", new Vector2(2362f, 2362f) },
+            { "adalovelace_happy", new Vector2(2362f, 2362f) },
+            { "adalovelace_sleepy", new Vector2(2362f, 2362f) },
+            { "adan_annoyed", new Vector2(2362f, 2362f) },
+            { "adan_annoyed_fail", new Vector2(2362f, 2362f) },
+            { "adan_entering", new Vector2(2362f, 2362f) },
+            { "adan_happy", new Vector2(2362f, 2362f) },
+            { "grimhilde_entering", new Vector2(2362f, 2362f) },
+            { "grimhilde_happy", new Vector2(2362f, 2362f) },
+            { "grimhilde_stressed", new Vector2(2362f, 2362f) },
+            { "grimhilde_stressed_fail", new Vector2(2362f, 2362f) },
+            { "renemagritte_entering", new Vector2(2362f, 2362f) },
+            { "renemagritte_happy", new Vector2(2362f, 2362f) },
+            { "renemagritte_sad", new Vector2(2362f, 2362f) },
+            { "isaac_chapando", new Vector2(2362f, 2362f) },
+            { "newton_cooking", new Vector2(2362f, 2362f) },
+            { "newton_happy", new Vector2(2362f, 2362f) },
+            { "newton_ready", new Vector2(2362f, 2362f) },
+            { "newton_sad", new Vector2(2362f, 2362f) },
+            { "banner", new Vector2(1223f, 106f) },
+            { "imagenes", new Vector2(1506f, 913f) },
+            { "intro_background", new Vector2(3108f, 1766f) },
+            { "intro_game", new Vector2(3108f, 1766f) },
+            { "text_message", new Vector2(1092f, 720f) },
+            { "tutorial", new Vector2(1223f, 684f) },
+        };
 
         public static Sprite Ingredient(string id) => Sprite("Art/pastry/ingredients/" + id);
         public static Sprite Recipe(string id) => Sprite("Art/pastry/recipes/" + id);
