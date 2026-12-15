@@ -148,7 +148,17 @@ namespace SirIsaac.Game
             Layout.Element(outcome, minWidth: 520f);
             Layout.Spacer(panel, -1f);
 
-            var btn = CreatePauseButton(panel, Texts.Continue);
+            // Same art and label style as the other game buttons (interact-btn, Macondo)
+            // The column stretches its children, so center the button at its own
+            // size inside a holder row
+            var holder = UIFactory.Rect(panel, "ContinueHolder");
+            var btn = UIFactory.InteractButton(holder, "BtnContinue", Texts.Continue, 0f, 0f);
+            var btnSize = ((RectTransform)btn.transform).sizeDelta;
+            Layout.Element(holder, minHeight: btnSize.y, preferredHeight: btnSize.y);
+            var btnRt = (RectTransform)btn.transform;
+            btnRt.anchorMin = btnRt.anchorMax = new Vector2(0.5f, 0.5f);
+            btnRt.pivot = new Vector2(0.5f, 0.5f);
+            btnRt.anchoredPosition = Vector2.zero;
             UIFactory.OnClick(btn, () =>
             {
                 var close = Runner.Tween(modal);
