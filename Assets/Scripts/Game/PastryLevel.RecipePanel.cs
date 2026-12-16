@@ -27,7 +27,17 @@ namespace SirIsaac.Game
         }
         readonly List<RecipeRow> recipeRows = new List<RecipeRow>();
 
-        static readonly Color PanelBorder = new Color(0.8f, 0.65f, 0.3f);
+        // Ink colors of the paper cards (CustomerMessage brown, day card green)
+        static readonly Color PaperInk = new Color(0.34902f, 0.137255f, 0.0862745f);
+        static readonly Color PendingInk = new Color(0.55f, 0.45f, 0.4f);
+        static readonly Color CollectedInk = new Color(0.36f, 0.55f, 0.2f);
+        static readonly Color WrongTint = new Color(1f, 0.62f, 0.55f);
+        const float RecipePanelRight = 215f;
+
+        // Opaque torn paper inside text_message.png, as fractions of the texture
+        const float PaperLeft = 84f / 1092f, PaperRight = 1003f / 1092f;
+        const float PaperTop = 99f / 720f, PaperBottom = 575f / 720f;
+        const float PaperPadX = 14f, PaperPadTop = 10f, PaperPadBottom = 12f;
 
         void CreateMinigameUI()
         {
@@ -73,6 +83,7 @@ namespace SirIsaac.Game
 
         void Update()
         {
+            FitRecipePaper();
             if (!minigameActive || progressTotalDuration <= 0f) return;
             // Scaled time: the bar stops while paused (Godot kept it on wall time)
             progressElapsed += Time.deltaTime;
@@ -104,11 +115,14 @@ namespace SirIsaac.Game
             ClearRecipeDisplay();
             if (currentRecipeIngredients.Count == 0) return;
 
-            recipeDisplayBg = UIFactory.Image(uiLayer, "RecipeDisplay", StyleBox.Flat(new Color(0.15f, 0.12f, 0.08f, 0.92f), PanelBorder, 3, 12),
-                Stage.Width - 200f, 145f, 0f, 0f);
-            recipeDisplayBg.type = Image.Type.Sliced;
-            recipeDisplay = recipeDisplayBg.rectTransform;
-            var vbox = Layout.VBox(recipeDisplay, new RectOffset(16, 16, 12, 12), 6f, TextAnchor.UpperLeft);
+            // Torn paper card, the same paper art as the day card and the customer
+            // message, instead of the dark flat panel
+            recipeDisplay = UIFactory.Rect(uiLayer, "RecipeDisplay", Stage.Width - RecipePanelRight, 145f, 0f, 0f);
+            recipeDisplayBg = UIFactory.Image(recipeDisplay, "Paper", Assets.Ui("text_message"), 0f, 0f, 0f, 0f);
+            recipeDisplayBg.raycastTarget = false;
+            Layout.Element(recipeDisplayBg, minWidth: 0f, minHeight: 0f).ignoreLayout = true;
+            recipeDisplayBg.rectTransform.SetAsFirstSibling();
+            var vbox = Layout.VBox(recipeDisplay, new RectOffset(18, 18, 10, 14), 6f, TextAnchor.UpperCenter);
             vbox.childForceExpandWidth = false;
             var fit = recipeDisplay.gameObject.AddComponent<ContentSizeFitter>();
             fit.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
@@ -117,7 +131,7 @@ namespace SirIsaac.Game
             var dm = DayManager.I;
             string title = dm.Label("recipe") + ":";
             if (portionsTotal > 1) title = dm.Label("recipe") + ": " + (portionsTotal - portionsRemaining + 1) + "/" + portionsTotal;
-            UIFactory.Label(recipeDisplay, "Title", title, UITheme.DefaultFont, 18, new Color(1f, 0.9f, 0.6f), 0, 0, 0, 0, TextAnchor.UpperLeft, false);
+            UIFactory.Label(recipeDisplay, "Title", title, Assets.Macondo, 22, PaperInk, 0, 0, 0, 0, TextAnchor.UpperCenter, false);
 
             foreach (var id in currentRecipeIngredients)
             {
@@ -127,7 +141,7 @@ namespace SirIsaac.Game
                 Layout.Element(imgContainer, minWidth: 40f, minHeight: 40f);
                 var tex = Assets.Ingredient(id);
                 if (tex != null) UIFactory.Image(imgContainer, "TextureRect", tex, 0f, 0f, 40f, 40f, true);
-                var status = UIFactory.Label(row, "Status", "[ ]", UITheme.DefaultFont, 16, new Color(0.6f, 0.6f, 0.6f), 0, 0, 0, 0, TextAnchor.MiddleLeft, false);
+                var status = UIFactory.Label(row, "Status", "[ ]", Assets.Macondo, 18, PendingInk, 0, 0, 0, 0, TextAnchor.MiddleLeft, false);
                 Layout.Element(status, minWidth: 30f);
                 recipeRows.Add(new RecipeRow { id = id, status = status, img = imgContainer, row = row });
             }
@@ -147,7 +161,7 @@ namespace SirIsaac.Game
                 if (item.id != id || item.collected) continue;
                 item.collected = true;
                 item.status.text = "[✓]";
-                item.status.color = new Color(0.2f, 0.9f, 0.3f);
+                item.status.color = CollectedInk;
 
                 // Strike line over the picture
                 UIFactory.Solid(item.img, "Line2D", new Color(0.2f, 0.9f, 0.3f, 0.9f), 0f, 18.5f, 40f, 3f, false);
@@ -166,11 +180,25 @@ namespace SirIsaac.Game
         {
             if (recipeDisplay == null) return;
             var bg = recipeDisplayBg;
-            bg.sprite = StyleBox.Flat(new Color(0.15f, 0.12f, 0.08f, 0.92f), new Color(0.9f, 0.3f, 0.2f), 3, 12);
+            bg.color = WrongTint;
             Runner.After(0.15f, () =>
             {
-                if (bg != null) bg.sprite = StyleBox.Flat(new Color(0.15f, 0.12f, 0.08f, 0.92f), PanelBorder, 3, 12);
+                if (bg != null) bg.color = Color.white;
             }, bg);
+        }
+
+        /// <summary>Stretches the paper image so its torn edges surround the card content.</summary>
+        void FitRecipePaper()
+        {
+            if (recipeDisplay == null || recipeDisplayBg == null) return;
+            var size = recipeDisplay.rect.size;
+            if (size.x <= 0f || size.y <= 0f) return;
+            float w = (size.x + PaperPadX * 2f) / (PaperRight - PaperLeft);
+            float h = (size.y + PaperPadTop + PaperPadBottom) / (PaperBottom - PaperTop);
+            var rt = recipeDisplayBg.rectTransform;
+            if (Mathf.Approximately(rt.sizeDelta.x, w) && Mathf.Approximately(rt.sizeDelta.y, h)) return;
+            rt.SetRect(-PaperPadX - PaperLeft * w, -PaperPadTop - PaperTop * h, w, h);
+            rt.SetAsFirstSibling();
         }
 
         void ClearRecipeDisplay()
