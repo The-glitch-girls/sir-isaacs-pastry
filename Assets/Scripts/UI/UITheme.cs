@@ -35,8 +35,8 @@ namespace SirIsaac.UI
         {
             font = Assets.Macondo, size = 24, color = new Color(0.909804f, 0.87451f, 0.768627f), outlineColor = Color.black,
             // Godot draws outline_size 2 as a hairline of about 1 px; copies shifted by
-            // 1 px made a 2 px black band, so the copies move half as far here
-            outlineSize = 1,
+            // 1 px made a 2 px black band, so the copies move a quarter as far here
+            outlineSize = 0.5f,
         };
 
         /// <summary>MainMenuButtonLabels.tres</summary>
