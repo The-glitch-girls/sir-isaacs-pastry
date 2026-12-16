@@ -33,7 +33,10 @@ namespace SirIsaac.UI
         /// <summary>InteractionButtonLabels.tres</summary>
         public static LabelStyle InteractionButton => new LabelStyle
         {
-            font = Assets.Macondo, size = 24, color = new Color(0.909804f, 0.87451f, 0.768627f), outlineColor = Color.black, outlineSize = 2,
+            font = Assets.Macondo, size = 24, color = new Color(0.909804f, 0.87451f, 0.768627f), outlineColor = Color.black,
+            // Godot draws outline_size 2 as a hairline of about 1 px; copies shifted by
+            // 1 px made a 2 px black band, so the copies move half as far here
+            outlineSize = 1,
         };
 
         /// <summary>MainMenuButtonLabels.tres</summary>
