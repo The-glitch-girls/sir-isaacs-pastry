@@ -214,7 +214,7 @@ namespace SirIsaac.UI
         /// <summary>Color("#rrggbb") de Godot.</summary>
         public static Color Hex(string hex)
         {
-            if (!hex.StartsWith("#")) hex = "#" + hex;
+            if (!hex.StartsWith('#')) hex = "#" + hex;
             return ColorUtility.TryParseHtmlString(hex, out var c) ? c : Color.white;
         }
     }
