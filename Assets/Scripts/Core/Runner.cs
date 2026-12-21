@@ -12,8 +12,21 @@ namespace SirIsaac.Core
     public class Runner : MonoBehaviour
     {
         static Runner instance;
-        readonly List<Tween> tweens = new List<Tween>();
-        readonly List<Tween> pending = new List<Tween>();
+        static readonly Dictionary<int, WaitForSeconds> waitCache = new Dictionary<int, WaitForSeconds>(32);
+        readonly List<Tween> tweens = new List<Tween>(16);
+        readonly List<Tween> pending = new List<Tween>(8);
+
+        /// <summary>Returns a cached WaitForSeconds rounded to milliseconds to avoid coroutine allocations.</summary>
+        public static WaitForSeconds Wait(float seconds)
+        {
+            int ms = Mathf.Max(0, Mathf.RoundToInt(seconds * 1000f));
+            if (!waitCache.TryGetValue(ms, out var wait))
+            {
+                wait = new WaitForSeconds(ms * 0.001f);
+                waitCache[ms] = wait;
+            }
+            return wait;
+        }
 
         /// <summary>The shared runner, created on first use and kept across scenes.</summary>
         public static Runner Instance
@@ -68,7 +81,7 @@ namespace SirIsaac.Core
         static IEnumerator AfterRoutine(float seconds, Action action, UnityEngine.Object owner, bool bound, bool unscaled)
         {
             if (unscaled) yield return new WaitForSecondsRealtime(seconds);
-            else yield return new WaitForSeconds(seconds);
+            else yield return Wait(seconds);
             if (bound && owner == null) yield break;
             action?.Invoke();
         }
@@ -83,7 +96,7 @@ namespace SirIsaac.Core
 
         static IEnumerator EveryRoutine(float seconds, Action action, UnityEngine.Object owner, bool bound, TimerHandle handle)
         {
-            var wait = new WaitForSeconds(seconds);
+            var wait = Wait(seconds);
             while (!handle.Stopped)
             {
                 yield return wait;
