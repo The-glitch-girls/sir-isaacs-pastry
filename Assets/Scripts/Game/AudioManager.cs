@@ -23,7 +23,7 @@ namespace SirIsaac.Game
             public Bus bus;
         }
 
-        readonly List<Player> players = new List<Player>();
+        readonly List<Player> players = new List<Player>(16);
         Player click, collect, correctRecipe, wrongRecipe, recipeReady, whisking, timeUp, gameOver, win;
         Player gameMusic, finalMusic, customerComplaint, crowdTalking, newtonHumming;
 
@@ -107,7 +107,7 @@ namespace SirIsaac.Game
 
         void ApplyAll()
         {
-            foreach (var p in players) Apply(p);
+            for (int i = 0; i < players.Count; i++) Apply(players[i]);
         }
 
         static void Play(Player p)
