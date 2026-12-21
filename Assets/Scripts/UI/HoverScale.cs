@@ -15,7 +15,10 @@ namespace SirIsaac.UI
         public float duration = 0.12f;
         public Selectable target;
 
+        RectTransform cachedRt;
         Tween tween;
+
+        void Awake() => cachedRt = (RectTransform)transform;
 
         public static HoverScale Add(Selectable target, float scale = 1.06f, float duration = 0.12f)
         {
@@ -35,7 +38,8 @@ namespace SirIsaac.UI
             if (Game.AccessibilitySettings.ReducedMotion) return;
             tween?.Kill();
             tween = Runner.Tween(this);
-            tween.Scale((RectTransform)transform, new Vector2(scale, scale), duration);
+            var rt = cachedRt != null ? cachedRt : (cachedRt = (RectTransform)transform);
+            tween.Scale(rt, new Vector2(scale, scale), duration);
         }
     }
 }
