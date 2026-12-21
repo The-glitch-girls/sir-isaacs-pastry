@@ -25,6 +25,7 @@ namespace SirIsaac.Game
         RectTransform messageTexture;
         Text messageText;
         Button btnHelp;
+        Text btnHelpLabel;
         Button pauseBtn;
         Encyclopedia encyclopedia;
         Coroutine typing;
@@ -191,6 +192,7 @@ namespace SirIsaac.Game
             messageText = UIFactory.Label(messageTexture, "RichTextLabel", "", Assets.Macondo, 42, Color.white, 192f, 202f, 737f, 192f, TextAnchor.UpperLeft);
             UITheme.CustomerMessage.Apply(messageText);
             btnHelp = UIFactory.InteractButton(messageTexture, "BtnHelp", Texts.HelpCustomer, 450.5f, 413f, 251f, 79f);
+            btnHelpLabel = UIFactory.ButtonLabel(btnHelp);
             UIFactory.OnClick(btnHelp, OnBtnHelpPressed);
             btnHelp.gameObject.SetActive(false);
             messageTexture.gameObject.SetActive(false);
@@ -213,7 +215,7 @@ namespace SirIsaac.Game
                 yield return TypingWait;
             }
             typing = null;
-            UIFactory.ButtonLabel(btnHelp).text = Texts.HelpCustomer;
+            btnHelpLabel.text = Texts.HelpCustomer;
             btnHelp.gameObject.SetActive(true);
         }
 
