@@ -13,6 +13,7 @@ namespace SirIsaac.UI
         static readonly Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
         static readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
         static readonly Dictionary<string, Font> fonts = new Dictionary<string, Font>();
+        static readonly Dictionary<int, Vector2> sizeByInstanceId = new Dictionary<int, Vector2>(128);
 
         public static Sprite Sprite(string path)
         {
@@ -51,8 +52,11 @@ namespace SirIsaac.UI
         public static Vector2 Size(Sprite sprite)
         {
             if (sprite == null) return Vector2.zero;
-            if (originalSizes.TryGetValue(sprite.name, out var original)) return original;
-            return sprite.rect.size;
+            int id = sprite.GetInstanceID();
+            if (sizeByInstanceId.TryGetValue(id, out var cached)) return cached;
+            var size = originalSizes.TryGetValue(sprite.name, out var original) ? original : sprite.rect.size;
+            sizeByInstanceId[id] = size;
+            return size;
         }
 
         /// <summary>Original pixel size of the textures limited on WebGL (only those larger than their WebGL max size).</summary>
