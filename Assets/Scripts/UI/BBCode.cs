@@ -10,6 +10,7 @@ namespace SirIsaac.UI
     {
         static readonly Regex Color = new Regex(@"\[color=([^\]]+)\]", RegexOptions.Compiled | RegexOptions.CultureInvariant);
         static readonly Regex Size = new Regex(@"\[font_size=(\d+)\]", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+        static readonly Regex AnyTag = new Regex(@"\[[^\]]*\]", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
         public static string ToRichText(string bbcode)
         {
@@ -23,6 +24,6 @@ namespace SirIsaac.UI
         }
 
         /// <summary>Text without any tag, for typing effects and measuring.</summary>
-        public static string Strip(string bbcode) => Regex.Replace(bbcode ?? "", @"\[[^\]]*\]", "");
+        public static string Strip(string bbcode) => string.IsNullOrEmpty(bbcode) ? "" : (bbcode.IndexOf('[') < 0 ? bbcode : AnyTag.Replace(bbcode, ""));
     }
 }
