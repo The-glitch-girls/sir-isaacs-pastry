@@ -10,9 +10,9 @@ namespace SirIsaac.UI
     /// </summary>
     public static class Assets
     {
-        static readonly Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
-        static readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
-        static readonly Dictionary<string, Font> fonts = new Dictionary<string, Font>();
+        static readonly Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>(128);
+        static readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>(32);
+        static readonly Dictionary<string, Font> fonts = new Dictionary<string, Font>(8);
         static readonly Dictionary<int, Vector2> sizeByInstanceId = new Dictionary<int, Vector2>(128);
 
         public static Sprite Sprite(string path)
