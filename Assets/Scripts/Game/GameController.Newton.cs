@@ -251,10 +251,11 @@ namespace SirIsaac.Game
             if (cookingFlip && newtonMoodsImage != null) ApplyCookingFlip();
         }
 
+        static readonly Color[] CookingParticleColors = { new Color(1f, 1f, 0.8f), new Color(1f, 0.9f, 0.6f), new Color(0.9f, 0.8f, 0.5f) };
+
         void CreateCookingParticle(Vector2 pos)
         {
-            var colors = new[] { new Color(1f, 1f, 0.8f), new Color(1f, 0.9f, 0.6f), new Color(0.9f, 0.8f, 0.5f) };
-            var p = UIFactory.Solid(newtonLayer, "Particle", colors.PickRandom(), pos.x + Random.Range(-20f, 20f), pos.y, 6f, 6f, false);
+            var p = UIFactory.Solid(newtonLayer, "Particle", CookingParticleColors.PickRandom(), pos.x + Random.Range(-20f, 20f), pos.y, 6f, 6f, false);
             float targetY = pos.y - Random.Range(40f, 80f);
             float targetX = pos.x + Random.Range(-30f, 30f);
             var t = Runner.Tween(p).SetParallel(true);
