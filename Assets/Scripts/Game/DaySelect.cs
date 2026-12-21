@@ -18,7 +18,7 @@ namespace SirIsaac.Game
 
         // Narrows when more days than fit (6 days or more)
         Vector2 cardSize = new Vector2(196f, 330f);
-        readonly List<Button> cards = new List<Button>();
+        readonly List<Button> cards = new List<Button>(8);
 
         protected override void Build()
         {
