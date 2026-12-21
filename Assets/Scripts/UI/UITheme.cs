@@ -25,6 +25,7 @@ namespace SirIsaac.UI
             {
                 t.font = font;
                 t.fontSize = size;
+                TextScaler.Refresh(t);
                 t.color = color;
                 if (outlineSize > 0) UIFactory.AddOutline(t, outlineColor, outlineSize);
                 return t;
