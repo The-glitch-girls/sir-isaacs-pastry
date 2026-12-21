@@ -10,8 +10,8 @@ namespace SirIsaac.Core
     /// </summary>
     public class ComponentPool<T> where T : Component
     {
-        readonly Stack<T> free = new Stack<T>();
-        readonly HashSet<T> freeSet = new HashSet<T>();
+        readonly Stack<T> free;
+        readonly HashSet<T> freeSet;
         readonly Transform storage;
         readonly System.Func<Transform, T> create;
 
@@ -23,10 +23,13 @@ namespace SirIsaac.Core
 
         /// <param name="storage">Inactive parent for released items.</param>
         /// <param name="create">Builds a new item under the given parent.</param>
-        public ComponentPool(Transform storage, System.Func<Transform, T> create)
+        public ComponentPool(Transform storage, System.Func<Transform, T> create, int initialCapacity = 8)
         {
             this.storage = storage;
             this.create = create;
+            int cap = initialCapacity > 0 ? initialCapacity : 0;
+            free = new Stack<T>(cap);
+            freeSet = new HashSet<T>(cap);
         }
 
         /// <summary>Takes a waiting item, or creates one, and moves it under parent.</summary>
