@@ -171,10 +171,13 @@ namespace SirIsaac.Core
                 throw new FormatException("Cadena sin cerrar");
             }
 
+            static bool IsNumberChar(char c) =>
+                (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '+' || c == 'e' || c == 'E';
+
             object ParseNumber()
             {
                 int start = i;
-                while (i < s.Length && "+-0123456789.eE".IndexOf(s[i]) >= 0) i++;
+                while (i < s.Length && IsNumberChar(s[i])) i++;
                 string num = s.Substring(start, i - start);
                 if (num.Length == 0) throw new FormatException("Carácter inesperado '" + s[start] + "' en " + start);
                 return double.Parse(num, NumberStyles.Float, CultureInfo.InvariantCulture);
