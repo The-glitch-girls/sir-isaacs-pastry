@@ -154,6 +154,8 @@
         createUnityInstance(canvas, config, function (progress) {
           document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
         }).then(function (unityInstance) {
+          if (dataPartCount && config.dataUrl.indexOf("blob:") === 0) URL.revokeObjectURL(config.dataUrl);
+          if (codePartCount && config.codeUrl.indexOf("blob:") === 0) URL.revokeObjectURL(config.codeUrl);
           document.querySelector("#unity-loading-bar").style.display = "none";
           window.unityInstance = unityInstance;
           var fsButton = document.querySelector("#unity-fullscreen-button");
