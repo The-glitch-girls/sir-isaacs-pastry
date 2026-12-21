@@ -44,9 +44,13 @@ namespace SirIsaac.Core
         // estándar se deja disponible por si se quiere ajustar la curva.
         public static float BackInOut(float t)
         {
-            return t < 0.5f
-                ? (Mathf.Pow(2f * t, 2f) * ((BackC2 + 1f) * 2f * t - BackC2)) / 2f
-                : (Mathf.Pow(2f * t - 2f, 2f) * ((BackC2 + 1f) * (t * 2f - 2f) + BackC2) + 2f) / 2f;
+            if (t < 0.5f)
+            {
+                float u = 2f * t;
+                return (u * u * ((BackC2 + 1f) * u - BackC2)) * 0.5f;
+            }
+            float v = 2f * t - 2f;
+            return (v * v * ((BackC2 + 1f) * v + BackC2) + 2f) * 0.5f;
         }
     }
 }
