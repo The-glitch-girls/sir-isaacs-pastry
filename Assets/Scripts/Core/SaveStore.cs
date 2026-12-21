@@ -34,30 +34,32 @@ namespace SirIsaac.Core
         /// <summary>Devuelve false si el archivo no existe o no se puede leer (cfg.load != OK).</summary>
         public bool Load()
         {
-            data = new Dictionary<string, object>();
-            if (!File.Exists(FilePath)) return false;
+            data.Clear();
+            string path = FilePath;
+            if (!File.Exists(path)) return false;
             try
             {
-                data = MiniJson.Parse(File.ReadAllText(FilePath)).AsDict();
+                data = MiniJson.Parse(File.ReadAllText(path)).AsDict();
                 return true;
             }
             catch (System.Exception e)
             {
-                Debug.LogWarning("No se pudo leer " + FilePath + ": " + e.Message);
+                Debug.LogWarning("No se pudo leer " + path + ": " + e.Message);
                 return false;
             }
         }
 
         public void Save()
         {
+            string path = FilePath;
             try
             {
-                Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
-                File.WriteAllText(FilePath, MiniJson.Serialize(data, true));
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                File.WriteAllText(path, MiniJson.Serialize(data, true));
             }
             catch (System.Exception e)
             {
-                Debug.LogError("No se pudo guardar " + FilePath + ": " + e.Message);
+                Debug.LogError("No se pudo guardar " + path + ": " + e.Message);
             }
         }
 
@@ -73,7 +75,9 @@ namespace SirIsaac.Core
 
         public object GetValue(string section, string key, object fallback = null)
         {
-            return data.Dict(section).Get(key, fallback);
+            if (data.TryGetValue(section, out var secObj) && secObj is Dictionary<string, object> sec)
+                return sec.Get(key, fallback);
+            return fallback;
         }
     }
 }
