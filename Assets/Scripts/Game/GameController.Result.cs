@@ -64,11 +64,15 @@ namespace SirIsaac.Game
         /// <summary>Every recipe ingredient (or one of its gravitational versions) was collected.</summary>
         public static bool ArraysMatchWithGravity(List<string> collected, List<string> recipe)
         {
-            foreach (var id in recipe)
+            for (int i = 0; i < recipe.Count; i++)
             {
+                var id = recipe[i];
                 bool matched = collected.Contains(id);
                 if (!matched && GravitationalEquivalents.TryGetValue(id, out var gravs))
-                    foreach (var g in gravs) if (collected.Contains(g)) { matched = true; break; }
+                {
+                    for (int g = 0; g < gravs.Length; g++)
+                        if (collected.Contains(gravs[g])) { matched = true; break; }
+                }
                 if (!matched) return false;
             }
             return true;
@@ -77,16 +81,19 @@ namespace SirIsaac.Game
         /// <summary>The recipe was made with at least one gravitational ingredient.</summary>
         public static bool IsGravitational(List<string> collected, List<string> recipe)
         {
-            foreach (var id in recipe)
-                if (GravitationalEquivalents.TryGetValue(id, out var gravs))
-                    foreach (var g in gravs) if (collected.Contains(g)) return true;
+            for (int i = 0; i < recipe.Count; i++)
+            {
+                if (GravitationalEquivalents.TryGetValue(recipe[i], out var gravs))
+                    for (int g = 0; g < gravs.Length; g++)
+                        if (collected.Contains(gravs[g])) return true;
+            }
             return false;
         }
 
         /// <summary>Applies the consequences, then shows the result modal (or goes to the final screen).</summary>
         IEnumerator ApplyRecipeResult(RecipeResult result, bool showSprite, bool delayed, Action after)
         {
-            if (delayed) yield return new WaitForSeconds(1.5f);
+            if (delayed) yield return Runner.Wait(1.5f);
 
             var gm = GlobalManager.I;
             switch (result.type)

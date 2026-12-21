@@ -16,6 +16,8 @@
     <AssemblyName>SirIsaac.Verify</AssemblyName>
     <NoWarn>CS0649;CS0414</NoWarn>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningLevel>5</WarningLevel>
+    <AnalysisLevel>latest-minimum</AnalysisLevel>
     <UnityData Condition="'$(UNITY_EDITOR_DATA)' != ''">$(UNITY_EDITOR_DATA)</UnityData>
     <UnityData Condition="'$(UnityData)' == ''">$(HOME)/unity/6000.0.85f2/Editor/Data</UnityData>
     <UguiDll>$(UnityData)/Resources/PackageManager/ProjectTemplates/libcache/com.unity.template.2d-cross-platform-5.1.0/ScriptAssemblies/UnityEngine.UI.dll</UguiDll>

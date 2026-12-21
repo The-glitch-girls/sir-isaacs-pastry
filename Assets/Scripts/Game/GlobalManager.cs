@@ -31,12 +31,12 @@ namespace SirIsaac.Game
         public string gameLanguage = DefaultLanguage;
         public List<Dictionary<string, object>> customersToServe = new List<Dictionary<string, object>>();
         public List<Dictionary<string, object>> satisfiedCustomers = new List<Dictionary<string, object>>();
-        public Dictionary<string, object> currentCustomer = new Dictionary<string, object>();
+        public Dictionary<string, object> currentCustomer = new Dictionary<string, object>(8);
         public List<RecipeDefinition> currentLevelRecipes = new List<RecipeDefinition>();
         public List<IngredientDefinition> allIngredients = new List<IngredientDefinition>();
         public List<IngredientDefinition> fakeIngredients = new List<IngredientDefinition>();
         public List<IngredientDefinition> gravitationalIngredients = new List<IngredientDefinition>();
-        public List<string> collectedIngredients = new List<string>();
+        public List<string> collectedIngredients = new List<string>(8);
         public int selectedRecipeIdx;
         public RecipeDefinition selectedRecipeData;
         public bool recipeStarted;

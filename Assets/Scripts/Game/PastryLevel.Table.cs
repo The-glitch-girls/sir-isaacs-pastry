@@ -10,8 +10,9 @@ namespace SirIsaac.Game
     /// <summary>Ingredients crossing the table with the day's gravity.</summary>
     public partial class PastryLevel
     {
-        readonly List<TableIngredient> activeIngredients = new List<TableIngredient>();
-        readonly List<Tween> activeTweens = new List<Tween>();
+        readonly List<TableIngredient> activeIngredients = new List<TableIngredient>(16);
+        readonly List<TableIngredient> releaseBuffer = new List<TableIngredient>(16);
+        readonly List<Tween> activeTweens = new List<Tween>(16);
         RectTransform ingredientsContainer;
         ComponentPool<TableIngredient> ingredientPool;
         bool minigameActive;
@@ -271,7 +272,10 @@ namespace SirIsaac.Game
             if (ingredientsContainer != null)
             {
                 // Ingredients that already left the table are pooled too
-                foreach (var ing in ingredientsContainer.GetComponentsInChildren<TableIngredient>(true)) ReleaseIngredient(ing);
+                releaseBuffer.Clear();
+                ingredientsContainer.GetComponentsInChildren(true, releaseBuffer);
+                for (int i = 0; i < releaseBuffer.Count; i++) ReleaseIngredient(releaseBuffer[i]);
+                releaseBuffer.Clear();
                 UIFactory.Clear(ingredientsContainer);
             }
         }
@@ -298,7 +302,10 @@ namespace SirIsaac.Game
             portionsRemaining--;
             var chain = gm.currentCustomer.List("recipe_chain");
             if (chain.Count > 0 && portionsRemaining == portionsTotal - 1)
-                bossFirstCollected = new List<string>(gm.collectedIngredients);
+            {
+                bossFirstCollected.Clear();
+                bossFirstCollected.AddRange(gm.collectedIngredients);
+            }
             if (portionsRemaining > 0)
             {
                 StartCoroutine(StartNextPortion());
@@ -315,7 +322,7 @@ namespace SirIsaac.Game
             var gm = GlobalManager.I;
             gm.collectedIngredients.Clear();
             if (currentCustomer != null) CreateCelebrationEffect(currentCustomer.Root.GetCenter());
-            yield return new WaitForSeconds(0.8f);
+            yield return Runner.Wait(0.8f);
             var recipe = gm.selectedRecipeData;
             // Boss: her recipe_chain comes after her own recipe
             var chain = gm.currentCustomer.List("recipe_chain");

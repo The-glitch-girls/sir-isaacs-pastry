@@ -9,12 +9,12 @@ namespace SirIsaac.Core
     /// </summary>
     public static class DataLoader
     {
-        static readonly Dictionary<string, object> cache = new Dictionary<string, object>();
+        static readonly Dictionary<string, object> cache = new Dictionary<string, object>(16);
+        static readonly Dictionary<string, object> emptyDict = new Dictionary<string, object>(0);
 
-        /// <summary>name sin extensión, por ejemplo "days".</summary>
-        public static object Read(string name)
+        static object LoadRaw(string name)
         {
-            if (cache.TryGetValue(name, out var cached)) return JsonExt.DeepCopy(cached);
+            if (cache.TryGetValue(name, out var cached)) return cached;
             var asset = Resources.Load<TextAsset>("Data/" + name);
             if (asset == null)
             {
@@ -31,8 +31,19 @@ namespace SirIsaac.Core
                 Debug.LogError("Error al parsear el JSON: Data/" + name + " — " + e.Message);
                 return null;
             }
+            finally
+            {
+                Resources.UnloadAsset(asset);
+            }
             cache[name] = data;
-            return JsonExt.DeepCopy(data);
+            return data;
+        }
+
+        /// <summary>name sin extensión, por ejemplo "days".</summary>
+        public static object Read(string name)
+        {
+            var data = LoadRaw(name);
+            return data == null ? null : JsonExt.DeepCopy(data);
         }
 
         /// <summary>
@@ -41,8 +52,8 @@ namespace SirIsaac.Core
         /// </summary>
         public static Dictionary<string, object> ReadShared(string name)
         {
-            if (!cache.ContainsKey(name) && Read(name) == null) return new Dictionary<string, object>();
-            return cache[name].AsDict();
+            var data = LoadRaw(name);
+            return data as Dictionary<string, object> ?? emptyDict;
         }
 
         /// <summary>Forgets every parsed file so the next read sees edits made in the editor.</summary>

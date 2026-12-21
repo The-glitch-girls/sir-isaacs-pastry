@@ -32,7 +32,7 @@ namespace SirIsaac.Game
         int portionsTotal = 1;
         int portionsRemaining = 1;
         // Boss: what was collected for her first recipe (the one judged at the end)
-        List<string> bossFirstCollected = new List<string>();
+        readonly List<string> bossFirstCollected = new List<string>(8);
 
         protected override void Build()
         {
@@ -173,7 +173,7 @@ namespace SirIsaac.Game
             customer.patienceLimit = DayManager.I.GetPatience(next.Str("character_id"));
             portionsTotal = next.Int("portions", 1);
             portionsRemaining = portionsTotal;
-            bossFirstCollected = new List<string>();
+            bossFirstCollected.Clear();
             if (next.Bool("boss", false)) DressBoss(next);
 
             customer.ArrivedAtCenter += OnCustomerSeated;
@@ -234,7 +234,7 @@ namespace SirIsaac.Game
                 }
             }
 
-            yield return new WaitForSeconds(0.8f);
+            yield return Runner.Wait(0.8f);
 
             if (currentCustomer == null) yield break;
             var exiting = currentCustomer;
@@ -248,7 +248,7 @@ namespace SirIsaac.Game
             t.Free(exiting);
 
             // Overlap: bring the next customer while this one leaves
-            yield return new WaitForSeconds(0.3f);
+            yield return Runner.Wait(0.3f);
             currentCustomer = null;
             AudioManager.I.StopCustomer();
             SpawnNextCustomer();

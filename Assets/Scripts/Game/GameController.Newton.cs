@@ -241,9 +241,14 @@ namespace SirIsaac.Game
         /// <summary>Mirrors Newton while cooking; the bounce tween rewrites the scale, so reapply every frame.</summary>
         void ApplyCookingFlip()
         {
-            var s = newtonMoodsImage.transform.localScale;
-            s.x = cookingFlipped ? -Mathf.Abs(s.x) : Mathf.Abs(s.x);
-            newtonMoodsImage.transform.localScale = s;
+            var tr = newtonMoodsImage.transform;
+            var s = tr.localScale;
+            float targetX = cookingFlipped ? -Mathf.Abs(s.x) : Mathf.Abs(s.x);
+            if (!Mathf.Approximately(s.x, targetX))
+            {
+                s.x = targetX;
+                tr.localScale = s;
+            }
         }
 
         void LateUpdate()
@@ -251,17 +256,27 @@ namespace SirIsaac.Game
             if (cookingFlip && newtonMoodsImage != null) ApplyCookingFlip();
         }
 
+        static readonly Color[] CookingParticleColors = { new Color(1f, 1f, 0.8f), new Color(1f, 0.9f, 0.6f), new Color(0.9f, 0.8f, 0.5f) };
+        ComponentPool<Image> cookingParticlePool;
+
         void CreateCookingParticle(Vector2 pos)
         {
-            var colors = new[] { new Color(1f, 1f, 0.8f), new Color(1f, 0.9f, 0.6f), new Color(0.9f, 0.8f, 0.5f) };
-            var p = UIFactory.Solid(newtonLayer, "Particle", colors.PickRandom(), pos.x + Random.Range(-20f, 20f), pos.y, 6f, 6f, false);
+            if (cookingParticlePool == null)
+            {
+                var storage = UIFactory.Rect(newtonLayer, "CookingParticlePool");
+                storage.gameObject.SetActive(false);
+                cookingParticlePool = new ComponentPool<Image>(storage, parent => UIFactory.Solid(parent, "Particle", Color.white, 0f, 0f, 6f, 6f, false), 16);
+            }
+            var p = cookingParticlePool.Get(newtonLayer);
+            p.color = CookingParticleColors.PickRandom();
+            p.rectTransform.SetRect(pos.x + Random.Range(-20f, 20f), pos.y, 6f, 6f);
             float targetY = pos.y - Random.Range(40f, 80f);
             float targetX = pos.x + Random.Range(-30f, 30f);
             var t = Runner.Tween(p).SetParallel(true);
             t.Pos(p.rectTransform, new Vector2(targetX, targetY), 0.4f).SetTrans(Trans.Quad).SetEase(Ease.Out);
             t.GraphicAlpha(p, 0f, 0.4f);
             t.SetParallel(false);
-            t.Free(p);
+            t.Callback(() => { if (p != null && cookingParticlePool != null) cookingParticlePool.Release(p); });
         }
 
         void ShowNewtonFeedback()

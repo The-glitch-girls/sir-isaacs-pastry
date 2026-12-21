@@ -25,7 +25,7 @@ namespace SirIsaac.Core
 
         public static string Serialize(object value, bool pretty = false)
         {
-            var sb = new StringBuilder();
+            var sb = new StringBuilder(256);
             Write(sb, value, pretty, 0);
             return sb.ToString();
         }
@@ -33,6 +33,7 @@ namespace SirIsaac.Core
         sealed class Parser
         {
             readonly string s;
+            readonly StringBuilder sb = new StringBuilder(64);
             int i;
 
             public Parser(string text) { s = text; i = 0; }
@@ -128,7 +129,21 @@ namespace SirIsaac.Core
             {
                 if (s[i] != '"') throw new FormatException("Se esperaba una cadena en " + i);
                 i++;
-                var sb = new StringBuilder();
+                int start = i;
+                while (i < s.Length)
+                {
+                    char c = s[i];
+                    if (c == '"')
+                    {
+                        string plain = s.Substring(start, i - start);
+                        i++;
+                        return plain;
+                    }
+                    if (c == '\\') break;
+                    i++;
+                }
+                sb.Clear();
+                if (i > start) sb.Append(s, start, i - start);
                 while (i < s.Length)
                 {
                     char c = s[i++];
@@ -156,10 +171,13 @@ namespace SirIsaac.Core
                 throw new FormatException("Cadena sin cerrar");
             }
 
+            static bool IsNumberChar(char c) =>
+                (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '+' || c == 'e' || c == 'E';
+
             object ParseNumber()
             {
                 int start = i;
-                while (i < s.Length && "+-0123456789.eE".IndexOf(s[i]) >= 0) i++;
+                while (i < s.Length && IsNumberChar(s[i])) i++;
                 string num = s.Substring(start, i - start);
                 if (num.Length == 0) throw new FormatException("Carácter inesperado '" + s[start] + "' en " + start);
                 return double.Parse(num, NumberStyles.Float, CultureInfo.InvariantCulture);
@@ -222,8 +240,9 @@ namespace SirIsaac.Core
         static void WriteString(StringBuilder sb, string str)
         {
             sb.Append('"');
-            foreach (char c in str)
+            for (int idx = 0; idx < str.Length; idx++)
             {
+                char c = str[idx];
                 switch (c)
                 {
                     case '"': sb.Append("\\\""); break;

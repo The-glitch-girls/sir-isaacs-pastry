@@ -32,6 +32,8 @@ namespace SirIsaac.Game
         public RectTransform spriteRt;
         public Image sprite;
         Button btnListen;
+        RectTransform btnListenRt;
+        Text btnListenLabel;
         AudioSource sfxEntering;
 
         /// <summary>Godot self_modulate: a tint multiplied with the patience color (modulate).</summary>
@@ -49,7 +51,11 @@ namespace SirIsaac.Game
             set { modulate = value; ApplyColor(); }
         }
 
-        void ApplyColor() => sprite.color = modulate * selfModulate;
+        void ApplyColor()
+        {
+            var next = modulate * selfModulate;
+            if (sprite.color != next) sprite.color = next;
+        }
 
         public string characterId;
         public string moodId;
@@ -82,7 +88,9 @@ namespace SirIsaac.Game
             spriteRt = sprite.rectTransform;
             spriteRt.SetScale(new Vector2(CustomerScale, CustomerScale));
             btnListen = UIFactory.InteractButton(Root, "BtnListen", Texts.ListenCustomer, 0f, 0f);
-            ((RectTransform)btnListen.transform).SetScale(new Vector2(ListenButtonScale, ListenButtonScale));
+            btnListenRt = (RectTransform)btnListen.transform;
+            btnListenLabel = UIFactory.ButtonLabel(btnListen);
+            btnListenRt.SetScale(new Vector2(ListenButtonScale, ListenButtonScale));
             UIFactory.OnClick(btnListen, OnBtnListenPressed);
             btnListen.gameObject.SetActive(false);
             sfxEntering = gameObject.AddComponent<AudioSource>();
@@ -128,7 +136,7 @@ namespace SirIsaac.Game
         {
             sfxEntering.Stop();
             SetState(CustomerState.Seated);
-            UIFactory.ButtonLabel(btnListen).text = Texts.ListenCustomer;
+            btnListenLabel.text = Texts.ListenCustomer;
             btnListen.gameObject.SetActive(true);
             StartIdleAnimation();
             wait = 0f;
@@ -167,8 +175,8 @@ namespace SirIsaac.Game
         {
             var texSize = GetSpriteSize();
             // The button is scaled around its top left corner, so place it by its drawn size
-            var btnSize = ((RectTransform)btnListen.transform).sizeDelta * ListenButtonScale;
-            ((RectTransform)btnListen.transform).SetPos(new Vector2(-btnSize.x / 2f, -texSize.y / 2f - btnSize.y - 10f));
+            var btnSize = btnListenRt.sizeDelta * ListenButtonScale;
+            btnListenRt.SetPos(new Vector2(-btnSize.x / 2f, -texSize.y / 2f - btnSize.y - 10f));
         }
 
         public Vector2 GetSpriteSize() => sprite.sprite == null ? Vector2.zero : Assets.Size(sprite.sprite) * spriteRt.GetScale().x;
@@ -232,16 +240,24 @@ namespace SirIsaac.Game
 
         void UpdatePatienceExpression()
         {
-            int newLevel = 0;
-            float[] thresholds = PatienceThresholds;
-            float elapsed = wait;
-            if (patienceLimit > 0)
+            int newLevel;
+            if (patienceLimit > 0f)
             {
                 // With a patience limit the faces warn before they leave
-                thresholds = new[] { patienceLimit * 0.4f, patienceLimit * 0.7f, patienceLimit * 0.9f };
-                elapsed = beingServed ? 0f : patienceTime;
+                float elapsed = beingServed ? 0f : patienceTime;
+                if (elapsed >= patienceLimit * 0.9f) newLevel = 3;
+                else if (elapsed >= patienceLimit * 0.7f) newLevel = 2;
+                else if (elapsed >= patienceLimit * 0.4f) newLevel = 1;
+                else newLevel = 0;
             }
-            for (int i = 0; i < thresholds.Length; i++) if (elapsed >= thresholds[i]) newLevel = i + 1;
+            else
+            {
+                float elapsed = wait;
+                if (elapsed >= PatienceThresholds[2]) newLevel = 3;
+                else if (elapsed >= PatienceThresholds[1]) newLevel = 2;
+                else if (elapsed >= PatienceThresholds[0]) newLevel = 1;
+                else newLevel = 0;
+            }
             if (newLevel == currentPatienceLevel) return;
             currentPatienceLevel = newLevel;
             ApplyPatienceVisual();

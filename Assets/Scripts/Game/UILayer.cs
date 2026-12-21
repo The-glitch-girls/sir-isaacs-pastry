@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using SirIsaac.Core;
@@ -17,17 +18,21 @@ namespace SirIsaac.Game
         Stage stage;
         RectTransform gameHud;
         RectTransform heartsContainer;
+        readonly List<Image> heartImages = new List<Image>(6);
         RectTransform hudContainer;
         Text timerLabel;
         GlyphOutline timerOutline;
         RectTransform messageTexture;
         Text messageText;
         Button btnHelp;
+        Text btnHelpLabel;
         Button pauseBtn;
         Encyclopedia encyclopedia;
         Coroutine typing;
+        int lastDisplayedSeconds = -1;
 
         const float TypingSpeed = 0.01f;
+        static readonly WaitForSeconds TypingWait = new WaitForSeconds(TypingSpeed);
         // Light fill with a dark outline, readable without a backing panel
         static readonly Color TimerText = UIFactory.Hex("#fff6df");
         static readonly Color TimerOutline = UIFactory.Hex("#19211f");
@@ -125,17 +130,32 @@ namespace SirIsaac.Game
 
         void UpdateHearts(int current, int maxLives)
         {
-            UIFactory.Clear(heartsContainer);
-            for (int i = 0; i < maxLives; i++)
+            var full = Assets.Ui("heart_full");
+            var empty = Assets.Ui("heart_empty");
+            while (heartImages.Count < maxLives)
             {
-                var heart = UIFactory.Image(heartsContainer, "Heart", Assets.Ui(i < current ? "heart_full" : "heart_empty"), 0, 0, 64f, 64f, true);
+                var heart = UIFactory.Image(heartsContainer, "Heart", empty, 0, 0, 64f, 64f, true);
                 Layout.Element(heart, minWidth: 64f, minHeight: 64f);
+                heartImages.Add(heart);
+            }
+            for (int i = 0; i < heartImages.Count; i++)
+            {
+                bool active = i < maxLives;
+                var heart = heartImages[i];
+                if (heart.gameObject.activeSelf != active) heart.gameObject.SetActive(active);
+                if (active)
+                {
+                    var sp = i < current ? full : empty;
+                    if (heart.sprite != sp) heart.sprite = sp;
+                }
             }
         }
 
         void UpdateTimer(float time)
         {
             int seconds = (int)time;
+            if (seconds == lastDisplayedSeconds) return;
+            lastDisplayedSeconds = seconds;
             timerLabel.text = (seconds / 60).ToString("00") + ":" + (seconds % 60).ToString("00");
         }
 
@@ -172,6 +192,7 @@ namespace SirIsaac.Game
             messageText = UIFactory.Label(messageTexture, "RichTextLabel", "", Assets.Macondo, 42, Color.white, 192f, 202f, 737f, 192f, TextAnchor.UpperLeft);
             UITheme.CustomerMessage.Apply(messageText);
             btnHelp = UIFactory.InteractButton(messageTexture, "BtnHelp", Texts.HelpCustomer, 450.5f, 413f, 251f, 79f);
+            btnHelpLabel = UIFactory.ButtonLabel(btnHelp);
             UIFactory.OnClick(btnHelp, OnBtnHelpPressed);
             btnHelp.gameObject.SetActive(false);
             messageTexture.gameObject.SetActive(false);
@@ -191,10 +212,10 @@ namespace SirIsaac.Game
             for (int i = 1; i <= message.Length; i++)
             {
                 messageText.text = message.Substring(0, i);
-                yield return new WaitForSeconds(TypingSpeed);
+                yield return TypingWait;
             }
             typing = null;
-            UIFactory.ButtonLabel(btnHelp).text = Texts.HelpCustomer;
+            btnHelpLabel.text = Texts.HelpCustomer;
             btnHelp.gameObject.SetActive(true);
         }
 

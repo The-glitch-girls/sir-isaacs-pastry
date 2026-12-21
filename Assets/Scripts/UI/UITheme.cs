@@ -10,7 +10,8 @@ namespace SirIsaac.UI
     public static class UITheme
     {
         /// <summary>Godot's default theme font, for labels without a font override.</summary>
-        public static Font DefaultFont => Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        static Font defaultFont;
+        public static Font DefaultFont => defaultFont != null ? defaultFont : (defaultFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"));
 
         public struct LabelStyle
         {
@@ -24,6 +25,7 @@ namespace SirIsaac.UI
             {
                 t.font = font;
                 t.fontSize = size;
+                TextScaler.Refresh(t);
                 t.color = color;
                 if (outlineSize > 0) UIFactory.AddOutline(t, outlineColor, outlineSize);
                 return t;

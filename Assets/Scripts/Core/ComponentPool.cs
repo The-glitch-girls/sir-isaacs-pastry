@@ -10,7 +10,8 @@ namespace SirIsaac.Core
     /// </summary>
     public class ComponentPool<T> where T : Component
     {
-        readonly Stack<T> free = new Stack<T>();
+        readonly Stack<T> free;
+        readonly HashSet<T> freeSet;
         readonly Transform storage;
         readonly System.Func<Transform, T> create;
 
@@ -22,10 +23,13 @@ namespace SirIsaac.Core
 
         /// <param name="storage">Inactive parent for released items.</param>
         /// <param name="create">Builds a new item under the given parent.</param>
-        public ComponentPool(Transform storage, System.Func<Transform, T> create)
+        public ComponentPool(Transform storage, System.Func<Transform, T> create, int initialCapacity = 8)
         {
             this.storage = storage;
             this.create = create;
+            int cap = initialCapacity > 0 ? initialCapacity : 0;
+            free = new Stack<T>(cap);
+            freeSet = new HashSet<T>(cap);
         }
 
         /// <summary>Takes a waiting item, or creates one, and moves it under parent.</summary>
@@ -34,6 +38,7 @@ namespace SirIsaac.Core
             while (free.Count > 0)
             {
                 var item = free.Pop();
+                freeSet.Remove(item);
                 if (item == null) continue;
                 item.transform.SetParent(parent, false);
                 item.gameObject.SetActive(true);
@@ -46,7 +51,7 @@ namespace SirIsaac.Core
         /// <summary>Deactivates an item and keeps it for the next Get.</summary>
         public void Release(T item)
         {
-            if (item == null || free.Contains(item)) return;
+            if (item == null || !freeSet.Add(item)) return;
             item.gameObject.SetActive(false);
             item.transform.SetParent(storage, false);
             free.Push(item);

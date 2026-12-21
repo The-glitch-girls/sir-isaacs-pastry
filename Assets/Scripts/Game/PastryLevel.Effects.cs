@@ -14,10 +14,26 @@ namespace SirIsaac.Game
             new Color(1f, 0.85f, 0.2f), new Color(1f, 0.5f, 0.2f), new Color(0.2f, 0.8f, 0.4f), new Color(0.4f, 0.7f, 1f),
         };
 
+        ComponentPool<Image> particlePool;
+
         Image Particle(Color color, Vector2 pos, Vector2 size)
         {
-            var p = UIFactory.Solid(Root, "Particle", color, pos.x, pos.y, size.x, size.y, false);
+            if (particlePool == null)
+            {
+                var storage = UIFactory.Rect(Root, "ParticlePool");
+                storage.gameObject.SetActive(false);
+                particlePool = new ComponentPool<Image>(storage, parent => UIFactory.Solid(parent, "Particle", Color.white, 0f, 0f, 8f, 8f, false), 24);
+            }
+            var p = particlePool.Get(Root);
+            p.color = color;
+            p.rectTransform.SetRect(pos.x, pos.y, size.x, size.y);
+            p.rectTransform.SetAsLastSibling();
             return p;
+        }
+
+        void ReleaseParticle(Image p)
+        {
+            if (p != null && particlePool != null) particlePool.Release(p);
         }
 
         static Vector2 RandomDir(float angle) => new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
@@ -26,8 +42,8 @@ namespace SirIsaac.Game
         {
             var flash = Particle(new Color(1f, 1f, 1f, 0.6f), pos - new Vector2(40f, 40f), new Vector2(80f, 80f));
             var ft = Runner.Tween(flash);
-            ft.Alpha(flash, 0f, 0.15f);
-            ft.Free(flash);
+            ft.GraphicAlpha(flash, 0f, 0.15f);
+            ft.Callback(() => ReleaseParticle(flash));
 
             for (int i = 0; i < 5; i++)
             {
@@ -35,9 +51,9 @@ namespace SirIsaac.Game
                 var target = pos + RandomDir(Random.value * Mathf.PI * 2f) * Random.Range(30f, 60f);
                 var t = Runner.Tween(particle).SetParallel(true);
                 t.Pos(particle.rectTransform, target, 0.3f).SetTrans(Trans.Quad).SetEase(Ease.Out);
-                t.Alpha(particle, 0f, 0.3f);
+                t.GraphicAlpha(particle, 0f, 0.3f);
                 t.SetParallel(false);
-                t.Free(particle);
+                t.Callback(() => ReleaseParticle(particle));
             }
         }
 
@@ -45,8 +61,8 @@ namespace SirIsaac.Game
         {
             var flash = Particle(new Color(1f, 0.2f, 0.2f, 0.7f), pos - new Vector2(50f, 50f), new Vector2(100f, 100f));
             var ft = Runner.Tween(flash);
-            ft.Alpha(flash, 0f, 0.2f);
-            ft.Free(flash);
+            ft.GraphicAlpha(flash, 0f, 0.2f);
+            ft.Callback(() => ReleaseParticle(flash));
 
             for (int i = 0; i < 6; i++)
             {
@@ -54,16 +70,16 @@ namespace SirIsaac.Game
                 var target = pos + RandomDir(Random.value * Mathf.PI * 2f) * Random.Range(40f, 70f);
                 var t = Runner.Tween(particle).SetParallel(true);
                 t.Pos(particle.rectTransform, target, 0.4f).SetTrans(Trans.Quad).SetEase(Ease.Out);
-                t.Alpha(particle, 0f, 0.4f);
+                t.GraphicAlpha(particle, 0f, 0.4f);
                 t.SetParallel(false);
-                t.Free(particle);
+                t.Callback(() => ReleaseParticle(particle));
             }
 
             // Big X
             var x = UIFactory.Label(Root, "X", "✗", UITheme.DefaultFont, 48, new Color(1f, 0.2f, 0.2f), pos.x - 24f, pos.y - 30f, 60f, 60f, TextAnchor.UpperLeft, false);
             var xt = Runner.Tween(x);
             xt.PosY(x.rectTransform, pos.y - 70f, 0.5f).SetTrans(Trans.Back).SetEase(Ease.Out);
-            xt.Parallel().Alpha(x, 0f, 0.5f).SetDelay(0.2f);
+            xt.Parallel().GraphicAlpha(x, 0f, 0.5f).SetDelay(0.2f);
             xt.Free(x);
         }
 
@@ -75,7 +91,7 @@ namespace SirIsaac.Game
             UIFactory.AddShadow(text, new Color(0f, 0f, 0f, 0.8f), new Vector2(3f, 3f));
             var t = Runner.Tween(text).SetParallel(true);
             t.PosY(text.rectTransform, pos.y - 160f, 1.2f).SetTrans(Trans.Quad).SetEase(Ease.Out);
-            t.Alpha(text, 0f, 1.2f).SetDelay(0.5f);
+            t.GraphicAlpha(text, 0f, 1.2f).SetDelay(0.5f);
             t.Scale(text.rectTransform, new Vector2(1.3f, 1.3f), 0.2f).SetTrans(Trans.Back).SetEase(Ease.Out);
             t.SetParallel(false);
             t.Free(text);
@@ -94,7 +110,7 @@ namespace SirIsaac.Game
                 var t = Runner.Tween(star).SetParallel(true);
                 t.Pos(star.rectTransform, target, 0.6f).SetTrans(Trans.Quad).SetEase(Ease.Out);
                 t.Rotation(star.rectTransform, Random.Range(-Mathf.PI, Mathf.PI), 0.6f);
-                t.Alpha(star, 0f, 0.6f).SetDelay(0.3f);
+                t.GraphicAlpha(star, 0f, 0.6f).SetDelay(0.3f);
                 t.SetParallel(false);
                 t.Free(star);
             }
@@ -105,9 +121,9 @@ namespace SirIsaac.Game
                 var target = pos + RandomDir(Random.value * Mathf.PI * 2f) * Random.Range(60f, 120f) + new Vector2(0f, Random.Range(-100f, -50f));
                 var t = Runner.Tween(circle).SetParallel(true);
                 t.Pos(circle.rectTransform, target, 0.8f).SetTrans(Trans.Quad).SetEase(Ease.Out);
-                t.Alpha(circle, 0f, 0.8f).SetDelay(0.2f);
+                t.GraphicAlpha(circle, 0f, 0.8f).SetDelay(0.2f);
                 t.SetParallel(false);
-                t.Free(circle);
+                t.Callback(() => ReleaseParticle(circle));
             }
         }
     }

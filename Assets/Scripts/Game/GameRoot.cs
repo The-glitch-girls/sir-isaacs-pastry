@@ -50,10 +50,11 @@ namespace SirIsaac.Game
 
         void CreateCamera()
         {
-            if (Camera.main != null)
+            var mainCam = Camera.main;
+            if (mainCam != null)
             {
-                Camera.main.backgroundColor = ClearColor;
-                Camera.main.clearFlags = CameraClearFlags.SolidColor;
+                mainCam.backgroundColor = ClearColor;
+                mainCam.clearFlags = CameraClearFlags.SolidColor;
                 return;
             }
             var cam = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)).GetComponent<Camera>();

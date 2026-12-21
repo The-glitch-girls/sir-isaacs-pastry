@@ -35,6 +35,7 @@ namespace SirIsaac.Game
         Slider musicSlider, sfxSlider;
         OptionButton screenButton, languageButton;
         Button accessibilityButton;
+        Text accessibilityButtonLabel;
 
         public static OptionsModal Create(Transform parent)
         {
@@ -123,7 +124,7 @@ namespace SirIsaac.Game
             labelSfx.text = labels[2];
             labelLanguage.text = labels[3];
             labelResolution.text = labels[4];
-            UIFactory.ButtonLabel(accessibilityButton).text = Texts.MenuLabels.Dict("settings").Str("button", "Accessibility");
+            if (accessibilityButtonLabel != null) accessibilityButtonLabel.text = Texts.MenuLabels.Dict("settings").Str("button", "Accessibility");
         }
 
         void OnExitPressed() => GameController.I.LoadMainMenu();

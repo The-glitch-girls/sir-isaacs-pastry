@@ -198,7 +198,7 @@ namespace SirIsaac.UI
 
         public static Text ButtonLabel(Button btn) => btn.GetComponentInChildren<Text>(true);
 
-        public static void OnClick(Button btn, Action action) => btn.onClick.AddListener(() => action());
+        public static void OnClick(Button btn, Action action) { if (action != null) btn.onClick.AddListener(new UnityEngine.Events.UnityAction(action)); }
 
         /// <summary>Borra los hijos (free_children / queue_free de cada hijo).</summary>
         public static void Clear(Transform parent)
@@ -214,7 +214,7 @@ namespace SirIsaac.UI
         /// <summary>Color("#rrggbb") de Godot.</summary>
         public static Color Hex(string hex)
         {
-            if (!hex.StartsWith("#")) hex = "#" + hex;
+            if (!hex.StartsWith('#')) hex = "#" + hex;
             return ColorUtility.TryParseHtmlString(hex, out var c) ? c : Color.white;
         }
     }

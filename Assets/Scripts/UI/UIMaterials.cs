@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace SirIsaac.UI
@@ -6,13 +7,18 @@ namespace SirIsaac.UI
     public static class UIMaterials
     {
         static Material grayscale;
+        static Shader hueShiftShader;
+        static readonly Dictionary<int, Material> hueShiftCache = new Dictionary<int, Material>(8);
 
         public static Material HueShift(float shift)
         {
-            var shader = Resources.Load<Shader>("Shaders/HueShift");
-            if (shader == null) return null;
-            var mat = new Material(shader);
+            int key = Mathf.RoundToInt(shift * 1000f);
+            if (hueShiftCache.TryGetValue(key, out var cached) && cached != null) return cached;
+            if (hueShiftShader == null) hueShiftShader = Resources.Load<Shader>("Shaders/HueShift");
+            if (hueShiftShader == null) return null;
+            var mat = new Material(hueShiftShader);
             mat.SetFloat("_Shift", shift);
+            hueShiftCache[key] = mat;
             return mat;
         }
 

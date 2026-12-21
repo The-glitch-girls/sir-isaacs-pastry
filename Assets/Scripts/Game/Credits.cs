@@ -103,7 +103,7 @@ namespace SirIsaac.Game
                 {
                     var role = rolesArr[i].AsDict();
                     Centered(roles, titles.Str(role.Str("key"), "Role"), SubtitleSize);
-                    var people = new List<string>();
+                    var people = new List<string>(16);
                     foreach (var person in role.List("people"))
                     {
                         string p = person as string ?? "";

@@ -7,6 +7,7 @@
     <title>{{{ PRODUCT_NAME }}}</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
+    <link rel="preload" href="Build/{{{ LOADER_FILENAME }}}" as="script">
 #if SHOW_DIAGNOSTICS
     <link rel="stylesheet" href="<<<TemplateData/diagnostics.css>>>">
     <script src="<<<TemplateData/diagnostics.js>>>"></script>
@@ -142,16 +143,20 @@
         if (!window.unityInstance) showLoadError(String(e.reason && e.reason.message || e.reason || ""));
       });
 
+      var partsPromise = Promise.all([
+        resolveParts(config.dataUrl, dataPartCount),
+        resolveParts(config.codeUrl, codePartCount)
+      ]);
+
       script.onload = function () {
-        Promise.all([
-          resolveParts(config.dataUrl, dataPartCount),
-          resolveParts(config.codeUrl, codePartCount)
-        ]).then(function (urls) {
+        partsPromise.then(function (urls) {
         config.dataUrl = urls[0];
         config.codeUrl = urls[1];
         createUnityInstance(canvas, config, function (progress) {
           document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
         }).then(function (unityInstance) {
+          if (dataPartCount && config.dataUrl.indexOf("blob:") === 0) URL.revokeObjectURL(config.dataUrl);
+          if (codePartCount && config.codeUrl.indexOf("blob:") === 0) URL.revokeObjectURL(config.codeUrl);
           document.querySelector("#unity-loading-bar").style.display = "none";
           window.unityInstance = unityInstance;
           var fsButton = document.querySelector("#unity-fullscreen-button");

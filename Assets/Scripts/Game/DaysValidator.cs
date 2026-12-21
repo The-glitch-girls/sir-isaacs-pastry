@@ -25,7 +25,7 @@ namespace SirIsaac.Game
         /// <param name="iconExists">Optional check that an ingredient icon exists.</param>
         public static List<string> Validate(Dictionary<string, object> data, Func<string, bool> iconExists = null)
         {
-            var errors = new List<string>();
+            var errors = new List<string>(16);
             if (data == null || !data.ContainsKey("days"))
             {
                 errors.Add("days.json has no \"days\" list");

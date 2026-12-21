@@ -88,6 +88,7 @@ namespace SirIsaac.Game
                 fitted = Mathf.Min(fitted, textIntro.fontSize);
             }
             textIntro.fontSize = fitted;
+            TextScaler.Refresh(textIntro);
             textIntro.text = "";
 
             btnStart = UIFactory.TextureButton(Root, "Comenzar_Game", Assets.Ui("playbtn"), null, 680f, 521f, 39f, 39f);

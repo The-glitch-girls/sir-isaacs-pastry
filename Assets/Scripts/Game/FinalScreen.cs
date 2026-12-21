@@ -187,20 +187,36 @@ namespace SirIsaac.Game
         }
 
         /// <summary>The "final_sequence" animation of FinalScreen.tscn.</summary>
+        static readonly float[] MsgTimes = { 0f, 0.166667f, 0.498737f, 2f };
+        static readonly Vector2[] MsgPosValues = { new Vector2(-232f, -228f), new Vector2(215f, 112f), new Vector2(215.056f, 111.956f), new Vector2(372f, -10f) };
+        static readonly Vector2[] MsgScaleValues = { new Vector2(5f, 5f), new Vector2(1.99542f, 1.99542f), new Vector2(1.995f, 1.995f), new Vector2(1.2f, 1.2f) };
+        static readonly float[] RecipePosTimes = { 2.3f, 2.5109f };
+        static readonly Vector2[] RecipePosValues = { new Vector2(-400f, 466f), new Vector2(694f, 400f) };
+        static readonly float[] RecipeColorTimes = { 2.3f, 2.5f };
+        static readonly Color[] RecipeColorValues = { new Color(1f, 1f, 1f, 0.341176f), Color.white };
+        static readonly float[] NewtonPosTimes = { 3.1f, 3.4f, 3.6996f };
+        static readonly Vector2[] NewtonPosValues = { new Vector2(-500f, 217f), new Vector2(-125f, 217f), new Vector2(-208f, 161f) };
+        static readonly float[] NewtonScaleTimes = { 3.4f, 3.6996f };
+        static readonly Vector2[] NewtonScaleValues = { new Vector2(0.135f, 0.135f), new Vector2(0.175f, 0.175f) };
+        static readonly float[] ScorePosTimes = { 3.6096f, 3.8382f };
+        static readonly Vector2[] ScorePosValues = { new Vector2(384f, 900f), new Vector2(460f, 294f) };
+        static readonly float[] ScoreAlphaTimes = { 3.6131f, 4.2669f };
+        static readonly float[] ScoreAlphaValues = { 0.105882f, 1f };
+        static readonly float[] BgColorTimes = { 0.466667f, 1.7f };
+        static readonly Color[] BgColorValues = { new Color(0.121512f, 0.0134418f, 0.0559318f, 0.14902f), Color.white };
+
         KeyframeAnimation FinalSequence()
         {
             return new KeyframeAnimation(4.5f)
-                .Vector2(message.SetPos, new[] { 0f, 0.166667f, 0.498737f, 2f },
-                    new[] { new Vector2(-232f, -228f), new Vector2(215f, 112f), new Vector2(215.056f, 111.956f), new Vector2(372f, -10f) })
-                .Vector2(message.SetScale, new[] { 0f, 0.166667f, 0.498737f, 2f },
-                    new[] { new Vector2(5f, 5f), new Vector2(1.99542f, 1.99542f), new Vector2(1.995f, 1.995f), new Vector2(1.2f, 1.2f) })
-                .Vector2(recipe.SetPos, new[] { 2.3f, 2.5109f }, new[] { new Vector2(-400f, 466f), new Vector2(694f, 400f) })
-                .Color(c => recipeImage.color = c, new[] { 2.3f, 2.5f }, new[] { new Color(1f, 1f, 1f, 0.341176f), Color.white })
-                .Vector2(newton.SetPos, new[] { 3.1f, 3.4f, 3.6996f }, new[] { new Vector2(-500f, 217f), new Vector2(-125f, 217f), new Vector2(-208f, 161f) })
-                .Vector2(newton.SetScale, new[] { 3.4f, 3.6996f }, new[] { new Vector2(0.135f, 0.135f), new Vector2(0.175f, 0.175f) })
-                .Vector2(scoreContainer.SetPos, new[] { 3.6096f, 3.8382f }, new[] { new Vector2(384f, 900f), new Vector2(460f, 294f) })
-                .Float(a => Fx.SetAlpha(scoreContainer, a), new[] { 3.6131f, 4.2669f }, new[] { 0.105882f, 1f })
-                .Color(c => bg.color = c, new[] { 0.466667f, 1.7f }, new[] { new Color(0.121512f, 0.0134418f, 0.0559318f, 0.14902f), Color.white });
+                .Vector2(message.SetPos, MsgTimes, MsgPosValues)
+                .Vector2(message.SetScale, MsgTimes, MsgScaleValues)
+                .Vector2(recipe.SetPos, RecipePosTimes, RecipePosValues)
+                .Color(c => recipeImage.color = c, RecipeColorTimes, RecipeColorValues)
+                .Vector2(newton.SetPos, NewtonPosTimes, NewtonPosValues)
+                .Vector2(newton.SetScale, NewtonScaleTimes, NewtonScaleValues)
+                .Vector2(scoreContainer.SetPos, ScorePosTimes, ScorePosValues)
+                .Float(a => Fx.SetAlpha(scoreContainer, a), ScoreAlphaTimes, ScoreAlphaValues)
+                .Color(c => bg.color = c, BgColorTimes, BgColorValues);
         }
 
         /// <summary>The day's summary on the paper, above the score.</summary>
@@ -238,9 +254,12 @@ namespace SirIsaac.Game
         void Update()
         {
             // Godot read keys from the very start; typing only shows once the label is there
-            if (nameEntered) return;
-            foreach (char c in Input.inputString)
+            if (nameEntered) { enabled = false; return; }
+            if (!Input.anyKeyDown) return;
+            string typed = Input.inputString;
+            for (int i = 0; i < typed.Length; i++)
             {
+                char c = typed[i];
                 if (c == '\b')
                 {
                     if (currentName.Length > 0)
@@ -337,7 +356,7 @@ namespace SirIsaac.Game
             BuildTopEntries();
             rankingContainer.gameObject.SetActive(true);
             Fx.SetAlpha(rankingContainer, 1f);
-            yield return new WaitForSeconds(1.2f);
+            yield return Runner.Wait(1.2f);
 
             // Phase 2: fade out
             var fadeOut = Runner.Tween(this);

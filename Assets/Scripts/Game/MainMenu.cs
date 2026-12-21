@@ -12,6 +12,8 @@ namespace SirIsaac.Game
     public class MainMenu : GameScreen
     {
         public const string Version = "v0.5.0";
+        OptionsModal activeOptions;
+        Credits activeCredits;
 
         /// <summary>One Area2D button: its position and collision polygon.</summary>
         class PolygonButton
@@ -85,7 +87,7 @@ namespace SirIsaac.Game
         {
             if (!Input.GetMouseButtonDown(0)) return;
             // A modal on top (options, credits) takes the clicks
-            if (GetComponentInChildren<OptionsModal>() != null || GetComponentInChildren<Credits>() != null) return;
+            if (activeOptions != null || activeCredits != null) return;
             var mouse = Stage.ScreenToStage(Input.mousePosition);
             var hovered = GetBtnAt(mouse);
             if (hovered == null) return;
@@ -101,11 +103,11 @@ namespace SirIsaac.Game
             }
             else if (hovered == btnCreditos)
             {
-                Credits.Create(Root);
+                activeCredits = Credits.Create(Root);
             }
             else if (hovered == btnOpciones)
             {
-                OptionsModal.Create(Root);
+                activeOptions = OptionsModal.Create(Root);
             }
         }
 

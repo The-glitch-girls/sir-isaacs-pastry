@@ -65,20 +65,31 @@ namespace SirIsaac.Game
             if (collected >= totalIngredientsNeeded) ingredientsCounterLabel.color = new Color(0.2f, 1f, 0.2f);
         }
 
+        static readonly Color ProgressLowColor = new Color(0.9f, 0.2f, 0.2f);
+        static readonly Color ProgressMidColor = new Color(0.9f, 0.7f, 0.2f);
+        static readonly Color ProgressHighColor = new Color(0.2f, 0.8f, 0.3f);
+        int lastProgressBand = -1;
+        Vector2 lastRecipeDisplaySize = new Vector2(-1f, -1f);
+
         void UpdateProgressBar(float progress)
         {
             if (progressBar == null) return;
             progressFill.rectTransform.SetSize(new Vector2(150f * progress, 12f));
-            progressFill.enabled = progress > 0f;
-            if (progress < 0.3f) progressFill.color = new Color(0.9f, 0.2f, 0.2f);
-            else if (progress < 0.6f) progressFill.color = new Color(0.9f, 0.7f, 0.2f);
-            else progressFill.color = new Color(0.2f, 0.8f, 0.3f);
+            bool visible = progress > 0f;
+            if (progressFill.enabled != visible) progressFill.enabled = visible;
+            int band = progress < 0.3f ? 0 : (progress < 0.6f ? 1 : 2);
+            if (band != lastProgressBand)
+            {
+                lastProgressBand = band;
+                progressFill.color = band == 0 ? ProgressLowColor : (band == 1 ? ProgressMidColor : ProgressHighColor);
+            }
         }
 
         void StartProgressBarTimer(float total)
         {
             progressElapsed = 0f;
             progressTotalDuration = total;
+            lastProgressBand = -1;
         }
 
         void Update()
@@ -156,8 +167,9 @@ namespace SirIsaac.Game
 
         void UpdateRecipeCheckmark(string id)
         {
-            foreach (var item in recipeRows)
+            for (int i = 0; i < recipeRows.Count; i++)
             {
+                var item = recipeRows[i];
                 if (item.id != id || item.collected) continue;
                 item.collected = true;
                 item.status.text = "[✓]";
@@ -193,6 +205,8 @@ namespace SirIsaac.Game
             if (recipeDisplay == null || recipeDisplayBg == null) return;
             var size = recipeDisplay.rect.size;
             if (size.x <= 0f || size.y <= 0f) return;
+            if (Mathf.Approximately(size.x, lastRecipeDisplaySize.x) && Mathf.Approximately(size.y, lastRecipeDisplaySize.y)) return;
+            lastRecipeDisplaySize = size;
             float w = (size.x + PaperPadX * 2f) / (PaperRight - PaperLeft);
             float h = (size.y + PaperPadTop + PaperPadBottom) / (PaperBottom - PaperTop);
             var rt = recipeDisplayBg.rectTransform;
@@ -205,6 +219,8 @@ namespace SirIsaac.Game
         {
             if (recipeDisplay != null) Destroy(recipeDisplay.gameObject);
             recipeDisplay = null;
+            recipeDisplayBg = null;
+            lastRecipeDisplaySize = new Vector2(-1f, -1f);
             recipeRows.Clear();
         }
     }

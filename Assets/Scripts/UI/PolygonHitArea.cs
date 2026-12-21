@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace SirIsaac.UI
@@ -9,11 +10,14 @@ namespace SirIsaac.UI
     [RequireComponent(typeof(RectTransform))]
     public class PolygonHitArea : MonoBehaviour, ICanvasRaycastFilter
     {
-        public Vector2[] points = new Vector2[0];
+        public Vector2[] points = Array.Empty<Vector2>();
+        RectTransform cachedRt;
+
+        void Awake() => cachedRt = (RectTransform)transform;
 
         public bool IsRaycastLocationValid(Vector2 screenPoint, Camera eventCamera)
         {
-            var rt = (RectTransform)transform;
+            var rt = cachedRt != null ? cachedRt : (cachedRt = (RectTransform)transform);
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, screenPoint, eventCamera, out var local))
                 return false;
             var r = rt.rect;
