@@ -12,6 +12,8 @@ namespace SirIsaac.Game
     public class MainMenu : GameScreen
     {
         public const string Version = "v0.5.0";
+        OptionsModal activeOptions;
+        Credits activeCredits;
 
         /// <summary>One Area2D button: its position and collision polygon.</summary>
         class PolygonButton
