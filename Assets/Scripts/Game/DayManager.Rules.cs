@@ -58,7 +58,7 @@ namespace SirIsaac.Game
         /// <summary>Quirk descriptions in the current language (empty when quirks are off).</summary>
         public List<string> GetRuleTexts()
         {
-            var result = new List<string>();
+            var result = new List<string>(16);
             if (!RulesActive) return result;
             foreach (var kv in characterRules) result.Add(kv.Value.AsDict().Dict("text").Tr(Texts.Lang));
             return result;
