@@ -241,9 +241,14 @@ namespace SirIsaac.Game
         /// <summary>Mirrors Newton while cooking; the bounce tween rewrites the scale, so reapply every frame.</summary>
         void ApplyCookingFlip()
         {
-            var s = newtonMoodsImage.transform.localScale;
-            s.x = cookingFlipped ? -Mathf.Abs(s.x) : Mathf.Abs(s.x);
-            newtonMoodsImage.transform.localScale = s;
+            var tr = newtonMoodsImage.transform;
+            var s = tr.localScale;
+            float targetX = cookingFlipped ? -Mathf.Abs(s.x) : Mathf.Abs(s.x);
+            if (!Mathf.Approximately(s.x, targetX))
+            {
+                s.x = targetX;
+                tr.localScale = s;
+            }
         }
 
         void LateUpdate()
