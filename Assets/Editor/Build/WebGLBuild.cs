@@ -97,6 +97,8 @@ namespace SirIsaac.EditorTools
             PlayerSettings.defaultWebScreenWidth = 1152;
             PlayerSettings.defaultWebScreenHeight = 648;
             PlayerSettings.runInBackground = true;
+            PlayerSettings.SetStackTraceLogType(LogType.Log, StackTraceLogType.None);
+            PlayerSettings.SetStackTraceLogType(LogType.Warning, StackTraceLogType.None);
         }
     }
 }
