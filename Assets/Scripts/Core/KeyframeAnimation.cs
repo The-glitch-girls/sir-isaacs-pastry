@@ -37,7 +37,7 @@ namespace SirIsaac.Core
             }
         }
 
-        readonly List<ITrack> tracks = new List<ITrack>();
+        readonly List<ITrack> tracks = new List<ITrack>(4);
         /// <summary>Duration in seconds.</summary>
         public float Length { get; }
         /// <summary>Raised when Play reaches the end.</summary>
@@ -70,7 +70,7 @@ namespace SirIsaac.Core
         /// <summary>Applies every track at time t (seconds).</summary>
         public void Seek(float t)
         {
-            foreach (var track in tracks) track.Sample(t);
+            for (int i = 0; i < tracks.Count; i++) tracks[i].Sample(t);
         }
 
         /// <summary>anim.play(): runs on a component's coroutine and raises Finished at the end.</summary>
