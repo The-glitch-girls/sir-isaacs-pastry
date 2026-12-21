@@ -96,7 +96,7 @@ namespace SirIsaac.Core
             public CallbackTweener SetDelay(float value) { delay = value; return this; }
         }
 
-        readonly List<List<Tweener>> steps = new List<List<Tweener>>();
+        readonly List<List<Tweener>> steps = new List<List<Tweener>>(4);
         readonly UnityEngine.Object owner;
         readonly bool ownerBound;
         bool parallelMode;
@@ -203,15 +203,18 @@ namespace SirIsaac.Core
             int guard = 0;
             while (stepIndex < steps.Count && guard++ < 1000)
             {
+                var step = steps[stepIndex];
                 bool allDone = true;
-                foreach (var tw in steps[stepIndex])
+                float stepLength = 0f;
+                for (int i = 0; i < step.Count; i++)
                 {
+                    var tw = step[i];
                     if (!tw.Step(stepElapsed)) allDone = false;
                     if (killed) return false;
+                    float end = tw.delay + tw.duration;
+                    if (end > stepLength) stepLength = end;
                 }
                 if (!allDone) return true;
-                float stepLength = 0f;
-                foreach (var tw in steps[stepIndex]) stepLength = Mathf.Max(stepLength, tw.delay + tw.duration);
                 stepElapsed = Mathf.Max(0f, stepElapsed - stepLength);
                 stepIndex++;
             }
@@ -220,7 +223,7 @@ namespace SirIsaac.Core
             if (loops == 0 || loopsDone < loops)
             {
                 stepIndex = 0;
-                foreach (var step in steps) foreach (var tw in step) tw.Reset();
+                for (int s = 0; s < steps.Count; s++) { var st = steps[s]; for (int i = 0; i < st.Count; i++) st[i].Reset(); }
                 return true;
             }
             Finish();
