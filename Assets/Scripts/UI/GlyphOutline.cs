@@ -30,7 +30,8 @@ namespace SirIsaac.UI
             set { m_Size = value; graphic?.SetVerticesDirty(); }
         }
 
-        static readonly List<UIVertex> verts = new List<UIVertex>();
+        static readonly List<UIVertex> verts = new List<UIVertex>(256);
+        static readonly List<UIVertex> output = new List<UIVertex>(2048);
 
         public override void ModifyMesh(VertexHelper vh)
         {
@@ -44,7 +45,9 @@ namespace SirIsaac.UI
             int rings = Mathf.Max(1, Mathf.CeilToInt(radius / 1.5f));
             int copies = 0;
             for (int r = 1; r <= rings; r++) copies += Directions(r, rings);
-            var output = new List<UIVertex>(count * (copies + 1));
+            output.Clear();
+            int needed = count * (copies + 1);
+            if (output.Capacity < needed) output.Capacity = needed;
             for (int r = 1; r <= rings; r++)
             {
                 float dist = radius * r / rings;
@@ -58,6 +61,8 @@ namespace SirIsaac.UI
             output.AddRange(verts);
             vh.Clear();
             vh.AddUIVertexTriangleStream(output);
+            output.Clear();
+            verts.Clear();
         }
 
         static int Directions(int ring, int rings) => ring == rings ? 16 : 8;
