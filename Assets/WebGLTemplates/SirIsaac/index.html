@@ -142,11 +142,13 @@
         if (!window.unityInstance) showLoadError(String(e.reason && e.reason.message || e.reason || ""));
       });
 
+      var partsPromise = Promise.all([
+        resolveParts(config.dataUrl, dataPartCount),
+        resolveParts(config.codeUrl, codePartCount)
+      ]);
+
       script.onload = function () {
-        Promise.all([
-          resolveParts(config.dataUrl, dataPartCount),
-          resolveParts(config.codeUrl, codePartCount)
-        ]).then(function (urls) {
+        partsPromise.then(function (urls) {
         config.dataUrl = urls[0];
         config.codeUrl = urls[1];
         createUnityInstance(canvas, config, function (progress) {
