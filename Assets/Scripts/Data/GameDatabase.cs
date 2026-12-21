@@ -21,7 +21,7 @@ namespace SirIsaac.Data
             {
                 if (recipes == null)
                 {
-                    recipes = new List<RecipeDefinition>();
+                    recipes = new List<RecipeDefinition>(16);
                     foreach (var r in DataLoader.ReadList("all_recipes")) recipes.Add(RecipeDefinition.FromJson(r.AsDict()));
                 }
                 return recipes;
