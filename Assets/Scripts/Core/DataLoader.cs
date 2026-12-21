@@ -31,6 +31,10 @@ namespace SirIsaac.Core
                 Debug.LogError("Error al parsear el JSON: Data/" + name + " — " + e.Message);
                 return null;
             }
+            finally
+            {
+                Resources.UnloadAsset(asset);
+            }
             cache[name] = data;
             return data;
         }
