@@ -234,7 +234,7 @@ namespace SirIsaac.Game
                 }
             }
 
-            yield return new WaitForSeconds(0.8f);
+            yield return Runner.Wait(0.8f);
 
             if (currentCustomer == null) yield break;
             var exiting = currentCustomer;
@@ -248,7 +248,7 @@ namespace SirIsaac.Game
             t.Free(exiting);
 
             // Overlap: bring the next customer while this one leaves
-            yield return new WaitForSeconds(0.3f);
+            yield return Runner.Wait(0.3f);
             currentCustomer = null;
             AudioManager.I.StopCustomer();
             SpawnNextCustomer();
