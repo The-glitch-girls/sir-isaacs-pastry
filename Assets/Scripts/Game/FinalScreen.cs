@@ -190,17 +190,15 @@ namespace SirIsaac.Game
         KeyframeAnimation FinalSequence()
         {
             return new KeyframeAnimation(4.5f)
-                .Vector2(message.SetPos, new[] { 0f, 0.166667f, 0.498737f, 2f },
-                    new[] { new Vector2(-232f, -228f), new Vector2(215f, 112f), new Vector2(215.056f, 111.956f), new Vector2(372f, -10f) })
-                .Vector2(message.SetScale, new[] { 0f, 0.166667f, 0.498737f, 2f },
-                    new[] { new Vector2(5f, 5f), new Vector2(1.99542f, 1.99542f), new Vector2(1.995f, 1.995f), new Vector2(1.2f, 1.2f) })
-                .Vector2(recipe.SetPos, new[] { 2.3f, 2.5109f }, new[] { new Vector2(-400f, 466f), new Vector2(694f, 400f) })
-                .Color(c => recipeImage.color = c, new[] { 2.3f, 2.5f }, new[] { new Color(1f, 1f, 1f, 0.341176f), Color.white })
-                .Vector2(newton.SetPos, new[] { 3.1f, 3.4f, 3.6996f }, new[] { new Vector2(-500f, 217f), new Vector2(-125f, 217f), new Vector2(-208f, 161f) })
-                .Vector2(newton.SetScale, new[] { 3.4f, 3.6996f }, new[] { new Vector2(0.135f, 0.135f), new Vector2(0.175f, 0.175f) })
-                .Vector2(scoreContainer.SetPos, new[] { 3.6096f, 3.8382f }, new[] { new Vector2(384f, 900f), new Vector2(460f, 294f) })
-                .Float(a => Fx.SetAlpha(scoreContainer, a), new[] { 3.6131f, 4.2669f }, new[] { 0.105882f, 1f })
-                .Color(c => bg.color = c, new[] { 0.466667f, 1.7f }, new[] { new Color(0.121512f, 0.0134418f, 0.0559318f, 0.14902f), Color.white });
+                .Vector2(message.SetPos, MsgTimes, MsgPosValues)
+                .Vector2(message.SetScale, MsgTimes, MsgScaleValues)
+                .Vector2(recipe.SetPos, RecipePosTimes, RecipePosValues)
+                .Color(c => recipeImage.color = c, RecipeColorTimes, RecipeColorValues)
+                .Vector2(newton.SetPos, NewtonPosTimes, NewtonPosValues)
+                .Vector2(newton.SetScale, NewtonScaleTimes, NewtonScaleValues)
+                .Vector2(scoreContainer.SetPos, ScorePosTimes, ScorePosValues)
+                .Float(a => Fx.SetAlpha(scoreContainer, a), ScoreAlphaTimes, ScoreAlphaValues)
+                .Color(c => bg.color = c, BgColorTimes, BgColorValues);
         }
 
         /// <summary>The day's summary on the paper, above the score.</summary>
