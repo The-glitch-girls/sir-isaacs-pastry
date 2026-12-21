@@ -18,7 +18,7 @@ namespace SirIsaac.Game
             var boss = day.Dict("boss");
             if (boss.Count > 0) count -= 1; // the boss is the last customer of the day
             var visitTexts = day.Dict("visit_texts");
-            var queue = new List<Dictionary<string, object>>();
+            var queue = new List<Dictionary<string, object>>(16);
             var seen = new HashSet<string>();
             if (combinations.Count == 0) return queue;
 
