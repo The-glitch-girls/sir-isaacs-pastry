@@ -79,7 +79,7 @@ namespace SirIsaac.Game
             var x = UIFactory.Label(Root, "X", "✗", UITheme.DefaultFont, 48, new Color(1f, 0.2f, 0.2f), pos.x - 24f, pos.y - 30f, 60f, 60f, TextAnchor.UpperLeft, false);
             var xt = Runner.Tween(x);
             xt.PosY(x.rectTransform, pos.y - 70f, 0.5f).SetTrans(Trans.Back).SetEase(Ease.Out);
-            xt.Parallel().Alpha(x, 0f, 0.5f).SetDelay(0.2f);
+            xt.Parallel().GraphicAlpha(x, 0f, 0.5f).SetDelay(0.2f);
             xt.Free(x);
         }
 
@@ -91,7 +91,7 @@ namespace SirIsaac.Game
             UIFactory.AddShadow(text, new Color(0f, 0f, 0f, 0.8f), new Vector2(3f, 3f));
             var t = Runner.Tween(text).SetParallel(true);
             t.PosY(text.rectTransform, pos.y - 160f, 1.2f).SetTrans(Trans.Quad).SetEase(Ease.Out);
-            t.Alpha(text, 0f, 1.2f).SetDelay(0.5f);
+            t.GraphicAlpha(text, 0f, 1.2f).SetDelay(0.5f);
             t.Scale(text.rectTransform, new Vector2(1.3f, 1.3f), 0.2f).SetTrans(Trans.Back).SetEase(Ease.Out);
             t.SetParallel(false);
             t.Free(text);
@@ -110,7 +110,7 @@ namespace SirIsaac.Game
                 var t = Runner.Tween(star).SetParallel(true);
                 t.Pos(star.rectTransform, target, 0.6f).SetTrans(Trans.Quad).SetEase(Ease.Out);
                 t.Rotation(star.rectTransform, Random.Range(-Mathf.PI, Mathf.PI), 0.6f);
-                t.Alpha(star, 0f, 0.6f).SetDelay(0.3f);
+                t.GraphicAlpha(star, 0f, 0.6f).SetDelay(0.3f);
                 t.SetParallel(false);
                 t.Free(star);
             }
