@@ -129,7 +129,7 @@ namespace SirIsaac.Core
             if (value is List<object> l)
             {
                 var copy = new List<object>(l.Count);
-                foreach (var item in l) copy.Add(DeepCopy(item));
+                for (int i = 0; i < l.Count; i++) copy.Add(DeepCopy(l[i]));
                 return copy;
             }
             return value;
