@@ -242,7 +242,6 @@ namespace SirIsaac.Game
             for (int i = 0; i < typed.Length; i++)
             {
                 char c = typed[i];
-            {
                 if (c == '\b')
                 {
                     if (currentName.Length > 0)
