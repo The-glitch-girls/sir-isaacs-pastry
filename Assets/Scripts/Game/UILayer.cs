@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using SirIsaac.Core;
@@ -17,6 +18,7 @@ namespace SirIsaac.Game
         Stage stage;
         RectTransform gameHud;
         RectTransform heartsContainer;
+        readonly List<Image> heartImages = new List<Image>(6);
         RectTransform hudContainer;
         Text timerLabel;
         GlyphOutline timerOutline;
@@ -127,11 +129,24 @@ namespace SirIsaac.Game
 
         void UpdateHearts(int current, int maxLives)
         {
-            UIFactory.Clear(heartsContainer);
-            for (int i = 0; i < maxLives; i++)
+            var full = Assets.Ui("heart_full");
+            var empty = Assets.Ui("heart_empty");
+            while (heartImages.Count < maxLives)
             {
-                var heart = UIFactory.Image(heartsContainer, "Heart", Assets.Ui(i < current ? "heart_full" : "heart_empty"), 0, 0, 64f, 64f, true);
+                var heart = UIFactory.Image(heartsContainer, "Heart", empty, 0, 0, 64f, 64f, true);
                 Layout.Element(heart, minWidth: 64f, minHeight: 64f);
+                heartImages.Add(heart);
+            }
+            for (int i = 0; i < heartImages.Count; i++)
+            {
+                bool active = i < maxLives;
+                var heart = heartImages[i];
+                if (heart.gameObject.activeSelf != active) heart.gameObject.SetActive(active);
+                if (active)
+                {
+                    var sp = i < current ? full : empty;
+                    if (heart.sprite != sp) heart.sprite = sp;
+                }
             }
         }
 
