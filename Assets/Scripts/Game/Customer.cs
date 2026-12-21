@@ -232,16 +232,24 @@ namespace SirIsaac.Game
 
         void UpdatePatienceExpression()
         {
-            int newLevel = 0;
-            float[] thresholds = PatienceThresholds;
-            float elapsed = wait;
-            if (patienceLimit > 0)
+            int newLevel;
+            if (patienceLimit > 0f)
             {
                 // With a patience limit the faces warn before they leave
-                thresholds = new[] { patienceLimit * 0.4f, patienceLimit * 0.7f, patienceLimit * 0.9f };
-                elapsed = beingServed ? 0f : patienceTime;
+                float elapsed = beingServed ? 0f : patienceTime;
+                if (elapsed >= patienceLimit * 0.9f) newLevel = 3;
+                else if (elapsed >= patienceLimit * 0.7f) newLevel = 2;
+                else if (elapsed >= patienceLimit * 0.4f) newLevel = 1;
+                else newLevel = 0;
             }
-            for (int i = 0; i < thresholds.Length; i++) if (elapsed >= thresholds[i]) newLevel = i + 1;
+            else
+            {
+                float elapsed = wait;
+                if (elapsed >= PatienceThresholds[2]) newLevel = 3;
+                else if (elapsed >= PatienceThresholds[1]) newLevel = 2;
+                else if (elapsed >= PatienceThresholds[0]) newLevel = 1;
+                else newLevel = 0;
+            }
             if (newLevel == currentPatienceLevel) return;
             currentPatienceLevel = newLevel;
             ApplyPatienceVisual();
