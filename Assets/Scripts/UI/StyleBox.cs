@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,11 +10,35 @@ namespace SirIsaac.UI
     /// </summary>
     public static class StyleBox
     {
-        static readonly Dictionary<string, Sprite> cache = new Dictionary<string, Sprite>();
+        readonly struct StyleKey : IEquatable<StyleKey>
+        {
+            readonly Color32 bg;
+            readonly Color32 border;
+            readonly int borderWidth;
+            readonly int radius;
+
+            public StyleKey(Color32 bg, Color32 border, int borderWidth, int radius)
+            {
+                this.bg = bg;
+                this.border = border;
+                this.borderWidth = borderWidth;
+                this.radius = radius;
+            }
+
+            public bool Equals(StyleKey o) =>
+                bg.r == o.bg.r && bg.g == o.bg.g && bg.b == o.bg.b && bg.a == o.bg.a &&
+                border.r == o.border.r && border.g == o.border.g && border.b == o.border.b && border.a == o.border.a &&
+                borderWidth == o.borderWidth && radius == o.radius;
+
+            public override bool Equals(object obj) => obj is StyleKey o && Equals(o);
+            public override int GetHashCode() => HashCode.Combine(bg.r, bg.g, bg.b, bg.a, border.r, border.g, borderWidth, radius);
+        }
+
+        static readonly Dictionary<StyleKey, Sprite> cache = new Dictionary<StyleKey, Sprite>(32);
 
         public static Sprite Flat(Color bg, Color border, int borderWidth, int radius)
         {
-            string key = ColorUtility.ToHtmlStringRGBA(bg) + ColorUtility.ToHtmlStringRGBA(border) + borderWidth + "_" + radius;
+            var key = new StyleKey((Color32)bg, (Color32)border, borderWidth, radius);
             if (cache.TryGetValue(key, out var cached)) return cached;
 
             int corner = Mathf.Max(radius, borderWidth) + 2;
