@@ -83,6 +83,8 @@ namespace SirIsaac.UI
 
         void Append(List<UIVertex> output, int count, float x, float y)
         {
+            Color32 baseColor = m_EffectColor;
+            bool useAlpha = m_UseGraphicAlpha;
             for (int i = 0; i < count; i++)
             {
                 var v = verts[i];
@@ -90,8 +92,8 @@ namespace SirIsaac.UI
                 p.x += x;
                 p.y += y;
                 v.position = p;
-                var c = m_EffectColor;
-                if (m_UseGraphicAlpha) c.a *= verts[i].color.a / 255f;
+                var c = baseColor;
+                if (useAlpha) c.a = (byte)((c.a * v.color.a) / 255);
                 v.color = c;
                 output.Add(v);
             }
