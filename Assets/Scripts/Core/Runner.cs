@@ -58,8 +58,10 @@ namespace SirIsaac.Core
         public static void KillTweensOf(UnityEngine.Object owner)
         {
             if (owner == null || instance == null) return;
-            foreach (var t in instance.tweens) if (t.Owner == owner) t.Kill();
-            foreach (var t in instance.pending) if (t.Owner == owner) t.Kill();
+            var active = instance.tweens;
+            for (int i = 0; i < active.Count; i++) if (active[i].Owner == owner) active[i].Kill();
+            var queued = instance.pending;
+            for (int i = 0; i < queued.Count; i++) if (queued[i].Owner == owner) queued[i].Kill();
         }
 
         /// <summary>Starts a coroutine on the shared runner.</summary>
@@ -112,6 +114,7 @@ namespace SirIsaac.Core
                 tweens.AddRange(pending);
                 pending.Clear();
             }
+            if (tweens.Count == 0) return;
             float dt = Time.deltaTime;
             float udt = Time.unscaledDeltaTime;
             for (int i = tweens.Count - 1; i >= 0; i--)
