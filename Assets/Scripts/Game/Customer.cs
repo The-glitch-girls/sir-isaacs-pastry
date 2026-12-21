@@ -32,6 +32,8 @@ namespace SirIsaac.Game
         public RectTransform spriteRt;
         public Image sprite;
         Button btnListen;
+        RectTransform btnListenRt;
+        Text btnListenLabel;
         AudioSource sfxEntering;
 
         /// <summary>Godot self_modulate: a tint multiplied with the patience color (modulate).</summary>
@@ -86,7 +88,9 @@ namespace SirIsaac.Game
             spriteRt = sprite.rectTransform;
             spriteRt.SetScale(new Vector2(CustomerScale, CustomerScale));
             btnListen = UIFactory.InteractButton(Root, "BtnListen", Texts.ListenCustomer, 0f, 0f);
-            ((RectTransform)btnListen.transform).SetScale(new Vector2(ListenButtonScale, ListenButtonScale));
+            btnListenRt = (RectTransform)btnListen.transform;
+            btnListenLabel = UIFactory.ButtonLabel(btnListen);
+            btnListenRt.SetScale(new Vector2(ListenButtonScale, ListenButtonScale));
             UIFactory.OnClick(btnListen, OnBtnListenPressed);
             btnListen.gameObject.SetActive(false);
             sfxEntering = gameObject.AddComponent<AudioSource>();
@@ -132,7 +136,7 @@ namespace SirIsaac.Game
         {
             sfxEntering.Stop();
             SetState(CustomerState.Seated);
-            UIFactory.ButtonLabel(btnListen).text = Texts.ListenCustomer;
+            btnListenLabel.text = Texts.ListenCustomer;
             btnListen.gameObject.SetActive(true);
             StartIdleAnimation();
             wait = 0f;
@@ -171,8 +175,8 @@ namespace SirIsaac.Game
         {
             var texSize = GetSpriteSize();
             // The button is scaled around its top left corner, so place it by its drawn size
-            var btnSize = ((RectTransform)btnListen.transform).sizeDelta * ListenButtonScale;
-            ((RectTransform)btnListen.transform).SetPos(new Vector2(-btnSize.x / 2f, -texSize.y / 2f - btnSize.y - 10f));
+            var btnSize = btnListenRt.sizeDelta * ListenButtonScale;
+            btnListenRt.SetPos(new Vector2(-btnSize.x / 2f, -texSize.y / 2f - btnSize.y - 10f));
         }
 
         public Vector2 GetSpriteSize() => sprite.sprite == null ? Vector2.zero : Assets.Size(sprite.sprite) * spriteRt.GetScale().x;
