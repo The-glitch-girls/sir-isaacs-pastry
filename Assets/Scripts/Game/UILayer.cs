@@ -26,6 +26,7 @@ namespace SirIsaac.Game
         Button pauseBtn;
         Encyclopedia encyclopedia;
         Coroutine typing;
+        int lastDisplayedSeconds = -1;
 
         const float TypingSpeed = 0.01f;
         // Light fill with a dark outline, readable without a backing panel
@@ -136,6 +137,8 @@ namespace SirIsaac.Game
         void UpdateTimer(float time)
         {
             int seconds = (int)time;
+            if (seconds == lastDisplayedSeconds) return;
+            lastDisplayedSeconds = seconds;
             timerLabel.text = (seconds / 60).ToString("00") + ":" + (seconds % 60).ToString("00");
         }
 
