@@ -166,8 +166,9 @@ namespace SirIsaac.Game
 
         void UpdateRecipeCheckmark(string id)
         {
-            foreach (var item in recipeRows)
+            for (int i = 0; i < recipeRows.Count; i++)
             {
+                var item = recipeRows[i];
                 if (item.id != id || item.collected) continue;
                 item.collected = true;
                 item.status.text = "[✓]";
