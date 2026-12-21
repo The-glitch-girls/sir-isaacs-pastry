@@ -31,6 +31,20 @@ namespace SirIsaac.UI
         }
 
         static readonly List<UIVertex> verts = new List<UIVertex>(256);
+        static readonly Vector2[] Dirs8 = BuildUnitCircle(8);
+        static readonly Vector2[] Dirs16 = BuildUnitCircle(16);
+
+        static Vector2[] BuildUnitCircle(int count)
+        {
+            var arr = new Vector2[count];
+            float step = Mathf.PI * 2f / count;
+            for (int k = 0; k < count; k++)
+            {
+                float a = k * step;
+                arr[k] = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+            }
+            return arr;
+        }
         static readonly List<UIVertex> output = new List<UIVertex>(2048);
 
         public override void ModifyMesh(VertexHelper vh)
@@ -51,11 +65,11 @@ namespace SirIsaac.UI
             for (int r = 1; r <= rings; r++)
             {
                 float dist = radius * r / rings;
-                int dirs = Directions(r, rings);
-                for (int k = 0; k < dirs; k++)
+                var dirs = r == rings ? Dirs16 : Dirs8;
+                for (int k = 0; k < dirs.Length; k++)
                 {
-                    float a = k * Mathf.PI * 2f / dirs;
-                    Append(output, count, Mathf.Cos(a) * dist, Mathf.Sin(a) * dist);
+                    var d = dirs[k];
+                    Append(output, count, d.x * dist, d.y * dist);
                 }
             }
             output.AddRange(verts);
