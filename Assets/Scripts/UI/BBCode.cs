@@ -8,8 +8,8 @@ namespace SirIsaac.UI
     /// </summary>
     public static class BBCode
     {
-        static readonly Regex Color = new Regex(@"\[color=([^\]]+)\]");
-        static readonly Regex Size = new Regex(@"\[font_size=(\d+)\]");
+        static readonly Regex Color = new Regex(@"\[color=([^\]]+)\]", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+        static readonly Regex Size = new Regex(@"\[font_size=(\d+)\]", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
         public static string ToRichText(string bbcode)
         {
