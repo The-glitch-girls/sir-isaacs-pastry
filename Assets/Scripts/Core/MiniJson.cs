@@ -25,7 +25,7 @@ namespace SirIsaac.Core
 
         public static string Serialize(object value, bool pretty = false)
         {
-            var sb = new StringBuilder();
+            var sb = new StringBuilder(256);
             Write(sb, value, pretty, 0);
             return sb.ToString();
         }
@@ -240,8 +240,9 @@ namespace SirIsaac.Core
         static void WriteString(StringBuilder sb, string str)
         {
             sb.Append('"');
-            foreach (char c in str)
+            for (int idx = 0; idx < str.Length; idx++)
             {
+                char c = str[idx];
                 switch (c)
                 {
                     case '"': sb.Append("\\\""); break;
