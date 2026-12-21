@@ -110,12 +110,6 @@ namespace SirIsaac.Game
             foreach (var p in players) Apply(p);
         }
 
-        void Update()
-        {
-            // Reset the combo when too much time passed
-            if (comboCount > 0 && Time.realtimeSinceStartup - lastCollectTime > ComboWindow) comboCount = 0;
-        }
-
         static void Play(Player p)
         {
             if (p != null && p.source.clip != null) p.source.Play();
@@ -137,7 +131,7 @@ namespace SirIsaac.Game
             Play(collect);
         }
 
-        public int CurrentCombo => comboCount;
+        public int CurrentCombo => comboCount > 0 && Time.realtimeSinceStartup - lastCollectTime <= ComboWindow ? comboCount : 0;
 
         public void ResetCombo()
         {
