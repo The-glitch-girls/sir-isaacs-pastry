@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,7 +7,28 @@ namespace SirIsaac.UI
     /// <summary>Small generated tiling textures, cached by their parameters.</summary>
     public static class Patterns
     {
-        static readonly Dictionary<string, Sprite> cache = new Dictionary<string, Sprite>();
+        readonly struct StripeKey : IEquatable<StripeKey>
+        {
+            readonly Color32 color;
+            readonly int period;
+            readonly int width;
+
+            public StripeKey(Color32 color, int period, int width)
+            {
+                this.color = color;
+                this.period = period;
+                this.width = width;
+            }
+
+            public bool Equals(StripeKey o) =>
+                color.r == o.color.r && color.g == o.color.g && color.b == o.color.b && color.a == o.color.a &&
+                period == o.period && width == o.width;
+
+            public override bool Equals(object obj) => obj is StripeKey o && Equals(o);
+            public override int GetHashCode() => HashCode.Combine(color.r, color.g, color.b, color.a, period, width);
+        }
+
+        static readonly Dictionary<StripeKey, Sprite> cache = new Dictionary<StripeKey, Sprite>(8);
 
         /// <summary>
         /// Diagonal stripes on a transparent background, to mark state with a
@@ -14,13 +36,13 @@ namespace SirIsaac.UI
         /// </summary>
         public static Sprite Stripes(Color color, int period = 12, int width = 4)
         {
-            string key = "stripes" + ColorUtility.ToHtmlStringRGBA(color) + period + "_" + width;
+            var key = new StripeKey((Color32)color, period, width);
             if (cache.TryGetValue(key, out var cached) && cached != null) return cached;
             var tex = new Texture2D(period, period, TextureFormat.RGBA32, false)
             {
                 wrapMode = TextureWrapMode.Repeat,
                 filterMode = FilterMode.Bilinear,
-                name = key,
+                name = "stripes",
             };
             var pixels = new Color32[period * period];
             Color32 on = color;
