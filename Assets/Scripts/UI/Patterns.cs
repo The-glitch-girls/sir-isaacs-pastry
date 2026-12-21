@@ -29,7 +29,7 @@ namespace SirIsaac.UI
                 for (int x = 0; x < period; x++)
                     pixels[y * period + x] = (x + y) % period < width ? on : off;
             tex.SetPixels32(pixels);
-            tex.Apply();
+            tex.Apply(false, true);
             var sprite = Sprite.Create(tex, new Rect(0, 0, period, period), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
             cache[key] = sprite;
             return sprite;
