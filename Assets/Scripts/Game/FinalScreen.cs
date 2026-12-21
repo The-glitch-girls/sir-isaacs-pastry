@@ -187,6 +187,24 @@ namespace SirIsaac.Game
         }
 
         /// <summary>The "final_sequence" animation of FinalScreen.tscn.</summary>
+        static readonly float[] MsgTimes = { 0f, 0.166667f, 0.498737f, 2f };
+        static readonly Vector2[] MsgPosValues = { new Vector2(-232f, -228f), new Vector2(215f, 112f), new Vector2(215.056f, 111.956f), new Vector2(372f, -10f) };
+        static readonly Vector2[] MsgScaleValues = { new Vector2(5f, 5f), new Vector2(1.99542f, 1.99542f), new Vector2(1.995f, 1.995f), new Vector2(1.2f, 1.2f) };
+        static readonly float[] RecipePosTimes = { 2.3f, 2.5109f };
+        static readonly Vector2[] RecipePosValues = { new Vector2(-400f, 466f), new Vector2(694f, 400f) };
+        static readonly float[] RecipeColorTimes = { 2.3f, 2.5f };
+        static readonly Color[] RecipeColorValues = { new Color(1f, 1f, 1f, 0.341176f), Color.white };
+        static readonly float[] NewtonPosTimes = { 3.1f, 3.4f, 3.6996f };
+        static readonly Vector2[] NewtonPosValues = { new Vector2(-500f, 217f), new Vector2(-125f, 217f), new Vector2(-208f, 161f) };
+        static readonly float[] NewtonScaleTimes = { 3.4f, 3.6996f };
+        static readonly Vector2[] NewtonScaleValues = { new Vector2(0.135f, 0.135f), new Vector2(0.175f, 0.175f) };
+        static readonly float[] ScorePosTimes = { 3.6096f, 3.8382f };
+        static readonly Vector2[] ScorePosValues = { new Vector2(384f, 900f), new Vector2(460f, 294f) };
+        static readonly float[] ScoreAlphaTimes = { 3.6131f, 4.2669f };
+        static readonly float[] ScoreAlphaValues = { 0.105882f, 1f };
+        static readonly float[] BgColorTimes = { 0.466667f, 1.7f };
+        static readonly Color[] BgColorValues = { new Color(0.121512f, 0.0134418f, 0.0559318f, 0.14902f), Color.white };
+
         KeyframeAnimation FinalSequence()
         {
             return new KeyframeAnimation(4.5f)
