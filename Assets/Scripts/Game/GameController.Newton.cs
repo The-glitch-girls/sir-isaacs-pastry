@@ -276,7 +276,7 @@ namespace SirIsaac.Game
             t.Pos(p.rectTransform, new Vector2(targetX, targetY), 0.4f).SetTrans(Trans.Quad).SetEase(Ease.Out);
             t.GraphicAlpha(p, 0f, 0.4f);
             t.SetParallel(false);
-            t.TweenCallback(() => { if (p != null && cookingParticlePool != null) cookingParticlePool.Release(p); });
+            t.Callback(() => { if (p != null && cookingParticlePool != null) cookingParticlePool.Release(p); });
         }
 
         void ShowNewtonFeedback()
