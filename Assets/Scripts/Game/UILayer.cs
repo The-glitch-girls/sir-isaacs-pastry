@@ -29,6 +29,7 @@ namespace SirIsaac.Game
         int lastDisplayedSeconds = -1;
 
         const float TypingSpeed = 0.01f;
+        static readonly WaitForSeconds TypingWait = new WaitForSeconds(TypingSpeed);
         // Light fill with a dark outline, readable without a backing panel
         static readonly Color TimerText = UIFactory.Hex("#fff6df");
         static readonly Color TimerOutline = UIFactory.Hex("#19211f");
@@ -194,7 +195,7 @@ namespace SirIsaac.Game
             for (int i = 1; i <= message.Length; i++)
             {
                 messageText.text = message.Substring(0, i);
-                yield return new WaitForSeconds(TypingSpeed);
+                yield return TypingWait;
             }
             typing = null;
             UIFactory.ButtonLabel(btnHelp).text = Texts.HelpCustomer;
