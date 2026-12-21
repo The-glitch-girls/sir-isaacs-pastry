@@ -257,17 +257,26 @@ namespace SirIsaac.Game
         }
 
         static readonly Color[] CookingParticleColors = { new Color(1f, 1f, 0.8f), new Color(1f, 0.9f, 0.6f), new Color(0.9f, 0.8f, 0.5f) };
+        ComponentPool<Image> cookingParticlePool;
 
         void CreateCookingParticle(Vector2 pos)
         {
-            var p = UIFactory.Solid(newtonLayer, "Particle", CookingParticleColors.PickRandom(), pos.x + Random.Range(-20f, 20f), pos.y, 6f, 6f, false);
+            if (cookingParticlePool == null)
+            {
+                var storage = UIFactory.Rect(newtonLayer, "CookingParticlePool");
+                storage.gameObject.SetActive(false);
+                cookingParticlePool = new ComponentPool<Image>(storage, parent => UIFactory.Solid(parent, "Particle", Color.white, 0f, 0f, 6f, 6f, false), 16);
+            }
+            var p = cookingParticlePool.Get(newtonLayer);
+            p.color = CookingParticleColors.PickRandom();
+            p.rectTransform.SetRect(pos.x + Random.Range(-20f, 20f), pos.y, 6f, 6f);
             float targetY = pos.y - Random.Range(40f, 80f);
             float targetX = pos.x + Random.Range(-30f, 30f);
             var t = Runner.Tween(p).SetParallel(true);
             t.Pos(p.rectTransform, new Vector2(targetX, targetY), 0.4f).SetTrans(Trans.Quad).SetEase(Ease.Out);
             t.GraphicAlpha(p, 0f, 0.4f);
             t.SetParallel(false);
-            t.Free(p);
+            t.TweenCallback(() => { if (p != null && cookingParticlePool != null) cookingParticlePool.Release(p); });
         }
 
         void ShowNewtonFeedback()
