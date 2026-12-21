@@ -108,7 +108,7 @@ namespace SirIsaac.Game
         public static IEnumerator AddEntry(string internalName, float score)
         {
             if (!Configured || string.IsNullOrEmpty(aliasId)) yield break;
-            var body = MiniJson.Serialize(new Dictionary<string, object> { { "score", score }, { "props", new List<object>() } });
+            var body = MiniJson.Serialize(new Dictionary<string, object> { { "score", score }, { "props", new List<object>(16) } });
             yield return Send(Request("POST", "/leaderboards/" + Escape(internalName) + "/entries", body), res => { });
             yield return GetEntries(internalName, 0);
         }
