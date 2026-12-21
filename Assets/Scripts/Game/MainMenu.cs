@@ -85,7 +85,7 @@ namespace SirIsaac.Game
         {
             if (!Input.GetMouseButtonDown(0)) return;
             // A modal on top (options, credits) takes the clicks
-            if (GetComponentInChildren<OptionsModal>() != null || GetComponentInChildren<Credits>() != null) return;
+            if (activeOptions != null || activeCredits != null) return;
             var mouse = Stage.ScreenToStage(Input.mousePosition);
             var hovered = GetBtnAt(mouse);
             if (hovered == null) return;
@@ -101,11 +101,11 @@ namespace SirIsaac.Game
             }
             else if (hovered == btnCreditos)
             {
-                Credits.Create(Root);
+                activeCredits = Credits.Create(Root);
             }
             else if (hovered == btnOpciones)
             {
-                OptionsModal.Create(Root);
+                activeOptions = OptionsModal.Create(Root);
             }
         }
 
