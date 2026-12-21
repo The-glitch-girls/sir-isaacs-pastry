@@ -86,7 +86,7 @@ namespace SirIsaac.Game
         /// <summary>Applies the consequences, then shows the result modal (or goes to the final screen).</summary>
         IEnumerator ApplyRecipeResult(RecipeResult result, bool showSprite, bool delayed, Action after)
         {
-            if (delayed) yield return new WaitForSeconds(1.5f);
+            if (delayed) yield return Runner.Wait(1.5f);
 
             var gm = GlobalManager.I;
             switch (result.type)
