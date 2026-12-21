@@ -43,7 +43,7 @@ namespace SirIsaac.Game
             var flash = Particle(new Color(1f, 1f, 1f, 0.6f), pos - new Vector2(40f, 40f), new Vector2(80f, 80f));
             var ft = Runner.Tween(flash);
             ft.GraphicAlpha(flash, 0f, 0.15f);
-            ft.TweenCallback(() => ReleaseParticle(flash));
+            ft.Callback(() => ReleaseParticle(flash));
 
             for (int i = 0; i < 5; i++)
             {
@@ -53,7 +53,7 @@ namespace SirIsaac.Game
                 t.Pos(particle.rectTransform, target, 0.3f).SetTrans(Trans.Quad).SetEase(Ease.Out);
                 t.GraphicAlpha(particle, 0f, 0.3f);
                 t.SetParallel(false);
-                t.TweenCallback(() => ReleaseParticle(particle));
+                t.Callback(() => ReleaseParticle(particle));
             }
         }
 
@@ -62,7 +62,7 @@ namespace SirIsaac.Game
             var flash = Particle(new Color(1f, 0.2f, 0.2f, 0.7f), pos - new Vector2(50f, 50f), new Vector2(100f, 100f));
             var ft = Runner.Tween(flash);
             ft.GraphicAlpha(flash, 0f, 0.2f);
-            ft.TweenCallback(() => ReleaseParticle(flash));
+            ft.Callback(() => ReleaseParticle(flash));
 
             for (int i = 0; i < 6; i++)
             {
@@ -72,7 +72,7 @@ namespace SirIsaac.Game
                 t.Pos(particle.rectTransform, target, 0.4f).SetTrans(Trans.Quad).SetEase(Ease.Out);
                 t.GraphicAlpha(particle, 0f, 0.4f);
                 t.SetParallel(false);
-                t.TweenCallback(() => ReleaseParticle(particle));
+                t.Callback(() => ReleaseParticle(particle));
             }
 
             // Big X
@@ -123,7 +123,7 @@ namespace SirIsaac.Game
                 t.Pos(circle.rectTransform, target, 0.8f).SetTrans(Trans.Quad).SetEase(Ease.Out);
                 t.GraphicAlpha(circle, 0f, 0.8f).SetDelay(0.2f);
                 t.SetParallel(false);
-                t.TweenCallback(() => ReleaseParticle(circle));
+                t.Callback(() => ReleaseParticle(circle));
             }
         }
     }
