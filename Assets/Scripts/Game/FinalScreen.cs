@@ -236,8 +236,12 @@ namespace SirIsaac.Game
         void Update()
         {
             // Godot read keys from the very start; typing only shows once the label is there
-            if (nameEntered) return;
-            foreach (char c in Input.inputString)
+            if (nameEntered) { enabled = false; return; }
+            if (!Input.anyKeyDown) return;
+            string typed = Input.inputString;
+            for (int i = 0; i < typed.Length; i++)
+            {
+                char c = typed[i];
             {
                 if (c == '\b')
                 {
