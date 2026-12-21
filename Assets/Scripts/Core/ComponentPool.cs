@@ -11,6 +11,7 @@ namespace SirIsaac.Core
     public class ComponentPool<T> where T : Component
     {
         readonly Stack<T> free = new Stack<T>();
+        readonly HashSet<T> freeSet = new HashSet<T>();
         readonly Transform storage;
         readonly System.Func<Transform, T> create;
 
@@ -34,6 +35,7 @@ namespace SirIsaac.Core
             while (free.Count > 0)
             {
                 var item = free.Pop();
+                freeSet.Remove(item);
                 if (item == null) continue;
                 item.transform.SetParent(parent, false);
                 item.gameObject.SetActive(true);
@@ -46,7 +48,7 @@ namespace SirIsaac.Core
         /// <summary>Deactivates an item and keeps it for the next Get.</summary>
         public void Release(T item)
         {
-            if (item == null || free.Contains(item)) return;
+            if (item == null || !freeSet.Add(item)) return;
             item.gameObject.SetActive(false);
             item.transform.SetParent(storage, false);
             free.Push(item);
