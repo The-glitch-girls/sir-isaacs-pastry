@@ -49,7 +49,11 @@ namespace SirIsaac.Game
             set { modulate = value; ApplyColor(); }
         }
 
-        void ApplyColor() => sprite.color = modulate * selfModulate;
+        void ApplyColor()
+        {
+            var next = modulate * selfModulate;
+            if (sprite.color != next) sprite.color = next;
+        }
 
         public string characterId;
         public string moodId;
