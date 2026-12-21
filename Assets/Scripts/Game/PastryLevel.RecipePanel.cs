@@ -65,20 +65,30 @@ namespace SirIsaac.Game
             if (collected >= totalIngredientsNeeded) ingredientsCounterLabel.color = new Color(0.2f, 1f, 0.2f);
         }
 
+        static readonly Color ProgressLowColor = new Color(0.9f, 0.2f, 0.2f);
+        static readonly Color ProgressMidColor = new Color(0.9f, 0.7f, 0.2f);
+        static readonly Color ProgressHighColor = new Color(0.2f, 0.8f, 0.3f);
+        int lastProgressBand = -1;
+
         void UpdateProgressBar(float progress)
         {
             if (progressBar == null) return;
             progressFill.rectTransform.SetSize(new Vector2(150f * progress, 12f));
-            progressFill.enabled = progress > 0f;
-            if (progress < 0.3f) progressFill.color = new Color(0.9f, 0.2f, 0.2f);
-            else if (progress < 0.6f) progressFill.color = new Color(0.9f, 0.7f, 0.2f);
-            else progressFill.color = new Color(0.2f, 0.8f, 0.3f);
+            bool visible = progress > 0f;
+            if (progressFill.enabled != visible) progressFill.enabled = visible;
+            int band = progress < 0.3f ? 0 : (progress < 0.6f ? 1 : 2);
+            if (band != lastProgressBand)
+            {
+                lastProgressBand = band;
+                progressFill.color = band == 0 ? ProgressLowColor : (band == 1 ? ProgressMidColor : ProgressHighColor);
+            }
         }
 
         void StartProgressBarTimer(float total)
         {
             progressElapsed = 0f;
             progressTotalDuration = total;
+            lastProgressBand = -1;
         }
 
         void Update()
