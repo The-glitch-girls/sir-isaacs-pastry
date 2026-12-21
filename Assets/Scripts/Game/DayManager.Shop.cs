@@ -64,11 +64,13 @@ namespace SirIsaac.Game
             SaveProgress();
         }
 
+        static readonly Dictionary<string, object> EmptyUpgrade = new Dictionary<string, object>(0);
+
         /// <summary>The upgrade with this id, or an empty dictionary.</summary>
         public Dictionary<string, object> GetUpgrade(string id)
         {
-            foreach (var u in upgrades) if (u.Str("id") == id) return u;
-            return new Dictionary<string, object>();
+            for (int i = 0; i < upgrades.Count; i++) if (upgrades[i].Str("id") == id) return upgrades[i];
+            return EmptyUpgrade;
         }
 
         /// <summary>Bought level of an upgrade (0 when never bought).</summary>
