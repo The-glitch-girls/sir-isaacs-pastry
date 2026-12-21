@@ -19,6 +19,8 @@ namespace SirIsaac.UI
 
         public Canvas Canvas { get; private set; }
         public RectTransform Root { get; private set; }
+        int lastScreenW = -1;
+        int lastScreenH = -1;
 
         public int Layer
         {
@@ -59,7 +61,12 @@ namespace SirIsaac.UI
         void Fit()
         {
             if (Root == null) return;
-            float s = ScaleFactor;
+            int w = Screen.width;
+            int h = Screen.height;
+            if (w == lastScreenW && h == lastScreenH) return;
+            lastScreenW = w;
+            lastScreenH = h;
+            float s = Mathf.Min(w / Width, h / Height);
             if (!Mathf.Approximately(Root.localScale.x, s)) Root.localScale = new Vector3(s, s, 1f);
         }
 
