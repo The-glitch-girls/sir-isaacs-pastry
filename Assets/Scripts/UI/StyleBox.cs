@@ -21,7 +21,7 @@ namespace SirIsaac.UI
             var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
             tex.wrapMode = TextureWrapMode.Clamp;
             tex.filterMode = FilterMode.Bilinear;
-            var pixels = new Color[size * size];
+            var pixels = new Color32[size * size];
             for (int y = 0; y < size; y++)
             {
                 for (int x = 0; x < size; x++)
@@ -40,11 +40,11 @@ namespace SirIsaac.UI
                     if (borderWidth > 0 && inside >= borderWidth - 0.5f && inside < borderWidth + 0.5f)
                         c = Color.Lerp(border, bg, inside - (borderWidth - 0.5f));
                     c.a *= alpha;
-                    pixels[y * size + x] = c;
+                    pixels[y * size + x] = (Color32)c;
                 }
             }
-            tex.SetPixels(pixels);
-            tex.Apply();
+            tex.SetPixels32(pixels);
+            tex.Apply(false, true);
             var sprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0,
                 SpriteMeshType.FullRect, new Vector4(corner, corner, corner, corner));
             cache[key] = sprite;
