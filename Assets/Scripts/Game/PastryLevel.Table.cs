@@ -302,7 +302,10 @@ namespace SirIsaac.Game
             portionsRemaining--;
             var chain = gm.currentCustomer.List("recipe_chain");
             if (chain.Count > 0 && portionsRemaining == portionsTotal - 1)
-                bossFirstCollected = new List<string>(gm.collectedIngredients);
+            {
+                bossFirstCollected.Clear();
+                bossFirstCollected.AddRange(gm.collectedIngredients);
+            }
             if (portionsRemaining > 0)
             {
                 StartCoroutine(StartNextPortion());
