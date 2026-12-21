@@ -315,7 +315,7 @@ namespace SirIsaac.Game
             var gm = GlobalManager.I;
             gm.collectedIngredients.Clear();
             if (currentCustomer != null) CreateCelebrationEffect(currentCustomer.Root.GetCenter());
-            yield return new WaitForSeconds(0.8f);
+            yield return Runner.Wait(0.8f);
             var recipe = gm.selectedRecipeData;
             // Boss: her recipe_chain comes after her own recipe
             var chain = gm.currentCustomer.List("recipe_chain");
