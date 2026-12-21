@@ -339,7 +339,7 @@ namespace SirIsaac.Game
             BuildTopEntries();
             rankingContainer.gameObject.SetActive(true);
             Fx.SetAlpha(rankingContainer, 1f);
-            yield return new WaitForSeconds(1.2f);
+            yield return Runner.Wait(1.2f);
 
             // Phase 2: fade out
             var fadeOut = Runner.Tween(this);
