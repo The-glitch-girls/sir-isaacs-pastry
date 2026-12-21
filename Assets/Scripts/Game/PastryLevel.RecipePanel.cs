@@ -69,6 +69,7 @@ namespace SirIsaac.Game
         static readonly Color ProgressMidColor = new Color(0.9f, 0.7f, 0.2f);
         static readonly Color ProgressHighColor = new Color(0.2f, 0.8f, 0.3f);
         int lastProgressBand = -1;
+        Vector2 lastRecipeDisplaySize = new Vector2(-1f, -1f);
 
         void UpdateProgressBar(float progress)
         {
@@ -204,6 +205,8 @@ namespace SirIsaac.Game
             if (recipeDisplay == null || recipeDisplayBg == null) return;
             var size = recipeDisplay.rect.size;
             if (size.x <= 0f || size.y <= 0f) return;
+            if (Mathf.Approximately(size.x, lastRecipeDisplaySize.x) && Mathf.Approximately(size.y, lastRecipeDisplaySize.y)) return;
+            lastRecipeDisplaySize = size;
             float w = (size.x + PaperPadX * 2f) / (PaperRight - PaperLeft);
             float h = (size.y + PaperPadTop + PaperPadBottom) / (PaperBottom - PaperTop);
             var rt = recipeDisplayBg.rectTransform;
@@ -216,6 +219,8 @@ namespace SirIsaac.Game
         {
             if (recipeDisplay != null) Destroy(recipeDisplay.gameObject);
             recipeDisplay = null;
+            recipeDisplayBg = null;
+            lastRecipeDisplaySize = new Vector2(-1f, -1f);
             recipeRows.Clear();
         }
     }
