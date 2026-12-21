@@ -14,6 +14,7 @@ namespace SirIsaac.UI
         public static string ToRichText(string bbcode)
         {
             if (string.IsNullOrEmpty(bbcode)) return "";
+            if (bbcode.IndexOf('[') < 0) return bbcode;
             string s = Color.Replace(bbcode, "<color=$1>").Replace("[/color]", "</color>");
             s = Size.Replace(s, "<size=$1>").Replace("[/font_size]", "</size>");
             s = s.Replace("[b]", "<b>").Replace("[/b]", "</b>").Replace("[i]", "<i>").Replace("[/i]", "</i>");
