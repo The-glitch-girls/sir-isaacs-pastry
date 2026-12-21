@@ -33,6 +33,7 @@ namespace SirIsaac.Core
         sealed class Parser
         {
             readonly string s;
+            readonly StringBuilder sb = new StringBuilder(64);
             int i;
 
             public Parser(string text) { s = text; i = 0; }
@@ -128,7 +129,21 @@ namespace SirIsaac.Core
             {
                 if (s[i] != '"') throw new FormatException("Se esperaba una cadena en " + i);
                 i++;
-                var sb = new StringBuilder();
+                int start = i;
+                while (i < s.Length)
+                {
+                    char c = s[i];
+                    if (c == '"')
+                    {
+                        string plain = s.Substring(start, i - start);
+                        i++;
+                        return plain;
+                    }
+                    if (c == '\\') break;
+                    i++;
+                }
+                sb.Clear();
+                if (i > start) sb.Append(s, start, i - start);
                 while (i < s.Length)
                 {
                     char c = s[i++];
